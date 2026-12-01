@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Doya — BMW ALPINA Bespoke. 감각을 발견하고 나만의 알피나를 완성하는 여정.">
+    <title>Doya — BMW ALPINA Bespoke</title>
+    <link rel="icon" href="assets/alpina-bespoke.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/Pretendard-SemiBold.otf" as="font" type="font/otf" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
+
+    <header class="site-header" id="site-header" aria-label="사이트 헤더" inert>
+      <a class="brand" href="#background" id="home-link" aria-label="Doya BMW ALPINA, 처음으로">
+        <img src="assets/alpina-bespoke.svg" width="162" height="32" alt="Doya BMW ALPINA">
+      </a>
+      <nav class="navigation" aria-label="주요 페이지">
+        <a href="#background" data-page="background" aria-current="page">Background</a>
+        <a href="#ux-scenario" data-page="ux-scenario">UX Scenario</a>
+        <a href="#product" data-page="product">Product</a>
+        <a href="#space" data-page="space">Space</a>
+        <a href="#branding" data-page="branding">Branding</a>
+        <a href="#archive" data-page="archive">Archive</a>
+      </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <div id="background-page">
+        <h1 class="visually-hidden">Doya — BMW ALPINA Bespoke</h1>
+        <section class="film" aria-label="Doya 브랜드 필름">
+          <video id="hero-video" autoplay muted loop playsinline preload="auto" aria-label="Doya 브랜드 필름">
+            <source src="assets/doya-film.mp4" type="video/mp4">
+            브라우저가 동영상 재생을 지원하지 않습니다.
+          </video>
+          <button class="film-start" id="film-start" type="button" hidden>Play film</button>
+          <p class="film-status visually-hidden" id="film-status" role="status"></p>
+          <div class="film-controls" role="group" aria-label="영상 재생 설정">
+            <button id="play-toggle" type="button" aria-label="영상 일시정지">Pause</button>
+            <span class="control-divider" aria-hidden="true"></span>
+            <button id="sound-toggle" type="button" aria-label="영상 소리 켜기" aria-pressed="false">Sound on</button>
+          </div>
+        </section>
+
+        <section class="overview" aria-labelledby="overview-heading">
+          <h2 id="overview-heading">Overview</h2>
+          <p>Doya는 알피나 오너가 제주에서 자신만의 취향을 발견하고, 수집한 감각을 비스포크 알피나로 이어가는 여정입니다.</p>
+        </section>
+
+        <section class="research-panel research-panel--background" aria-labelledby="research-heading">
+          <h2 id="research-heading">백그라운드 &amp; 유저조사</h2>
+        </section>
+        <section class="research-panel research-panel--brand" aria-labelledby="brand-heading">
+          <h2 id="brand-heading">알피나 브랜드 조사</h2>
+        </section>
+        <section class="research-panel research-panel--direction" aria-labelledby="direction-heading">
+          <h2 id="direction-heading">컨셉 방향성</h2>
+        </section>
+        <section class="next-page" aria-label="다음 페이지">
+          <a href="#ux-scenario">UX Scenario 보러가기</a>
+        </section>
+      </div>
+
+      <section class="continued-page" id="continued-page" aria-labelledby="continued-heading" hidden>
+        <h1 id="continued-heading" tabindex="-1">To be continued</h1>
+      </section>
+    </main>
+  </body>
+</html>
