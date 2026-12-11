@@ -22,7 +22,9 @@ body { margin: 0; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { font: inherit; cursor: pointer; }
 a { color: inherit; text-decoration: none; }
-h1, h2, p { margin: 0; }
+h1, h2, h3, p, figure, ol { margin: 0; }
+ol { padding: 0; list-style: none; }
+img { max-width: 100%; height: auto; }
 button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline-offset: 7px; }
 [hidden] { display: none !important; }
 
@@ -143,6 +145,75 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 .continued-page { min-height: 100svh; display: grid; place-items: center; padding: calc(var(--header-height) + 48px) 24px 48px; }
 .continued-page h1 { font-size: clamp(32px, 4.2vw, 60px); line-height: 1.2; letter-spacing: -0.035em; text-align: center; outline: none; }
 
+/* UX Scenario */
+.scenario { --gutter: 5.902778vw; --label-col: 24%; --journey-height: 76px; padding-top: var(--header-height); }
+.scenario-hero { padding: clamp(72px, 8.333vw, 120px) var(--gutter) clamp(64px, 6.667vw, 96px); }
+.eyebrow { font-size: 16px; line-height: 1.4; letter-spacing: -0.02em; color: rgb(0 0 0 / 50%); }
+.scenario-hero h1 { margin-top: 20px; font-size: clamp(44px, 5.556vw, 80px); line-height: 1.08; letter-spacing: -0.04em; outline: none; }
+.scenario-lead { max-width: 760px; margin-top: 36px; font-size: clamp(18px, 1.528vw, 22px); line-height: 1.55; letter-spacing: -0.03em; word-break: keep-all; }
+.scenario-lead-en { max-width: 760px; margin-top: 8px; font-size: 15px; line-height: 1.6; letter-spacing: -0.01em; color: rgb(0 0 0 / 45%); }
+
+.journey { position: sticky; top: calc(var(--header-height) - 1px); z-index: 10; background: rgb(255 255 255 / 94%); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgb(0 0 0 / 8%); }
+.journey ol { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; padding: 0 var(--gutter); }
+.journey a { position: relative; display: flex; flex-direction: column; gap: 4px; min-height: var(--journey-height); padding: 16px 0 14px; font-size: 15px; line-height: 1.3; letter-spacing: -0.03em; color: rgb(0 0 0 / 35%); transition: color 200ms ease; white-space: nowrap; }
+.journey a span { font-size: 12px; letter-spacing: 0.02em; }
+.journey a::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: rgb(0 0 0 / 10%); }
+.journey a::after { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: #000; transform: scaleX(0); transform-origin: left; transition: transform 300ms ease; }
+.journey a:hover, .journey a.is-passed, .journey a[aria-current="step"] { color: #000; }
+.journey a.is-passed::after, .journey a[aria-current="step"]::after { transform: scaleX(1); }
+.journey a:focus-visible { outline-offset: -2px; }
+
+.chapter { padding: clamp(96px, 9.722vw, 140px) var(--gutter) 0; scroll-margin-top: calc(var(--header-height) + var(--journey-height)); }
+.chapter-head { display: grid; grid-template-columns: var(--label-col) minmax(0, 1fr); align-items: start; padding-bottom: clamp(40px, 4.444vw, 64px); }
+.chapter-head .chapter-no { margin: 0; color: #000; font-size: clamp(56px, 6.667vw, 96px); line-height: 0.9; letter-spacing: -0.05em; }
+.chapter-head h2 { font-size: clamp(28px, 2.778vw, 40px); line-height: 1.2; letter-spacing: -0.035em; }
+.chapter-head p { max-width: 640px; margin-top: 16px; font-size: 18px; line-height: 1.6; letter-spacing: -0.03em; color: rgb(0 0 0 / 60%); word-break: keep-all; }
+
+.step + .step, .step + .pair--steps, .pair--steps + .step { margin-top: clamp(64px, 6.667vw, 96px); }
+.step > img, .pair img, .sense-media img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #eee; }
+.step figcaption { display: grid; grid-template-columns: var(--label-col) minmax(0, 1fr); padding-top: 28px; }
+.step-no { font-size: 14px; line-height: 1.6; letter-spacing: 0.02em; color: rgb(0 0 0 / 40%); }
+.step h3, .sense h3 { font-size: clamp(20px, 1.667vw, 24px); line-height: 1.35; letter-spacing: -0.03em; }
+.step figcaption p, .sense figcaption p { max-width: 720px; margin-top: 10px; font-size: 17px; line-height: 1.65; letter-spacing: -0.03em; word-break: keep-all; }
+.step figcaption p.en, .sense figcaption p.en { margin-top: 8px; font-size: 14px; line-height: 1.6; letter-spacing: -0.01em; color: rgb(0 0 0 / 45%); word-break: normal; }
+
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.pair-item, .sense-media { position: relative; }
+.chip { position: absolute; left: 16px; top: 16px; padding: 7px 14px; border-radius: 100px; background: rgb(255 255 255 / 88%); font-size: 13px; line-height: 1.2; letter-spacing: -0.01em; }
+.pair--steps { gap: 32px; align-items: start; }
+.pair--steps .step + .step { margin-top: 0; }
+.pair--steps .step figcaption { grid-template-columns: 1fr; gap: 8px; }
+
+.senses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(48px, 4.444vw, 64px) 32px; }
+.sense figcaption { padding-top: 24px; }
+.sense .step-no { display: block; margin-bottom: 8px; }
+
+.scenario .next-page { min-height: 0; padding: clamp(120px, 13.889vw, 200px) 24px; }
+
+.js .reveal { opacity: 0; transform: translateY(32px); transition: opacity 700ms ease, transform 700ms cubic-bezier(.2,.7,.2,1); }
+.js .reveal.is-in { opacity: 1; transform: none; }
+
+@media (max-width: 1100px) {
+  .scenario { --label-col: 20%; }
+  .journey ol { gap: 12px; }
+  .journey a { font-size: 13px; white-space: normal; }
+}
+@media (max-width: 760px) {
+  .scenario { --gutter: 24px; --journey-height: 62px; }
+  .journey ol { display: flex; gap: 24px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .journey ol::-webkit-scrollbar { display: none; }
+  .journey li { flex: 0 0 auto; }
+  .journey a { min-height: var(--journey-height); padding: 12px 0 10px; font-size: 13px; white-space: nowrap; }
+  .chapter-head, .step figcaption { grid-template-columns: 1fr; gap: 12px; }
+  .chapter-head .chapter-no { margin: 0; color: #000; font-size: 48px; }
+  .chapter-head p { font-size: 16px; }
+  .step figcaption p, .sense figcaption p { font-size: 15px; }
+  .pair, .pair--steps, .senses { grid-template-columns: 1fr; }
+  .pair { gap: 8px; }
+  .pair--steps, .senses { gap: 56px; }
+  .chip { left: 10px; top: 10px; padding: 5px 10px; font-size: 12px; }
+}
+
 @media (max-width: 1100px) {
   :root { --header-height: 96px; }
   .site-header { padding: 32px 28px; gap: 28px; }
@@ -173,4 +244,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
 }
+.chapter h2:focus, .scenario-hero h1:focus { outline: none; }

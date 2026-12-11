@@ -12,6 +12,10 @@
   const header = document.querySelector('#site-header');
   const backgroundPage = document.querySelector('#background-page');
   const continuedPage = document.querySelector('#continued-page');
+  const scenarioPage = document.querySelector('#scenario-page');
+  const journeyLinks = [...document.querySelectorAll('.journey a')];
+  const chapters = journeyLinks.map(link => document.getElementById(link.dataset.chapter));
+  document.documentElement.classList.add('js');
   const video = document.querySelector('#hero-video');
   const playToggle = document.querySelector('#play-toggle');
   const soundToggle = document.querySelector('#sound-toggle');
@@ -63,14 +67,20 @@
   function renderPage(initial = false) {
     const requested = location.hash.slice(1).toLowerCase();
     if (requested === 'main-content') return;
+    if (journeyLinks.some(link => link.dataset.chapter === requested)) {
+      if (activePage !== 'ux-scenario') history.replaceState(null, '', '#ux-scenario');
+      else return;
+    }
     const nextPage = pages.has(requested) ? requested : 'background';
     if (!initial && activePage === nextPage) return;
 
     if (activePage === 'background' && !initial) backgroundScroll = window.scrollY;
     activePage = nextPage;
     const isBackground = activePage === 'background';
+    const isScenario = activePage === 'ux-scenario';
     backgroundPage.hidden = !isBackground;
-    continuedPage.hidden = isBackground;
+    scenarioPage.hidden = !isScenario;
+    continuedPage.hidden = isBackground || isScenario;
     document.title = `${pages.get(activePage)} — Doya BMW ALPINA`;
 
     document.querySelectorAll('.navigation a').forEach(link => {
@@ -86,7 +96,9 @@
       void playFilm();
     } else {
       video.pause();
-      if (!initial) document.querySelector('#continued-heading').focus({ preventScroll: true });
+      const heading = isScenario ? '#scenario-heading' : '#continued-heading';
+      if (!initial) document.querySelector(heading).focus({ preventScroll: true });
+      if (isScenario) updateJourney();
     }
   }
 
@@ -95,6 +107,7 @@
     scrollQueued = true;
     requestAnimationFrame(() => {
       updateHeader();
+      if (activePage === 'ux-scenario') updateJourney();
       scrollQueued = false;
     });
   }, { passive: true });
@@ -114,10 +127,55 @@
 
   document.querySelector('.skip-link').addEventListener('click', event => {
     event.preventDefault();
-    const target = activePage === 'background' ? document.querySelector('.overview') : continuedPage;
+    const target = activePage === 'background' ? document.querySelector('.overview')
+      : activePage === 'ux-scenario' ? scenarioPage : continuedPage;
     target.scrollIntoView();
     main.focus({ preventScroll: true });
   });
+
+  // Journey map: highlight the chapter in view and scroll to a chapter without changing the page route.
+  function updateJourney() {
+    const line = window.innerHeight * 0.45;
+    let current = -1;
+    chapters.forEach((chapter, index) => {
+      if (chapter.getBoundingClientRect().top <= line) current = index;
+    });
+    journeyLinks.forEach((link, index) => {
+      link.classList.toggle('is-passed', index < current);
+      if (index === current) link.setAttribute('aria-current', 'step');
+      else link.removeAttribute('aria-current');
+    });
+    const active = journeyLinks[current];
+    const list = active?.closest('ol');
+    if (active && list && list.scrollWidth > list.clientWidth) {
+      const target = active.parentElement.offsetLeft - 24;
+      if (Math.abs(list.scrollLeft - target) > 4) list.scrollTo({ left: target, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+    }
+  }
+
+  journeyLinks.forEach((link, index) => {
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      chapters[index].scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+      chapters[index].querySelector('h2').setAttribute('tabindex', '-1');
+      chapters[index].querySelector('h2').focus({ preventScroll: true });
+    });
+  });
+
+  const revealTargets = scenarioPage.querySelectorAll('.chapter-head, .step, .sense');
+  if ('IntersectionObserver' in window && !reducedMotion.matches) {
+    const revealer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        revealer.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    revealTargets.forEach(target => {
+      target.classList.add('reveal');
+      revealer.observe(target);
+    });
+  }
 
   playToggle.addEventListener('click', () => {
     if (video.paused) {
