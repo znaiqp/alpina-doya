@@ -13,10 +13,18 @@
   const footer = document.querySelector('#site-footer');
   const footerNext = document.querySelector('#footer-next');
   const footerNextLabel = document.querySelector('#footer-next-label');
-  // 0 when the footer top meets the bottom of the screen, 1 when it has risen 70% of the screen.
+  // Pin the page at its last screen so the footer slides over it instead of pushing it up.
+  const mainEl = document.querySelector('#main-content');
+  function updatePin() {
+    mainEl.style.setProperty('--pin-top', `${Math.min(0, window.innerHeight - mainEl.offsetHeight)}px`);
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(updatePin).observe(mainEl);
+  window.addEventListener('resize', updatePin);
+
   function updateFooter() {
     const top = footer.getBoundingClientRect().top;
-    const rise = Math.min(1, Math.max(0, (window.innerHeight - top) / (window.innerHeight * 0.7)));
+    // 0 when the footer's top reaches the bottom of the screen, 1 when it covers the screen.
+    const rise = Math.min(1, Math.max(0, (window.innerHeight - top) / Math.max(footer.offsetHeight, 1)));
     footer.style.setProperty('--rise', rise.toFixed(3));
   }
   const backgroundPage = document.querySelector('#background-page');
