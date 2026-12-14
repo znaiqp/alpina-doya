@@ -1,0 +1,32 @@
+name: Protected design
+
+# Flags any change to the design that Jinwoo Han designated as protected.
+# See scripts/check_protected_design.py and alpina-bespoke/dist/protected.css.
+on:
+  pull_request:
+  push:
+    branches: [main, gh-pages]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Get the checker from main
+        run: git show origin/main:scripts/check_protected_design.py > /tmp/check_protected_design.py
+      - name: Check protected design
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
+            echo "No earlier commit to compare with."; exit 0
+          fi
+          if [ "$ACTOR" = "znaiqp" ]; then
+            echo "Change made by Jinwoo Han (@znaiqp): allowed."
+            python3 /tmp/check_protected_design.py "$BASE" || true
+            exit 0
+          fi
+          python3 /tmp/check_protected_design.py "$BASE"

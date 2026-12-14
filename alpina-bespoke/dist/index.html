@@ -9,12 +9,15 @@
     <link rel="icon" href="assets/alpina-bespoke.svg" type="image/svg+xml">
     <link rel="preload" href="assets/Pretendard-SemiBold.otf" as="font" type="font/otf" crossorigin>
     <link rel="preload" href="assets/fonts/Aboreto-Regular.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="styles.css?v=202612150325">
-    <script src="app.js?v=202612150325" defer></script>
+    <link rel="stylesheet" href="styles.css?v=202612150329">
+    <!-- Protected design (designated by Jinwoo Han): loads last so it takes priority. -->
+    <link rel="stylesheet" href="protected.css?v=202612150329">
+    <script src="app.js?v=202612150329" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
 
+    <!-- @protected:start header-bar (designated by Jinwoo Han — do not change without his approval) -->
     <header class="site-header" id="site-header" aria-label="사이트 헤더" inert>
       <a class="brand" href="#background" id="home-link" aria-label="Doya BMW ALPINA, 처음으로">
         <img src="assets/alpina-bespoke.svg" width="106" height="21" alt="Doya BMW ALPINA">
@@ -28,6 +31,7 @@
         <a href="#archive" data-page="archive">Archive</a>
       </nav>
     </header>
+    <!-- @protected:end header-bar -->
 
     <main id="main-content" tabindex="-1">
       <div id="background-page">
@@ -415,11 +419,14 @@
       </section>
     </main>
 
+    <!-- @protected:start footer-overlay (designated by Jinwoo Han — do not change without his approval) -->
     <footer class="site-footer" id="site-footer" aria-label="다음 페이지와 팀 정보">
       <div class="footer-glow" aria-hidden="true"></div>
       <div class="footer-next">
         <a class="footer-next-link" id="footer-next" href="#ux-scenario"><svg class="footer-arrow" viewBox="0 0 40 28" aria-hidden="true" focusable="false"><path d="M2 14h35M24 2l13 12-13 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg><span id="footer-next-label">UX Scenario</span></a>
       </div>
+    <!-- @protected:end footer-overlay -->
+      <!-- Team info: each member may update their own links here. -->
       <ul class="footer-team" aria-label="팀">
           <li class="footer-person">
             <p class="footer-role">UXUI Designer</p>
