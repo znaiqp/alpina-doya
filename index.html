@@ -10,11 +10,11 @@
     <link rel="preload" href="assets/Pretendard-SemiBold.otf" as="font" type="font/otf" crossorigin>
     <link rel="preload" href="assets/fonts/Aboreto-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css?v=202612150533">
-    <link rel="stylesheet" href="branding.css">
+    <link rel="stylesheet" href="branding.css?v=branding-motion">
     <!-- Protected design (designated by Jinwoo Han): loads last so it takes priority. -->
     <link rel="stylesheet" href="protected.css?v=202612150552">
     <script src="app.js?v=20261215-branding" defer></script>
-    <script src="branding.js" defer></script>
+    <script type="module" src="branding.js?v=branding-motion"></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
@@ -612,25 +612,28 @@
               </figcaption>
             </figure>
           </div>
-          <div class="brand-research-exhibits">
-            <figure>
-              <img src="assets/branding/research-matrix.webp" width="1440" height="810" alt="알피나 브랜드에서 수집한 감각과 성능 키워드를 중요도별 명암으로 표시한 매트릭스" loading="lazy" decoding="async">
-            </figure>
-            <figure>
-              <img src="assets/branding/research-clusters.webp" width="1440" height="810" alt="알피나 리서치 키워드를 Quiet, Fast, Discerning, Refined, Comfortable, Personalized로 묶은 지도" loading="lazy" decoding="async">
-            </figure>
-            <div class="brand-keyword-slide">
-              <table lang="en">
-                <caption>Keyword Table</caption>
-                <thead>
-                  <tr><th></th><th scope="col">Refined</th><th scope="col">Personalized</th><th scope="col">Comfortable</th></tr>
-                </thead>
-                <tbody>
-                  <tr><th scope="row">Discerning</th><td>Recognizing excellence in materials and finishes</td><td class="is-key">Revealing taste through experience</td><td>Recognizing the sensations the body prefers</td></tr>
-                  <tr><th scope="row">Fast</th><td>Precisely balancing speed and ride comfort</td><td>Adapting settings fluidly to each situation</td><td class="is-key">Comfortable even at speed</td></tr>
-                  <tr><th scope="row">Quiet</th><td class="is-key">Restrained through detail, without display</td><td>Holding a distinction only the owner recognizes</td><td>Resting fully, away from external stimuli</td></tr>
-                </tbody>
-              </table>
+          <div class="brand-research-exhibits" data-research-motion>
+            <div class="brand-research-stage" data-motion-stage>
+              <svg data-research-art viewBox="0 0 1440 810" role="img" aria-label="BMW ALPINA의 만다라트 키워드와 여섯 그룹" hidden></svg>
+              <div class="brand-keyword-slide" data-research-table>
+                <table lang="en">
+                  <caption>Keyword Table</caption>
+                  <thead>
+                    <tr><th></th><th scope="col"><span>Refined</span></th><th scope="col"><span>Personalized</span></th><th scope="col"><span>Comfortable</span></th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row"><span>Discerning</span></th><td>Recognizing excellence in materials and finishes</td><td class="is-key">Revealing taste through experience</td><td>Recognizing the sensations the body prefers</td></tr>
+                    <tr><th scope="row"><span>Fast</span></th><td>Precisely balancing speed and ride comfort</td><td>Adapting settings fluidly to each situation</td><td class="is-key">Comfortable even at speed</td></tr>
+                    <tr><th scope="row"><span>Quiet</span></th><td class="is-key">Restrained through detail, without display</td><td>Holding a distinction only the owner recognizes</td><td>Resting fully, away from external stimuli</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="brand-scene-controls brand-research-controls" role="group" aria-label="브랜드 리서치 모션" data-motion-controls hidden>
+              <button type="button" data-motion-step aria-pressed="true" lang="en">Mandal-Art</button>
+              <button type="button" data-motion-step aria-pressed="false" lang="en">Keyword Grouping</button>
+              <button type="button" data-motion-step aria-pressed="false" lang="en">Keyword Table</button>
+              <button class="brand-play-toggle" type="button" data-motion-play data-motion-label="research motion" lang="en">Play</button>
             </div>
           </div>
           <h3 class="brand-core-heading" lang="en">Core Values</h3>
@@ -667,8 +670,8 @@
               </div>
               <p class="brand-image-credit" lang="en">Mountain photograph by <a href="https://commons.wikimedia.org/wiki/File:Matterhorn_from_Gornergrat.JPG">Simo Räsänen (Ximonic)</a>, cropped. <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
             </div>
-            <figure class="step">
-              <div class="brand-lockup">
+            <figure class="step" data-logo-motion>
+              <div class="brand-lockup" data-motion-stage>
                 <div class="brand-lockup-left">
                   <div class="brand-slogan" lang="en">
                     <img src="assets/branding/logo-watermark.svg" width="730" height="333" loading="lazy" decoding="async" alt="">
@@ -677,31 +680,37 @@
                   </div>
                   <div class="brand-wordmark"><img src="assets/branding/logo-lockup.svg" width="273" height="53" loading="lazy" decoding="async" alt="DOYA BMW ALPINA 로고"></div>
                 </div>
-                <img src="assets/branding/logo-construction.svg" width="635" height="438" loading="lazy" decoding="async" alt="그리드에 맞춰 그린 DOYA 심볼의 윤곽">
+                <div class="brand-logo-construction">
+                  <img src="assets/branding/logo-construction.svg" width="635" height="438" loading="lazy" decoding="async" alt="그리드에 맞춰 그린 DOYA 심볼의 윤곽" data-motion-fallback>
+                  <svg data-logo-art viewBox="0 0 635 438" role="img" aria-label="BMW ALPINA의 마지막 A에서 DOYA 심볼을 그리는 과정" hidden></svg>
+                </div>
+              </div>
+              <div class="brand-scene-controls brand-logo-controls" role="group" aria-label="로고 모션" data-motion-controls hidden>
+                <button class="brand-play-toggle" type="button" data-motion-play data-motion-label="logo construction" lang="en">Play</button>
               </div>
               <figcaption><span class="step-no">02.2</span><div>
                 <h3 lang="en">Logo &amp; Slogan</h3>
-                <p lang="en">“A View into You” invites owners to discover their own tastes through the senses. An angular symbol and a three-line wordmark form the DOYA BMW ALPINA logo.</p>
-                <p class="brand-caption-ko">‘나를 마주하다’는 감각을 따라 나만의 취향을 발견하는 DOYA의 슬로건입니다. 짧은 수평선과 두 사선의 심볼에 세 줄의 워드마크를 결합했습니다.</p>
+                <p lang="en">The final A in the BMW ALPINA wordmark sets the construction grid for the DOYA symbol. “A View into You” invites owners to discover their own tastes through the senses.</p>
+                <p class="brand-caption-ko">BMW ALPINA 워드마크의 마지막 A에서 그리드를 잡고 DOYA 심볼을 그렸습니다. ‘나를 마주하다’는 감각을 따라 나만의 취향을 발견하는 DOYA의 슬로건입니다.</p>
               </div></figcaption>
             </figure>
             <figure class="step step--bleed">
-              <div class="brand-motif" data-brand-motifs>
-                <div class="brand-motif-stage">
-                  <img src="assets/branding/motif-diagonal.svg" width="336" height="118" alt="사선 모티프" data-motif="0">
-                  <img src="assets/branding/motif-curve.svg" width="336" height="118" alt="곡선 모티프" data-motif="1" hidden decoding="async">
-                  <img src="assets/branding/motif-frame.svg" width="336" height="118" alt="프레임 모티프" data-motif="2" hidden decoding="async">
+              <div class="brand-motif" data-motif-motion>
+                <div class="brand-motif-stage" data-motion-stage>
+                  <img src="assets/branding/motif-diagonal.svg" width="405" height="183" alt="사선 모티프" data-motion-fallback>
+                  <svg data-motif-art viewBox="0 0 1440 390" role="img" aria-label="DOYA A의 윤곽에서 확장되는 사선, 곡선, 프레임 모티프" hidden></svg>
                 </div>
-                <div class="brand-scene-controls" role="group" aria-label="그래픽 모티프">
-                  <button type="button" data-motif-button="0" aria-pressed="true">Diagonal</button>
-                  <button type="button" data-motif-button="1" aria-pressed="false">Curve</button>
-                  <button type="button" data-motif-button="2" aria-pressed="false">Frame</button>
+                <div class="brand-scene-controls" role="group" aria-label="그래픽 모티프" data-motion-controls hidden>
+                  <button type="button" data-motion-step aria-pressed="true" lang="en">Diagonal</button>
+                  <button type="button" data-motion-step aria-pressed="false" lang="en">Curve</button>
+                  <button type="button" data-motion-step aria-pressed="false" lang="en">Frame</button>
+                  <button class="brand-play-toggle" type="button" data-motion-play data-motion-label="motif motion" lang="en">Play</button>
                 </div>
               </div>
               <figcaption><span class="step-no">03.3</span><div>
                 <h3 lang="en">Graphic Motifs</h3>
-                <p lang="en">A diagonal drawn from an ALPINA headlight appears on packaging and uniforms. Curves and frames carry the motif into signage and key visuals.</p>
-                <p class="brand-caption-ko">알피나 헤드라이트에서 가져온 사선은 패키지와 유니폼에 쓰입니다. 곡선과 프레임은 공간 사인과 키비주얼로 이어집니다.</p>
+                <p lang="en">Details of the DOYA A expand into three motifs. The diagonal appears on packaging and uniforms, while the curve and frame carry the system into signage and key visuals.</p>
+                <p class="brand-caption-ko">DOYA A의 윤곽에서 사선, 곡선, 프레임 모티프를 전개했습니다. 사선은 패키지와 유니폼에, 곡선과 프레임은 공간 사인과 키비주얼에 쓰입니다.</p>
               </div></figcaption>
             </figure>
             <figure class="step step--bleed">

@@ -1,3 +1,5 @@
+import { setupBrandMotion } from './branding-motion.js';
+
 (() => {
   'use strict';
 
@@ -7,7 +9,7 @@
   const readyToPlay = () => !page.hidden && !document.hidden;
   const visibilityHandlers = [];
 
-  function watchViewport(element, onVisibility, threshold = 0.25) {
+  function watchViewport(element, onVisibility, threshold = 0.25, rootMargin = '0px') {
     let inView = false;
     function update() {
       onVisibility(inView && readyToPlay());
@@ -16,7 +18,7 @@
       new IntersectionObserver(([entry]) => {
         inView = entry.isIntersecting && entry.intersectionRatio >= threshold;
         update();
-      }, { threshold }).observe(element);
+      }, { threshold, rootMargin }).observe(element);
     } else {
       const measure = () => {
         const bounds = element.getBoundingClientRect();
@@ -107,21 +109,7 @@
     reveal.observe(core);
   }
 
-  const motifs = page.querySelector('[data-brand-motifs]');
-  const motifButtons = [...motifs.querySelectorAll('[data-motif-button]')];
-  const motifImages = [...motifs.querySelectorAll('[data-motif]')];
-  for (const button of motifButtons) {
-    button.addEventListener('click', () => {
-      const active = Number(button.dataset.motifButton);
-      if (button.getAttribute('aria-pressed') === 'true') return;
-      motifButtons.forEach((option, index) => option.setAttribute('aria-pressed', String(index === active)));
-      motifImages.forEach((image, index) => {
-        image.classList.remove('is-entering');
-        image.hidden = index !== active;
-        if (!image.hidden && !reduceMotion.matches) image.classList.add('is-entering');
-      });
-    });
-  }
+  setupBrandMotion(page, watchViewport, reduceMotion);
 
   function setupKeyVisual() {
     const region = page.querySelector('[data-brand-key-visual]');
