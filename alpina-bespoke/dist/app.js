@@ -10,6 +10,15 @@
     ['archive', 'Archive'],
   ]);
   const header = document.querySelector('#site-header');
+  const footer = document.querySelector('#site-footer');
+  const footerNext = document.querySelector('#footer-next');
+  const footerNextLabel = document.querySelector('#footer-next-label');
+  // 0 when the footer top meets the bottom of the screen, 1 when it has risen 70% of the screen.
+  function updateFooter() {
+    const top = footer.getBoundingClientRect().top;
+    const rise = Math.min(1, Math.max(0, (window.innerHeight - top) / (window.innerHeight * 0.7)));
+    footer.style.setProperty('--rise', rise.toFixed(3));
+  }
   const backgroundPage = document.querySelector('#background-page');
   const continuedPage = document.querySelector('#continued-page');
   const scenarioPage = document.querySelector('#scenario-page');
@@ -155,6 +164,13 @@
     scenarioPage.hidden = !isScenario;
     continuedPage.hidden = isBackground || isScenario;
     document.title = `${pages.get(activePage)} — Doya BMW ALPINA`;
+    // Footer points to the next page in the navigation order (Archive wraps to Background).
+    const order = [...pages.keys()];
+    const next = order[(order.indexOf(activePage) + 1) % order.length];
+    footerNext.href = `#${next}`;
+    footerNextLabel.textContent = pages.get(next);
+    footerNext.setAttribute('aria-label', `다음 페이지: ${pages.get(next)}`);
+    updateFooter();
 
     document.querySelectorAll('.navigation a').forEach(link => {
       if (link.dataset.page === activePage) link.setAttribute('aria-current', 'page');
@@ -181,6 +197,7 @@
     scrollQueued = true;
     requestAnimationFrame(() => {
       updateHeader();
+      updateFooter();
       if (activePage === 'ux-scenario') updateJourney();
       scrollQueued = false;
     });
@@ -188,6 +205,7 @@
 
   window.addEventListener('hashchange', () => renderPage());
   window.addEventListener('pageshow', updateHeader);
+  window.addEventListener('resize', updateFooter);
 
   document.querySelector('#home-link').addEventListener('click', event => {
     event.preventDefault();
