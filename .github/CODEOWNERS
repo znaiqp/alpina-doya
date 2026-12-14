@@ -1,9 +1,9 @@
 # Protected design — designated by Jinwoo Han (UXUI Designer).
 # With "Require review from Code Owners" turned on for a branch, changes to these
 # files need his approval before they can be merged.
-/alpina-bespoke/dist/protected.css   @znaiqp
-/scripts/check_protected_design.py   @znaiqp
-/.github/workflows/protected-design.yml @znaiqp
-/.github/CODEOWNERS                  @znaiqp
-/CLAUDE.md                           @znaiqp
-/AGENTS.md                           @znaiqp
+/alpina-bespoke/dist/protected.css   @gkswlz
+/scripts/check_protected_design.py   @gkswlz
+/.github/workflows/protected-design.yml @gkswlz
+/.github/CODEOWNERS                  @gkswlz
+/CLAUDE.md                           @gkswlz
+/AGENTS.md                           @gkswlz

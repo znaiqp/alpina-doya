@@ -24,8 +24,8 @@ jobs:
           if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
             echo "No earlier commit to compare with."; exit 0
           fi
-          if [ "$ACTOR" = "znaiqp" ]; then
-            echo "Change made by Jinwoo Han (@znaiqp): allowed."
+          if [ "$ACTOR" = "gkswlz" ]; then
+            echo "Change made by Jinwoo Han (@gkswlz): allowed."
             python3 /tmp/check_protected_design.py "$BASE" || true
             exit 0
           fi

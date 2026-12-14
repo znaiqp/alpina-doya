@@ -16,7 +16,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-OWNER = "Jinwoo Han (GitHub: @znaiqp, UXUI Designer)"
+OWNER = "Jinwoo Han (GitHub: @gkswlz, UXUI Designer)"
 WHOLE_FILES = ["protected.css"]
 REGION_FILES = ["index.html", "app.js"]
 PREFIXES = ["alpina-bespoke/dist/", ""]
