@@ -188,6 +188,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 .scenario {
   --gutter: 5.902778vw;
   --label-col: 24%;
+  --index-col: 74px;
   --journey-height: 76px;
   --journey-compact: 44px;
   --journey-inset: clamp(40px, 11.111vh, 90px);
@@ -270,7 +271,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 .step-media video { display: block; width: 100%; height: auto; background: #111; object-fit: cover; }
 .split video { height: 100%; }
 .step--bleed .step-media img { background: #111; }
-.step figcaption { display: grid; grid-template-columns: var(--label-col) minmax(0, 1fr); padding-top: 28px; }
+.step figcaption { display: grid; grid-template-columns: var(--index-col) minmax(0, 1fr); padding-top: 28px; }
 .step-no { font-size: 14px; line-height: 1.6; letter-spacing: 0.02em; color: rgb(0 0 0 / 40%); }
 .step h3, .sense h3 { font-size: clamp(20px, 1.667vw, 24px); line-height: 1.35; letter-spacing: -0.03em; }
 .step figcaption p, .sense figcaption p { max-width: 720px; margin-top: 10px; font-size: 17px; line-height: 1.65; letter-spacing: -0.03em; word-break: keep-all; }
