@@ -11,10 +11,12 @@
     <link rel="preload" href="assets/fonts/Aboreto-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css?v=202612150533">
     <link rel="stylesheet" href="branding.css?v=branding-motion">
+    <link rel="stylesheet" href="space.css">
     <!-- Protected design (designated by Jinwoo Han): loads last so it takes priority. -->
     <link rel="stylesheet" href="protected.css?v=202612150552">
-    <script src="app.js?v=20261215-branding" defer></script>
+    <script src="app.js?v=20261215-space" defer></script>
     <script type="module" src="branding.js?v=branding-motion"></script>
+    <script src="space.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
@@ -886,6 +888,402 @@
           <figure><img alt=""><figcaption></figcaption></figure>
           <button class="brand-dialog-next" type="button" aria-label="다음 이미지">›</button>
         </dialog>
+      </article>
+
+      <article class="scenario space-page" id="space-page" aria-labelledby="space-heading" hidden>
+        <div class="scenario-hero space-hero" data-tone="dark">
+          <div class="hero-media step-media" aria-hidden="true">
+            <img class="hero-video" src="assets/space/studio.webp" alt="" width="1440" height="810" decoding="async" loading="lazy">
+          </div>
+          <div class="hero-copy">
+            <p class="eyebrow" lang="en">ALPINA ISLAND — SPACE</p>
+            <h1 id="space-heading" lang="en" tabindex="-1">A Place for Bespoke</h1>
+            <p class="scenario-lead">제주의 감각이 나만의 알피나로 이어지는 공간, 도야 하우스</p>
+            <p class="scenario-lead-en" lang="en">DOYA HAUS translates the senses of Jeju into a bespoke ALPINA.</p>
+          </div>
+        </div>
+        <nav class="journey space-journey" aria-label="Space 페이지 이동">
+          <ol>
+            <li><a href="#space-concept" lang="en"><span>00</span>Concept</a></li>
+            <li><a href="#space-dock" lang="en"><span>01</span>Sampler &amp; Dock</a></li>
+            <li><a href="#space-workbench" lang="en"><span>02</span>Workbench</a></li>
+            <li><a href="#space-lounge" lang="en"><span>03</span>Furniture &amp; Lounge</a></li>
+            <li><a href="#space-process" lang="en"><span>04</span>Process</a></li>
+            <li><a href="#space-credit" lang="en"><span>05</span>Credit</a></li>
+          </ol>
+        </nav>
+
+        <section class="chapter space-chapter" id="space-concept" aria-labelledby="space-concept-heading" data-space-anchor>
+          <header class="chapter-head">
+            <p class="chapter-no" aria-hidden="true">01</p>
+            <div>
+              <h2 id="space-concept-heading" lang="en" tabindex="-1">Spatial Concept</h2>
+              <p>제주에서 채집한 감각을 나만의 알피나로 구체화하는 곳, 도야 하우스입니다.</p>
+            </div>
+          </header>
+          <div class="steps">
+            <figure class="step step--bleed" data-tone="dark">
+              <div class="step-media"><video class="space-film" data-src="assets/space/concept.mp4" width="1440" height="810" muted loop playsinline preload="none" poster="assets/space/concept-poster.webp" aria-label="도야 하우스 공간 소개 영상"></video>
+                <button class="space-film-toggle" type="button" aria-label="도야 하우스 공간 소개 영상 재생" hidden>재생</button></div>
+              <figcaption>
+                <span class="step-no">02.1</span>
+                <div>
+                  <h3 lang="en">DOYA HAUS</h3>
+                  <p>비스포크 스튜디오의 중심에는 샘플러를 연결하는 도킹 스테이션이 있습니다. 그 주위를 둘러싼 감각 존을 따라 제주에서 기록한 색과 질감, 향과 소리를 다시 만납니다.</p>
+                  <p class="en" lang="en">At DOYA HAUS, sensory zones surround the central dock, where colors, textures, scents, and sounds collected in Jeju are revisited.</p>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="chapter space-chapter" id="space-site" aria-labelledby="space-site-heading" data-space-anchor>
+          <header class="chapter-head">
+            <p class="chapter-no" aria-hidden="true">02</p>
+            <div>
+              <h2 id="space-site-heading" lang="en" tabindex="-1">Site &amp; Floor Plan</h2>
+              <p>제주 중산간의 농경지와 자연림 사이에 접근 동선, 스튜디오, 숙박 공간을 배치했습니다.</p>
+            </div>
+          </header>
+          <div class="steps">
+            <figure class="step step--bleed" data-tone="dark">
+              <div class="step-media"><img src="assets/space/site-boundary.webp" width="1440" height="810" loading="lazy" decoding="async" alt="상천리 731 대상 부지의 경계, 북쪽 방향과 거리 축척을 표시한 지도"></div>
+              <figcaption>
+                <span class="step-no">02.1</span>
+                <div>
+                  <h3 lang="en">Sangcheon-ri, Jeju</h3>
+                  <p>제주 서귀포시 안덕면 상천리 731을 선정했습니다. 20,618㎡의 넓은 부지로 기존 자연림으로 외부 시선과 소음을 줄일 수 있기 때문입니다.</p>
+                  <p class="en" lang="en">We chose the 20,618 m² site at 731 Sangcheon-ri for the space it offers to separate consultation, accommodation, and vehicle areas. The existing woodland helps screen the site from outside views and noise.</p>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="step step--bleed">
+              <div class="step-media"><div class="space-landscape">
+                  <img src="assets/space/site-approach.webp" width="641" height="351" loading="lazy" decoding="async" alt="초목이 둘러싼 상천리 진입로">
+                  <img src="assets/space/site-fields.webp" width="641" height="351" loading="lazy" decoding="async" alt="상천리의 열린 농경지">
+                  <img src="assets/space/site-ridge.webp" width="641" height="351" loading="lazy" decoding="async" alt="농경지 너머 낮은 능선과 수림">
+                  <img src="assets/space/site-trees.webp" width="641" height="351" loading="lazy" decoding="async" alt="부지 주변을 둘러싼 자연림">
+                </div></div>
+              <figcaption>
+                <span class="step-no">02.1</span>
+                <div>
+                  <h3 lang="en">Site Landscape</h3>
+                  <p>농경지 너머로 낮은 능선과 수림이 이어지고, 진입로를 따라 풀과 관목이 자랍니다. 주변 건물이 드물고 나무가 외부 시선을 가려, 소수의 오너가 조용히 머물 수 있습니다.</p>
+                  <p class="en" lang="en">Grasses and shrubs line the approach, with open fields stretching toward low ridges and woodland. Sparse development and a natural tree screen give owners a quiet, private place to stay.</p>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="step step--bleed space-diagram">
+              <div class="step-media"><img src="assets/space/space-program.webp" width="1440" height="844" loading="lazy" decoding="async" alt="도착, 이동, 비스포크 상담과 숙박 기능 간의 인접 관계를 그린 공간 프로그램"></div>
+              <figcaption>
+                <span class="step-no">02.1</span>
+                <div>
+                  <h3 lang="en">Space Program</h3>
+                  <p>2박 3일 동안 오너는 도착과 여정 상담을 시작으로 차량 인수와 반납, 비스포크 상담, 숙박까지 여러 단계를 거치며 공간 사이를 이동합니다. 각 공간의 기능과 이용 순서를 분석해 연속해서 사용하는 공간은 가깝게 연결하고, 독립적으로 운영되는 공간은 분리했습니다.</p>
+                  <p class="en" lang="en">Over a three-day, two-night stay, owners move through several spaces as they arrive, plan their journey, collect and return their car, consult on their bespoke ALPINA, and stay overnight. We analyzed how and when each space is used, placing spaces used in succession close together and separating those that function independently.</p>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="step step--bleed space-diagram">
+              <div class="step-media"><img src="assets/space/site-plan.webp" width="1440" height="810" loading="lazy" decoding="async" alt="수변 정원, 로비와 라운지, 비스포크 스튜디오, 객실과 정원 통로를 보여 주는 배치도"></div>
+              <figcaption>
+                <span class="step-no">02.2</span>
+                <div>
+                  <h3 lang="en">Site Plan</h3>
+                  <p>수변 정원을 지나 로비와 라운지로 들어서면 비스포크 스튜디오로 이어집니다. 스튜디오에서 객실까지는 정원을 바라보는 반외부 통로로 연결됩니다.</p>
+                  <p class="en" lang="en">The approach leads past a water garden to the lobby and lounge, then to the studio. A covered garden passage continues toward the guest rooms.</p>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="chapter space-chapter" id="space-cmf" aria-labelledby="space-cmf-heading" data-space-anchor>
+          <header class="chapter-head">
+            <p class="chapter-no" aria-hidden="true">03</p>
+            <div>
+              <h2 id="space-cmf-heading" lang="en" tabindex="-1">Spatial CMF</h2>
+              <p>제주의 자연 질감과 ALPINA의 정교한 금속 마감이 스튜디오의 재료 팔레트를 이룹니다.</p>
+            </div>
+          </header>
+          <div class="steps">
+            <figure class="step step--bleed space-cmf">
+              <div class="step-media"><ol class="space-materials" aria-label="CMF 소재 샘플">
+                  <li class="space-swatch space-swatch-1" style="--x:361; --y:0; --w:371; --h:452;">
+                    <img src="assets/space/cmf-1.webp" width="371" height="452" loading="lazy" decoding="async" alt="밝은 석재 표면">
+                    <span aria-hidden="true">1</span>
+                  </li>
+                  <li class="space-swatch space-swatch-2" style="--x:95; --y:114; --w:266; --h:338;">
+                    <img src="assets/space/cmf-2.webp" width="266" height="338" loading="lazy" decoding="async" alt="브러시드 메탈">
+                    <span aria-hidden="true">2</span>
+                  </li>
+                  <li class="space-swatch space-swatch-3" style="--x:314; --y:457; --w:458; --h:245;">
+                    <img src="assets/space/cmf-3.webp" width="458" height="245" loading="lazy" decoding="async" alt="짙은 무광 표면">
+                    <span aria-hidden="true">3</span>
+                  </li>
+                  <li class="space-swatch space-swatch-4" style="--x:36; --y:456; --w:274; --h:189;">
+                    <img src="assets/space/cmf-4.webp" width="274" height="189" loading="lazy" decoding="async" alt="웜 그레이 마감">
+                    <span aria-hidden="true">4</span>
+                  </li>
+                  <li class="space-swatch space-swatch-6" style="--x:674; --y:203; --w:287; --h:213;">
+                    <img src="assets/space/cmf-6.webp" width="287" height="213" loading="lazy" decoding="async" alt="딥 네이비 표면">
+                    <span aria-hidden="true">6</span>
+                  </li>
+                  <li class="space-swatch space-swatch-5" style="--x:606; --y:250; --w:276; --h:276;">
+                    <img src="assets/space/cmf-5.webp" width="276" height="276" loading="lazy" decoding="async" alt="세로 골이 있는 반투명 소재">
+                    <span aria-hidden="true">5</span>
+                  </li>
+                  <li class="space-swatch space-swatch-7" style="--x:208; --y:541; --w:227; --h:177;">
+                    <img src="assets/space/cmf-7.webp" width="227" height="177" loading="lazy" decoding="async" alt="베이지 직조 소재">
+                    <span aria-hidden="true">7</span>
+                  </li>
+                  <li class="space-swatch space-swatch-8" style="--x:0; --y:363; --w:128; --h:128;">
+                    <img src="assets/space/cmf-8.webp" width="128" height="128" loading="lazy" decoding="async" alt="거친 검은색 석재">
+                    <span aria-hidden="true">8</span>
+                  </li>
+                  <li class="space-swatch space-swatch-9" style="--x:128; --y:594; --w:210; --h:140;">
+                    <img src="assets/space/cmf-9.webp" width="210" height="140" loading="lazy" decoding="async" alt="어두운 목재 결">
+                    <span aria-hidden="true">9</span>
+                  </li>
+                </ol></div>
+              <figcaption>
+                <span class="step-no">03.1</span>
+                <div>
+                  <h3 lang="en">CMF Board</h3>
+                  <p lang="en">Inspired by Jeju’s natural textures and ALPINA’s refined craftsmanship, the CMF combines natural materials and metallic finishes with muted neutrals and deep navy accents to express understated luxury.</p>
+                  <p class="en">제주의 자연적 질감과 ALPINA의 정교한 가공미를 조화롭게 담았습니다. 저채도의 뉴트럴 컬러와 딥 네이비 포인트를 중심으로 자연 소재와 금속 마감을 결합해 절제된 럭셔리를 구현했습니다.</p>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="chapter space-chapter" id="space-arrival" aria-labelledby="space-arrival-heading" data-space-anchor>
+          <header class="chapter-head">
+            <p class="chapter-no" aria-hidden="true">04</p>
+            <div>
+              <h2 id="space-arrival-heading" lang="en" tabindex="-1">Arrival</h2>
+              <p>로비와 라운지를 지나며 제주의 풍경에서 비스포크 스튜디오로 들어갑니다.</p>
+            </div>
+          </header>
+          <div class="steps">
+            <figure class="step step--bleed">
+              <div class="step-media"><img src="assets/space/lobby.webp" width="1440" height="810" loading="lazy" decoding="async" alt="도야 하우스 메인 로비의 정원 입구와 안내 데스크"></div>
+              <figcaption>
+                <span class="step-no">04.1</span>
+                <div>
+                  <h3 lang="en">Main Lobby</h3>
+                  <p>정원에서 이어지는 로비는 도야 하우스의 첫 실내 공간입니다.</p>
+                  <p class="en" lang="en">The main lobby is the first interior space guests enter from the garden.</p>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="step step--bleed">
+              <div class="step-media"><img src="assets/space/reception.webp" width="1440" height="810" loading="lazy" decoding="async" alt="메인 로비 안에서 바라본 안내 데스크와 대기 공간"></div>
+              <figcaption>
+                <span class="step-no">04.1</span>
+                <div>
+                  <h3 lang="en">Main Lobby</h3>
+                  <p>정원에서 이어지는 로비는 도야 하우스의 첫 실내 공간입니다.</p>
+                  <p class="en" lang="en">The main lobby is the first interior space guests enter from the garden.</p>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="step step--bleed" id="space-lounge" data-space-anchor aria-labelledby="space-lounge-heading">
+              <div class="step-media"><img src="assets/space/lounge.webp" width="1440" height="810" loading="lazy" decoding="async" alt="도야 하우스 라운지의 좌석과 계단"></div>
+              <figcaption>
+                <span class="step-no">04.2</span>
+                <div>
+                  <h3 id="space-lounge-heading" tabindex="-1" lang="en">Lounge</h3>
+                  <p>스튜디오에 들어서기 전, 라운지에서 잠시 머무르며 다음 경험을 기다립니다.</p>
+                  <p class="en" lang="en">The lounge offers a place to pause before entering the Bespoke Studio.</p>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="step step--bleed">
+              <div class="step-media"><img src="assets/space/garden-passage.webp" width="1440" height="810" loading="lazy" decoding="async" alt="정원과 제주 풍경을 바라보며 비스포크 스튜디오로 이어지는 반외부 통로"></div>
+              <figcaption>
+                <span class="step-no">06.1</span>
+                <div>
+                  <h3 lang="en">The Way to Bespoke</h3>
+                  <p>반외부 통로를 걸으며 정원의 식생과 중산간 풍경을 가까이에서 마주합니다.</p>
+                  <p class="en" lang="en">The covered passage opens toward the garden and the surrounding Jeju landscape.</p>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="chapter space-chapter" id="space-studio" aria-labelledby="space-studio-heading" data-space-anchor>
+          <header class="chapter-head">
+            <p class="chapter-no" aria-hidden="true">05</p>
+            <div>
+              <h2 id="space-studio-heading" lang="en" tabindex="-1">Bespoke Studio</h2>
+              <p>중앙 도킹에서 시작해 수집한 감각을 비교하고, 차량에 적용할 방향을 정합니다.</p>
+            </div>
+          </header>
+          <div class="steps">
+            <figure class="step step--bleed space-dock" id="space-dock" data-space-anchor aria-labelledby="space-dock-heading" data-tone="dark">
+              <div class="step-media"><img src="assets/space/studio.webp" width="1440" height="810" loading="lazy" decoding="async" alt="비스포크 스튜디오의 원형 천장과 샘플러를 연결하는 중앙 도킹 스테이션"></div>
+              <nav class="space-stations" aria-label="비스포크 스튜디오 감각 존">
+                <a href="#space-dock">
+                  <span class="space-station-number" aria-hidden="true">01 <img src="assets/space/zone-arrow.svg" alt=""></span>
+                  <span class="space-station-title" lang="en">Central Dock</span>
+                  <span class="space-station-description">도킹 스테이션을 돌아 탐색 시작</span>
+                </a>
+                <a href="#space-scent">
+                  <span class="space-station-number" aria-hidden="true">02 <img src="assets/space/zone-arrow.svg" alt=""></span>
+                  <span class="space-station-title" lang="en">Scent</span>
+                  <span class="space-station-description">기록한 향 다시 맡기</span>
+                </a>
+                <a href="#space-visual">
+                  <span class="space-station-number" aria-hidden="true">03 <img src="assets/space/zone-arrow-last.svg" alt=""></span>
+                  <span class="space-station-title" lang="en">Visual &amp; Texture</span>
+                  <span class="space-station-description">색과 질감 비교하기</span>
+                </a>
+                <a href="#space-sound">
+                  <span class="space-station-number" aria-hidden="true">04</span>
+                  <span class="space-station-title" lang="en">Sound</span>
+                  <span class="space-station-description">녹음한 소리 듣기</span>
+                </a>
+              </nav>
+              <figcaption>
+                <span class="step-no">05.1</span>
+                <div>
+                  <h3 id="space-dock-heading" tabindex="-1" lang="en">Central Dock</h3>
+                  <p>중앙 스테이션에 샘플러를 꽂으면 여정에서 수집한 감각 기록이 스튜디오의 스크린과 각 존으로 이어집니다.</p>
+                  <p class="en" lang="en">Docking the Sampler connects the owner’s sensory collection to the studio screens and zones.</p>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="step step--bleed zone space-aside space-aside-left" id="space-scent" data-space-anchor aria-labelledby="space-scent-heading" data-tone="dark">
+              <div class="step-media"><div class="space-crop space-crop-scent-zone"><img src="assets/space/scent-zone.webp" width="1088" height="612" loading="lazy" decoding="async" alt="향 샘플과 시향 화면이 있는 센트 존"></div></div>
+              <figcaption>
+                <span class="step-no">05.1</span>
+                <div>
+                  <h3 id="space-scent-heading" tabindex="-1" lang="en">Scent Zone</h3>
+                  <p>전용 테스트 공간에서 여행 중 기록한 향을 다시 맡고 비교해 시그니처 향을 고릅니다.</p>
+                  <p class="en" lang="en">In the testing area, owners revisit and compare collected scents to select their signature fragrance.</p>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="step step--bleed">
+              <div class="step-media"><div class="space-scent-pair">
+                  <div class="space-crop space-crop-scent-samplers"><img src="assets/space/scent-samplers.webp" width="683" height="381" loading="lazy" decoding="async" alt="전용 테스트 공간의 향 샘플"></div>
+                  <div class="space-crop space-crop-scent-testing"><img src="assets/space/scent-testing.webp" width="683" height="381" loading="lazy" decoding="async" alt="향을 비교하고 선택하는 시향 공간 디테일"></div>
+                </div></div>
+              <figcaption>
+                <span aria-hidden="true"></span>
+                <div>
+                  <p>전용 테스트 공간에서 여행 중 기록한 향을 다시 맡고 비교해 시그니처 향을 고릅니다.</p>
+                  <p class="en" lang="en">In the testing area, owners revisit and compare collected scents to select their signature fragrance.</p>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="step step--bleed zone space-aside space-aside-right" id="space-sound" data-space-anchor aria-labelledby="space-sound-heading" data-tone="dark">
+              <div class="step-media"><div class="space-crop space-crop-sound-zone"><img src="assets/space/sound-zone.webp" width="1088" height="612" loading="lazy" decoding="async" alt="곡면 스피커와 흡음 마감이 있는 사운드 존"></div></div>
+              <figcaption>
+                <span class="step-no">04.1</span>
+                <div>
+                  <h3 id="space-sound-heading" tabindex="-1" lang="en">Sound Zone</h3>
+                  <p>곡면 스피커와 흡음 마감이 있는 공간에서 녹음한 소리를 듣고 시그니처 사운드를 정합니다.</p>
+                  <p class="en" lang="en">Owners listen to their recordings in a space with curved speakers and acoustic finishes to shape a signature sound.</p>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="space-sound-detail"><img src="assets/space/sound-detail.webp" width="416" height="416" loading="lazy" decoding="async" alt="사운드 존의 곡면 스피커와 소재 디테일"></figure>
+            <figure class="step step--bleed zone space-aside space-aside-left" id="space-visual" data-space-anchor aria-labelledby="space-visual-heading" data-tone="dark">
+              <div class="step-media"><video class="space-film" data-src="assets/space/visual.mp4" width="1088" height="612" muted loop playsinline preload="none" poster="assets/space/visual-poster.webp" aria-label="시각과 촉각 존의 컬러칩과 소재 샘플을 살펴보는 영상"></video>
+                <button class="space-film-toggle" type="button" aria-label="시각과 촉각 존의 컬러칩과 소재 샘플을 살펴보는 영상 재생" hidden>재생</button></div>
+              <figcaption>
+                <span class="step-no">05.4</span>
+                <div>
+                  <h3 id="space-visual-heading" tabindex="-1" lang="en">Visual &amp; Texture Zone</h3>
+                  <p>스크린의 컬러 칩과 실제 샘플을 비교하며 제주에서 수집한 색과 질감을 고릅니다.</p>
+                  <p class="en" lang="en">Collected colors and textures are reviewed as on-screen color chips and physical samples.</p>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="space-texture-detail">
+              <div class="step-media"><video class="space-film" data-src="assets/space/texture.mp4" width="603" height="339" muted loop playsinline preload="none" poster="assets/space/texture-poster.webp" aria-label="손으로 소재의 표면 질감을 확인하는 영상"></video>
+                <button class="space-film-toggle" type="button" aria-label="손으로 소재의 표면 질감을 확인하는 영상 재생" hidden>재생</button></div>
+              <figcaption lang="en">Texture Zone</figcaption>
+            </figure>
+            <figure class="step step--bleed" id="space-workbench" data-space-anchor aria-labelledby="space-workbench-heading" data-tone="dark">
+              <div class="step-media"><img src="assets/space/workbench.webp" width="1440" height="810" loading="lazy" decoding="async" alt="오너와 큐레이터가 워크벤치에서 소재와 컬러를 비교하는 모습"></div>
+              <figcaption>
+                <span class="step-no">05.5</span>
+                <div>
+                  <h3 id="space-workbench-heading" tabindex="-1" lang="en">Explore CMF with Workbench</h3>
+                  <p>오너와 큐레이터가 워크벤치에서 색상·소재·마감 조합을 비교합니다.</p>
+                  <p class="en" lang="en">At the workbench, owners and curators compare physical samples and refine combinations of color, material, and finish.</p>
+                </div>
+              </figcaption>
+            </figure>
+            <div class="space-previews" id="space-process" data-space-anchor aria-labelledby="space-process-heading">
+            <figure class="step step--bleed" data-tone="dark">
+              <div class="step-media"><video class="space-film" data-src="assets/scenario/video/06-5-moodboard.mp4" width="1440" height="810" muted loop playsinline preload="none" poster="assets/space/moodboard-poster.webp" aria-label="곡면 스크린에 오너의 무드보드가 만들어지는 영상"></video>
+                <button class="space-film-toggle" type="button" aria-label="곡면 스크린에 오너의 무드보드가 만들어지는 영상 재생" hidden>재생</button></div>
+              <figcaption>
+                <span class="step-no">05.6</span>
+                <div>
+                  <h3 id="space-process-heading" tabindex="-1" lang="en">Personal Moodboard</h3>
+                  <p>여정에서 선택한 색과 질감, 향과 소리를 오너만의 무드보드로 정리합니다.</p>
+                  <p class="en" lang="en">The owner’s selected colors, textures, scents, and sounds come together in a personal moodboard.</p>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="step step--bleed" data-tone="dark">
+              <div class="step-media"><video class="space-film" data-src="assets/scenario/video/06-6-apply.mp4" width="1440" height="810" muted loop playsinline preload="none" poster="assets/space/exterior-poster.webp" aria-label="선택한 컬러와 마감을 적용한 알피나 외장 미리보기"></video>
+                <button class="space-film-toggle" type="button" aria-label="선택한 컬러와 마감을 적용한 알피나 외장 미리보기 재생" hidden>재생</button></div>
+              <figcaption>
+                <span class="step-no">05.7</span>
+                <div>
+                  <h3 lang="en">Exterior Preview</h3>
+                  <p>무드보드에서 고른 색과 마감이 알피나의 외장에 적용된 모습을 살펴봅니다.</p>
+                  <p class="en" lang="en">The selected colors and finishes are previewed on the ALPINA exterior.</p>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="step step--bleed" data-tone="dark">
+              <div class="step-media"><video class="space-film" data-src="assets/scenario/video/06-7-variation.mp4" width="1440" height="810" muted loop playsinline preload="none" poster="assets/space/interior-poster.webp" aria-label="알피나 실내의 컬러와 소재 조합을 비교하는 영상"></video>
+                <button class="space-film-toggle" type="button" aria-label="알피나 실내의 컬러와 소재 조합을 비교하는 영상 재생" hidden>재생</button></div>
+              <figcaption>
+                <span class="step-no">05.8</span>
+                <div>
+                  <h3 lang="en">Interior Preview</h3>
+                  <p>실내의 색과 소재 조합을 확인하며 비스포크 사양을 다듬습니다.</p>
+                  <p class="en" lang="en">The owner refines the bespoke specification by reviewing the interior colors and materials.</p>
+                </div>
+              </figcaption>
+            </figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="chapter space-chapter" id="space-stay" aria-labelledby="space-stay-heading" data-space-anchor>
+          <header class="chapter-head">
+            <p class="chapter-no" aria-hidden="true">06</p>
+            <div>
+              <h2 id="space-stay-heading" lang="en" tabindex="-1">Stay at DOYA HAUS</h2>
+              <p>스튜디오를 나서면 정원을 따라 객실로 이어지고, 오너는 알피나와 함께 여정을 돌아봅니다.</p>
+            </div>
+          </header>
+          <div class="steps">
+            <figure class="step step--bleed">
+              <div class="step-media"><img src="assets/space/guest-room.webp" width="1440" height="810" loading="lazy" decoding="async" alt="정원을 향한 큰 창을 통해 알피나를 바라볼 수 있는 도야 하우스 객실"></div>
+              <figcaption>
+                <span class="step-no">06.2</span>
+                <div>
+                  <h3 lang="en">Guest Room</h3>
+                  <p>객실에서 유리 너머로 알피나를 바라보며, 제주에서 보낸 사흘과 비스포크 경험을 돌아봅니다.</p>
+                  <p class="en" lang="en">From the guest room, owners look toward their ALPINA through the glazing and reflect on the three-day journey.</p>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+        <span class="space-credit-anchor" id="space-credit" data-space-anchor aria-hidden="true"></span>
       </article>
 
       <section class="continued-page" id="continued-page" aria-labelledby="continued-heading" hidden>
