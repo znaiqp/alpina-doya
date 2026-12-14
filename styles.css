@@ -6,6 +6,21 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: Aboreto;
+  src: url("assets/fonts/Aboreto-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+/* Gurmukhi MN is a macOS system font: used when installed, otherwise the display falls back. */
+@font-face {
+  font-family: "Doya Display";
+  src: local("Gurmukhi MN"), local("GurmukhiMN");
+  font-weight: 400;
+  font-style: normal;
+}
+
 :root {
   color-scheme: light;
   font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
@@ -14,6 +29,8 @@
   color: #000;
   background: #fff;
   --header-height: 61px;
+  --font-display: "Doya Display", "Gurmukhi MN", Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-number: Aboreto, Pretendard, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -215,7 +232,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
     calc(var(--journey-height) + var(--journey-inset) + 48px);
 }
 .eyebrow { font-size: 16px; line-height: 1.4; letter-spacing: -0.02em; color: rgb(255 255 255 / 50%); }
-.scenario-hero h1 { margin-top: 20px; font-size: clamp(44px, 5.556vw, 80px); line-height: 1.08; letter-spacing: -0.04em; outline: none; }
+.scenario-hero h1 { margin-top: 20px; font-family: var(--font-display); font-weight: 400; font-size: clamp(44px, 5.556vw, 80px); line-height: 1.08; letter-spacing: -0.05em; outline: none; }
 .scenario-lead { max-width: 760px; margin-top: 36px; font-size: clamp(18px, 1.528vw, 22px); line-height: 1.55; letter-spacing: -0.03em; word-break: keep-all; }
 .scenario-lead-en { max-width: 760px; margin-top: 8px; font-size: 15px; line-height: 1.6; letter-spacing: -0.01em; color: rgb(255 255 255 / 45%); }
 
@@ -261,8 +278,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 .chapter { padding-top: clamp(96px, 9.722vw, 140px); scroll-margin-top: calc(var(--header-height) + var(--journey-compact)); }
 .chapter-head, .steps > *:not(.step--bleed), .step--bleed figcaption { padding-inline: var(--gutter); }
 .chapter-head { display: grid; grid-template-columns: var(--label-col) minmax(0, 1fr); align-items: start; padding-bottom: clamp(40px, 4.444vw, 64px); }
-.chapter-head .chapter-no { margin: 0; color: #000; font-size: clamp(56px, 6.667vw, 96px); line-height: 0.9; letter-spacing: -0.05em; }
-.chapter-head h2 { font-size: clamp(28px, 2.778vw, 40px); line-height: 1.2; letter-spacing: -0.035em; outline: none; }
+.chapter-head .chapter-no { margin: 0; color: #000; font-family: var(--font-number); font-weight: 400; font-size: clamp(56px, 6.667vw, 96px); line-height: 0.9; letter-spacing: -0.05em; }
+.chapter-head h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 2.778vw, 40px); line-height: 1.2; letter-spacing: -0.035em; outline: none; }
 .chapter-head p { max-width: 640px; margin-top: 16px; font-size: 18px; line-height: 1.6; letter-spacing: -0.03em; color: rgb(0 0 0 / 60%); word-break: keep-all; }
 
 .steps > * + * { margin-top: var(--step-gap); }
