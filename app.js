@@ -31,6 +31,8 @@
   let scrollQueued = false;
 
   const volume = document.querySelector('#volume');
+  const seek = document.querySelector('#seek');
+  const filmTime = document.querySelector('#film-time');
   const film = document.querySelector('.film');
   // The film starts with sound. Browsers block sound until the visitor interacts with the page,
   // so it falls back to a muted start and turns the sound on at the first click, tap or key press.
@@ -309,6 +311,24 @@
     updatePlaybackControls();
   });
   video.addEventListener('pause', updatePlaybackControls);
+  // Playback bar: shows progress and lets the visitor jump to any point.
+  const clock = s => { s = Math.max(0, Math.floor(s || 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+  let seeking = false;
+  function updateProgress() {
+    const d = video.duration || 0;
+    if (!seeking) seek.value = d ? Math.round(video.currentTime / d * 1000) : 0;
+    seek.style.setProperty('--level', `${seek.value / 10}%`);
+    seek.setAttribute('aria-valuetext', `${clock(video.currentTime)} / ${clock(d)}`);
+    filmTime.textContent = `${clock(video.currentTime)} / ${clock(d)}`;
+  }
+  ['timeupdate', 'loadedmetadata', 'durationchange', 'seeked'].forEach(e => video.addEventListener(e, updateProgress));
+  seek.addEventListener('input', () => {
+    seeking = true;
+    if (video.duration) video.currentTime = seek.value / 1000 * video.duration;
+    updateProgress();
+  });
+  seek.addEventListener('change', () => { seeking = false; updateProgress(); });
+
   volume.addEventListener('input', () => {
     video.volume = Number(volume.value);
     video.muted = video.volume === 0;
