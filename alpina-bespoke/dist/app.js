@@ -34,10 +34,26 @@
   video.muted = true;
   video.defaultMuted = true;
 
+  const scenarioHero = scenarioPage.querySelector('.scenario-hero');
+  const journeyNav = document.querySelector('#journey');
+  const scenarioVideo = document.querySelector('#scenario-video');
+
   function updateHeader() {
     const visible = activePage !== 'background' || window.scrollY > 32;
     header.classList.toggle('is-visible', visible);
     header.inert = !visible;
+    // On the UX Scenario hero the header sits transparent over the film.
+    const overHero = activePage === 'ux-scenario'
+      && scenarioHero.getBoundingClientRect().bottom > header.offsetHeight;
+    header.classList.toggle('is-overlay', overHero);
+  }
+
+  // The hero film is optional: set data-src on #scenario-video once the file is in assets.
+  function playScenarioVideo() {
+    if (!scenarioVideo.dataset.src) return;
+    if (!scenarioVideo.src) scenarioVideo.src = scenarioVideo.dataset.src;
+    if (reducedMotion.matches || document.hidden || activePage !== 'ux-scenario') return;
+    scenarioVideo.play().catch(() => {});
   }
 
   function updatePlaybackControls() {
@@ -98,7 +114,8 @@
       video.pause();
       const heading = isScenario ? '#scenario-heading' : '#continued-heading';
       if (!initial) document.querySelector(heading).focus({ preventScroll: true });
-      if (isScenario) updateJourney();
+      if (isScenario) { updateJourney(); playScenarioVideo(); }
+      else if (!scenarioVideo.paused) scenarioVideo.pause();
     }
   }
 
@@ -135,11 +152,14 @@
 
   // Journey map: highlight the chapter in view and scroll to a chapter without changing the page route.
   function updateJourney() {
+    journeyNav.classList.toggle('is-stuck', journeyNav.getBoundingClientRect().top <= header.offsetHeight + 1
+      && scenarioHero.getBoundingClientRect().bottom < header.offsetHeight + journeyNav.offsetHeight + 2);
     const line = window.innerHeight * 0.45;
     let current = -1;
     chapters.forEach((chapter, index) => {
       if (chapter.getBoundingClientRect().top <= line) current = index;
     });
+    journeyNav.classList.toggle('has-current', current >= 0);
     journeyLinks.forEach((link, index) => {
       link.classList.toggle('is-passed', index < current);
       if (index === current) link.setAttribute('aria-current', 'step');
@@ -162,7 +182,7 @@
     });
   });
 
-  const revealTargets = scenarioPage.querySelectorAll('.chapter-head, .step, .sense');
+  const revealTargets = scenarioPage.querySelectorAll('.chapter-head, .step, .sense, .flow');
   if ('IntersectionObserver' in window && !reducedMotion.matches) {
     const revealer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -215,8 +235,8 @@
     }, { threshold: 0 }).observe(video);
   }
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) video.pause();
-    else void playFilm();
+    if (document.hidden) { video.pause(); scenarioVideo.pause(); }
+    else { void playFilm(); playScenarioVideo(); }
   });
 
   renderPage(true);
