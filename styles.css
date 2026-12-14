@@ -278,7 +278,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 .chapter { padding-top: clamp(96px, 9.722vw, 140px); scroll-margin-top: calc(var(--header-height) + var(--journey-compact)); }
 .chapter-head, .steps > *:not(.step--bleed), .step--bleed figcaption { padding-inline: var(--gutter); }
 .chapter-head { display: grid; grid-template-columns: var(--label-col) minmax(0, 1fr); align-items: start; padding-bottom: clamp(40px, 4.444vw, 64px); }
-.chapter-head .chapter-no { margin: 0; color: #000; font-family: var(--font-number); font-weight: 400; font-size: clamp(56px, 6.667vw, 96px); line-height: 0.9; letter-spacing: -0.05em; }
+.chapter-head .chapter-no { margin: 0; color: #000; font-family: var(--font-number); font-weight: 400; -webkit-text-stroke: 0.03125em currentColor; paint-order: stroke fill; /* 1.5px outside stroke at 96px, as in Figma */ font-size: clamp(56px, 6.667vw, 96px); line-height: 0.9; letter-spacing: -0.05em; }
 .chapter-head h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 2.778vw, 40px); line-height: 1.2; letter-spacing: -0.035em; outline: none; }
 .chapter-head p { max-width: 640px; margin-top: 16px; font-size: 18px; line-height: 1.6; letter-spacing: -0.03em; color: rgb(0 0 0 / 60%); word-break: keep-all; }
 
