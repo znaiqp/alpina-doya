@@ -248,7 +248,7 @@
   });
 
   // Journey map: highlight the chapter in view and scroll to a chapter without changing the page route.
-  const darkMedia = [...scenarioPage.querySelectorAll('[data-tone="dark"] .step-media')];
+  const darkMedia = [...scenarioPage.querySelectorAll('[data-tone="dark"] .step-media'), document.querySelector('#site-footer')];
 
   function updateJourney() {
     // Thin bar once the hero has scrolled away (chapter 01 starts); measured against the full bar height
