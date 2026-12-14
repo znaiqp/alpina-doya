@@ -303,6 +303,21 @@
     autoVideos.forEach(v => { v.src = v.dataset.src; });
   }
 
+  // Background page: cards, keyword map and direction copy animate in once when scrolled into view.
+  const bgReveals = document.querySelectorAll('#background-page [data-reveal]');
+  if ('IntersectionObserver' in window && !reducedMotion.matches) {
+    const bgRevealer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.closest('[data-reveal]').classList.add('is-in');
+        bgRevealer.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -25% 0px' });
+    bgReveals.forEach(target => bgRevealer.observe(target.querySelector('[data-reveal-anchor]') || target));
+  } else {
+    bgReveals.forEach(target => target.classList.add('is-in'));
+  }
+
   const revealTargets = scenarioPage.querySelectorAll('.chapter-head, .step, .sense, .flow');
   if ('IntersectionObserver' in window && !reducedMotion.matches) {
     const revealer = new IntersectionObserver(entries => {
