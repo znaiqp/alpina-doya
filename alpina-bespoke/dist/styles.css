@@ -157,6 +157,13 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 .fc-sound .ic-mute, .fc-sound.is-muted .ic-wave { display: none; }
 .fc-sound.is-muted .ic-mute { display: inline; }
 .fc-bottom { gap: 10px; }
+.fc-quality { position: relative; }
+.fc-quality-btn { width: auto; min-width: 26px; height: 18px; padding: 0 4px; border: 1px solid rgb(255 255 255 / 70%); border-radius: 4px; font-size: 9px; font-weight: 600; letter-spacing: 0.02em; line-height: 1; }
+.fc-menu { position: absolute; right: -8px; bottom: calc(100% + 12px); min-width: 120px; margin: 0; padding: 5px; list-style: none; background: rgb(40 40 40 / 82%); backdrop-filter: blur(24px) saturate(1.4); -webkit-backdrop-filter: blur(24px) saturate(1.4); border: 1px solid rgb(255 255 255 / 14%); border-radius: 10px; box-shadow: 0 7px 24px rgb(0 0 0 / 30%); }
+.fc-menu button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 8px; border: 0; border-radius: 6px; background: transparent; color: #fff; font-size: 12px; text-align: left; white-space: nowrap; cursor: pointer; }
+.fc-menu button::before { content: ""; width: 10px; text-align: center; font-size: 11px; }
+.fc-menu button[aria-checked="true"]::before { content: "✓"; }
+.fc-menu button:hover, .fc-menu button:focus-visible { background: rgb(255 255 255 / 14%); outline: none; }
 .fc-time { min-width: 32px; font-size: 10px; font-variant-numeric: tabular-nums; color: rgb(255 255 255 / 75%); }
 .fc-time:last-child { text-align: right; }
 

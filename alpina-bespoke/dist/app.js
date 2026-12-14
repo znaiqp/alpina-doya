@@ -325,6 +325,45 @@
   });
   seek.addEventListener('change', () => { seeking = false; updateProgress(); });
 
+  // Quality menu: swap the film file and carry on from the same moment.
+  const qualityToggle = document.querySelector('#quality-toggle');
+  const qualityMenu = document.querySelector('#quality-menu');
+  const qualityItems = [...qualityMenu.querySelectorAll('button')];
+  function setMenu(open) {
+    qualityMenu.hidden = !open;
+    qualityToggle.setAttribute('aria-expanded', String(open));
+    film.classList.toggle('menu-open', open);
+    if (open) (qualityItems.find(i => i.getAttribute('aria-checked') === 'true') || qualityItems[0]).focus();
+  }
+  qualityToggle.addEventListener('click', () => setMenu(qualityMenu.hidden));
+  document.addEventListener('pointerdown', event => {
+    if (!qualityMenu.hidden && !event.target.closest('.fc-quality')) setMenu(false);
+  });
+  qualityMenu.addEventListener('keydown', event => {
+    const i = qualityItems.indexOf(document.activeElement);
+    if (event.key === 'Escape') { setMenu(false); qualityToggle.focus(); }
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      qualityItems[(i + (event.key === 'ArrowDown' ? 1 : qualityItems.length - 1)) % qualityItems.length].focus();
+    }
+  });
+  qualityItems.forEach(item => item.addEventListener('click', () => {
+    setMenu(false);
+    qualityItems.forEach(i => i.setAttribute('aria-checked', String(i === item)));
+    qualityToggle.textContent = item.dataset.short;
+    qualityToggle.setAttribute('aria-label', `화질 선택, 현재 ${item.textContent}`);
+    const source = video.querySelector('source');
+    if (source.getAttribute('src') === item.dataset.src) return;
+    const time = video.currentTime;
+    const wasPlaying = !video.paused;
+    source.setAttribute('src', item.dataset.src);
+    video.load();
+    video.addEventListener('loadedmetadata', () => {
+      video.currentTime = Math.min(time, (video.duration || time) - 0.1);
+      if (wasPlaying) video.play().catch(() => {});
+    }, { once: true });
+  }));
+
   // Skip ±10 s, picture-in-picture and full screen.
   const skip = delta => { if (video.duration) video.currentTime = Math.min(Math.max(video.currentTime + delta, 0), video.duration - 0.1); };
   document.querySelector('#skip-back').addEventListener('click', () => skip(-10));
@@ -369,7 +408,7 @@
     film.classList.remove('hide-cursor', 'controls-off');
     clearTimeout(controlsTimer);
     controlsTimer = setTimeout(() => {
-      if (controls.matches(':hover')) return showControls();
+      if (controls.matches(':hover') || film.classList.contains('menu-open')) return showControls();
       film.classList.remove('show-controls');
       film.classList.add('hide-cursor');
     }, 2500);
@@ -379,6 +418,7 @@
   // over the film from bringing it straight back.
   controls.addEventListener('pointerleave', event => {
     if (event.pointerType !== 'mouse') return;
+    if (!qualityMenu.hidden) setMenu(false);
     suppressUntil = performance.now() + 900;
     hideControls();
   });
