@@ -388,35 +388,47 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 }
 
 /* Footer: next page and team. A blue-slate gradient rises as the footer scrolls into view. */
+/* The page stays pinned at its last screen while the footer slides up over it:
+   the page behind blurs, the gradient deepens and the next-page link rises. */
+/* --pin-top is set from script to (screen height − page height): the page sticks once its last screen is in view. */
+#main-content { position: sticky; top: var(--pin-top, 0px); }
 .site-footer {
   --rise: 0;
   position: relative;
-  min-height: max(100svh, 640px);
+  z-index: 15;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
   display: grid;
   grid-template-rows: 1fr auto;
   color: #f0efea;
   overflow: hidden;
   isolation: isolate;
+  -webkit-backdrop-filter: blur(calc(var(--rise) * 18px));
+  backdrop-filter: blur(calc(var(--rise) * 18px));
+  /* Soft top edge so the blur fades in instead of starting on a hard line. */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 120px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 120px);
 }
 .footer-glow {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(to bottom, rgb(116 148 175 / 0%) 0%, rgb(116 148 175 / 55%) 14%, #7494af 32%, #4d6378 64%, #2b3843 100%);
-  transform: translateY(calc((1 - var(--rise)) * 35%));
-  opacity: calc(0.25 + var(--rise) * 0.75);
-  will-change: transform, opacity;
+  background: linear-gradient(to bottom, rgb(116 148 175 / 18%) 0%, rgb(116 148 175 / 70%) 30%, #7494af 46%, #4d6378 72%, #2b3843 100%);
+  opacity: var(--rise);
+  will-change: opacity;
 }
 .footer-next {
   align-self: center;
   display: grid;
   justify-items: center;
   gap: 18px;
-  padding: clamp(160px, 22vh, 240px) 24px 40px;
+  padding: clamp(80px, 14vh, 160px) 24px 24px;
   text-align: center;
-  opacity: calc(var(--rise) * 1.4 - 0.2);
-  transform: translateY(calc((1 - var(--rise)) * 40px));
+  opacity: calc(var(--rise) * 1.6 - 0.6);
+  transform: translateY(calc((1 - var(--rise)) * 120px));
 }
+.footer-team { opacity: calc(var(--rise) * 2 - 1); transform: translateY(calc((1 - var(--rise)) * 40px)); }
 .footer-next-link {
   display: inline-flex;
   align-items: baseline;
@@ -458,7 +470,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   .footer-team { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
 }
 @media (max-width: 520px) {
-  .site-footer { min-height: 100svh; }
+  .site-footer { height: auto; min-height: 100svh; }
   .footer-team { grid-template-columns: 1fr; gap: 28px; --footer-gutter: 24px; }
   .footer-name { font-size: 16px; }
 }
