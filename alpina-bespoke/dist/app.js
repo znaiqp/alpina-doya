@@ -32,8 +32,9 @@
   const backgroundPage = document.querySelector('#background-page');
   const continuedPage = document.querySelector('#continued-page');
   const scenarioPage = document.querySelector('#scenario-page');
+  const spacePage = document.querySelector('#space-page');
   const brandingPage = document.querySelector('#branding-page');
-  const journeyLinks = [...document.querySelectorAll('.journey a')];
+  const journeyLinks = [...scenarioPage.querySelectorAll('.journey a')];
   const chapters = journeyLinks.map(link => document.getElementById(link.dataset.chapter));
   document.documentElement.classList.add('js');
   const video = document.querySelector('#hero-video');
@@ -170,15 +171,18 @@
   function renderPage(initial = false) {
     const requested = location.hash.slice(1).toLowerCase();
     if (requested === 'main-content') return;
-    const target = requested.startsWith('brand-') ? document.getElementById(requested) : null;
+    const target = document.getElementById(requested);
     const brandingSection = target?.matches('[data-brand-chapter]') && brandingPage.contains(target) ? target : null;
+    const spaceSection = target?.matches('[data-space-anchor]') && spacePage.contains(target) ? target : null;
+    const linkedSection = brandingSection || spaceSection;
     if (journeyLinks.some(link => link.dataset.chapter === requested)) {
       if (activePage !== 'ux-scenario') history.replaceState(null, '', '#ux-scenario');
       else return;
     }
-    const nextPage = brandingSection ? 'branding' : pages.has(requested) ? requested : 'background';
+    const nextPage = brandingSection ? 'branding' : spaceSection ? 'space' : pages.has(requested) ? requested : 'background';
     if (!initial && activePage === nextPage) {
-      if (brandingSection) focusBrandingChapter(brandingSection);
+      if (linkedSection) focusStorySection(linkedSection);
+      else if (requested === 'space') window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
       return;
     }
 
@@ -186,11 +190,13 @@
     activePage = nextPage;
     const isBackground = activePage === 'background';
     const isScenario = activePage === 'ux-scenario';
+    const isSpace = activePage === 'space';
     const isBranding = activePage === 'branding';
     backgroundPage.hidden = !isBackground;
     scenarioPage.hidden = !isScenario;
+    spacePage.hidden = !isSpace;
     brandingPage.hidden = !isBranding;
-    continuedPage.hidden = isBackground || isScenario || isBranding;
+    continuedPage.hidden = isBackground || isScenario || isSpace || isBranding;
     document.title = `${pages.get(activePage)} — Doya BMW ALPINA`;
     // @protected:start footer-next-link (designated by Jinwoo Han — do not change without his approval)
     // Footer points to the next page in the navigation order (Archive wraps to Background).
@@ -207,7 +213,7 @@
       else link.removeAttribute('aria-current');
     });
 
-    if (brandingSection) requestAnimationFrame(() => focusBrandingChapter(brandingSection));
+    if (linkedSection) requestAnimationFrame(() => focusStorySection(linkedSection));
     else if (!initial) window.scrollTo({ top: isBackground ? backgroundScroll : 0, behavior: 'instant' });
     updateHeader();
 
@@ -216,17 +222,21 @@
       void playFilm();
     } else {
       video.pause();
-      const heading = isScenario ? '#scenario-heading' : isBranding ? '#branding-heading' : '#continued-heading';
-      if (!initial && !brandingSection) document.querySelector(heading).focus({ preventScroll: true });
+      const heading = isScenario ? '#scenario-heading' : isSpace ? '#space-heading' : isBranding ? '#branding-heading' : '#continued-heading';
+      if (!initial && !linkedSection) document.querySelector(heading).focus({ preventScroll: true });
       if (isScenario) { updateJourney(); playScenarioVideo(); }
       else if (!scenarioVideo.paused) scenarioVideo.pause();
     }
     brandingPage.dispatchEvent(new CustomEvent('branding:visibility', { detail: isBranding }));
+    spacePage.dispatchEvent(new CustomEvent('space:visibility', { detail: isSpace }));
   }
 
-  function focusBrandingChapter(chapter) {
-    chapter.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth' });
-    chapter.querySelector('h2')?.focus({ preventScroll: true });
+  function focusStorySection(section) {
+    const credits = section.id === 'space-credit';
+    const destination = credits ? footer : section;
+    const heading = credits ? footer.querySelector('.footer-link') : section.querySelector('h2, h3');
+    destination.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+    heading?.focus({ preventScroll: true });
   }
 
   window.addEventListener('scroll', () => {
@@ -258,6 +268,7 @@
     event.preventDefault();
     const target = activePage === 'background' ? document.querySelector('.overview')
       : activePage === 'ux-scenario' ? scenarioPage
+      : activePage === 'space' ? spacePage
       : activePage === 'branding' ? brandingPage : continuedPage;
     target.scrollIntoView();
     main.focus({ preventScroll: true });
