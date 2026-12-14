@@ -64,6 +64,11 @@
 .site-header.is-overlay .brand img { filter: invert(1); }
 .site-header.is-overlay .navigation a { color: rgb(255 255 255 / 55%); }
 .site-header.is-overlay .navigation a:hover, .site-header.is-overlay .navigation a[aria-current="page"] { color: #fff; }
+/* Dark glass over dark media, matching the journey map (approved by Jinwoo Han, 2026-12-15). */
+.site-header.is-dark { background: rgb(0 0 0 / 22%); box-shadow: 0 1px 0 rgb(255 255 255 / 10%); }
+.site-header.is-dark .brand img { filter: invert(1); }
+.site-header.is-dark .navigation a { color: rgb(255 255 255 / 55%); }
+.site-header.is-dark .navigation a:hover, .site-header.is-dark .navigation a[aria-current="page"] { color: #fff; }
 .brand { display: flex; flex: 0 0 106px; align-items: center; }
 .brand img { display: block; width: 106px; height: auto; }
 .navigation {
