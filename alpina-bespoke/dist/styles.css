@@ -250,6 +250,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 .step-media img, .sense-media img, .flow img { display: block; width: 100%; height: auto; background: #eee; }
 .step-media video { display: block; width: 100%; height: auto; background: #111; object-fit: cover; }
 .split video { height: 100%; }
+/* Zone films are taller than the zone frame: crop to the Figma frame ratio. */
+.zone .step-media video { aspect-ratio: 843 / 485; }
+.step-media video[width="1270"] { aspect-ratio: 1270 / 714; }
 .step--bleed .step-media img { background: #111; }
 .step h3, .sense h3 { font-size: clamp(20px, 1.667vw, 24px); line-height: 1.35; letter-spacing: -0.03em; }
 .step figcaption p, .sense figcaption p { max-width: 720px; margin-top: 10px; font-size: 17px; line-height: 1.65; letter-spacing: -0.03em; word-break: keep-all; }
