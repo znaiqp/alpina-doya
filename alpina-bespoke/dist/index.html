@@ -33,19 +33,45 @@
       <div id="background-page">
         <h1 class="visually-hidden">Doya — BMW ALPINA Bespoke</h1>
         <section class="film" aria-label="Doya 브랜드 필름">
-          <video id="hero-video" loop playsinline webkit-playsinline disablepictureinpicture preload="auto" poster="assets/doya-film-poster.jpg" aria-label="Doya 브랜드 필름">
+          <video id="hero-video" loop playsinline webkit-playsinline preload="auto" poster="assets/doya-film-poster.jpg" aria-label="Doya 브랜드 필름">
             <source src="assets/doya-film-web.mp4" type="video/mp4">
             브라우저가 동영상 재생을 지원하지 않습니다.
           </video>
           <button class="film-start" id="film-start" type="button" hidden>Play film</button>
           <p class="film-status visually-hidden" id="film-status" role="status"></p>
           <div class="film-controls" role="group" aria-label="영상 재생 설정">
-            <button id="play-toggle" type="button" aria-label="영상 일시정지">Pause</button>
-            <input class="slider seek" id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="재생 위치">
-            <span class="film-time" id="film-time" aria-hidden="true">0:00 / 0:00</span>
-            <span class="control-divider" aria-hidden="true"></span>
-            <button id="sound-toggle" type="button" aria-label="영상 소리 끄기" aria-pressed="true">Sound off</button>
-            <input class="slider volume" id="volume" type="range" min="0" max="1" step="0.05" value="1" aria-label="영상 음량">
+            <div class="fc-row fc-top">
+              <div class="fc-left">
+                <button class="fc-btn fc-sound" id="sound-toggle" type="button" aria-label="영상 소리 끄기" aria-pressed="true">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="ic-speaker" d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z" fill="currentColor"/><path class="ic-wave" d="M14.5 9.2a4 4 0 0 1 0 5.6M16.9 6.9a7.3 7.3 0 0 1 0 10.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="ic-mute" d="m15 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                </button>
+                <input class="slider volume" id="volume" type="range" min="0" max="1" step="0.05" value="1" aria-label="영상 음량">
+              </div>
+              <div class="fc-center">
+                <button class="fc-btn fc-skip" id="skip-back" type="button" aria-label="10초 뒤로">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.5 6.5v11L3.5 12zM20.5 6.5v11l-8-5.5z" fill="currentColor"/></svg>
+                </button>
+                <button class="fc-btn fc-play" id="play-toggle" type="button" aria-label="영상 일시정지">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="ic-play" d="M7 4.5v15L19.5 12z" fill="currentColor"/><path class="ic-pause" d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z" fill="currentColor"/></svg>
+                </button>
+                <button class="fc-btn fc-skip" id="skip-forward" type="button" aria-label="10초 앞으로">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.5 6.5v11l8-5.5zM3.5 6.5v11l8-5.5z" fill="currentColor"/></svg>
+                </button>
+              </div>
+              <div class="fc-right">
+                <button class="fc-btn fc-pip" id="pip-toggle" type="button" aria-label="화면 속 화면" hidden>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="12" y="11.5" width="7" height="5.5" rx="1" fill="currentColor"/></svg>
+                </button>
+                <button class="fc-btn fc-full" id="fullscreen-toggle" type="button" aria-label="전체 화면">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="fc-row fc-bottom">
+              <span class="fc-time" id="time-current">00:00</span>
+              <input class="slider seek" id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="재생 위치">
+              <span class="fc-time" id="time-total">00:00</span>
+            </div>
           </div>
         </section>
 

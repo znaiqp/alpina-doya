@@ -32,7 +32,8 @@
 
   const volume = document.querySelector('#volume');
   const seek = document.querySelector('#seek');
-  const filmTime = document.querySelector('#film-time');
+  const timeCurrent = document.querySelector('#time-current');
+  const timeTotal = document.querySelector('#time-total');
   const film = document.querySelector('.film');
   // The film starts with sound. Browsers block sound until the visitor interacts with the page,
   // so it falls back to a muted start and turns the sound on at the first click, tap or key press.
@@ -102,9 +103,9 @@
   scenarioVideo.addEventListener('canplay', () => { if (scenarioVideo.paused) playScenarioVideo(); });
 
   function updatePlaybackControls() {
-    playToggle.textContent = video.paused ? 'Play' : 'Pause';
+    playToggle.classList.toggle('is-paused', video.paused);
     playToggle.setAttribute('aria-label', video.paused ? '영상 재생' : '영상 일시정지');
-    soundToggle.textContent = video.muted ? 'Sound on' : 'Sound off';
+    soundToggle.classList.toggle('is-muted', video.muted || video.volume === 0);
     volume.value = video.muted ? 0 : video.volume;
     volume.style.setProperty('--level', `${volume.value * 100}%`);
     film.classList.toggle('is-paused', video.paused && !document.hidden && activePage === 'background');
@@ -312,14 +313,15 @@
   });
   video.addEventListener('pause', updatePlaybackControls);
   // Playback bar: shows progress and lets the visitor jump to any point.
-  const clock = s => { s = Math.max(0, Math.floor(s || 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+  const clock = s => { s = Math.max(0, Math.floor(s || 0)); return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
   let seeking = false;
   function updateProgress() {
     const d = video.duration || 0;
     if (!seeking) seek.value = d ? Math.round(video.currentTime / d * 1000) : 0;
     seek.style.setProperty('--level', `${seek.value / 10}%`);
     seek.setAttribute('aria-valuetext', `${clock(video.currentTime)} / ${clock(d)}`);
-    filmTime.textContent = `${clock(video.currentTime)} / ${clock(d)}`;
+    timeCurrent.textContent = clock(video.currentTime);
+    timeTotal.textContent = clock(d);
   }
   ['timeupdate', 'loadedmetadata', 'durationchange', 'seeked'].forEach(e => video.addEventListener(e, updateProgress));
   seek.addEventListener('input', () => {
@@ -328,6 +330,27 @@
     updateProgress();
   });
   seek.addEventListener('change', () => { seeking = false; updateProgress(); });
+
+  // Skip ±10 s, picture-in-picture and full screen.
+  const skip = delta => { if (video.duration) video.currentTime = Math.min(Math.max(video.currentTime + delta, 0), video.duration - 0.1); };
+  document.querySelector('#skip-back').addEventListener('click', () => skip(-10));
+  document.querySelector('#skip-forward').addEventListener('click', () => skip(10));
+  const pipToggle = document.querySelector('#pip-toggle');
+  if (document.pictureInPictureEnabled && !video.disablePictureInPicture) {
+    pipToggle.hidden = false;
+    pipToggle.addEventListener('click', () => {
+      (document.pictureInPictureElement ? document.exitPictureInPicture() : video.requestPictureInPicture()).catch(() => {});
+    });
+  }
+  const fullToggle = document.querySelector('#fullscreen-toggle');
+  fullToggle.addEventListener('click', () => {
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    else if (film.requestFullscreen) film.requestFullscreen().catch(() => {});
+    else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+  });
+  document.addEventListener('fullscreenchange', () => {
+    fullToggle.setAttribute('aria-label', document.fullscreenElement ? '전체 화면 종료' : '전체 화면');
+  });
 
   volume.addEventListener('input', () => {
     video.volume = Number(volume.value);
