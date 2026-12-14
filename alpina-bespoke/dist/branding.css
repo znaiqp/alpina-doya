@@ -84,14 +84,15 @@
 .brand-research-findings figcaption p { margin-top: 10px; font-size: 17px; line-height: 1.65; letter-spacing: -.03em; }
 .brand-research-findings figcaption .brand-caption-ko { margin-top: 8px; font-size: 14px; line-height: 1.6; letter-spacing: -.01em; }
 .brand-caption-ko { word-break: keep-all; overflow-wrap: anywhere; }
-.brand-research-exhibits { display: grid; gap: clamp(24px, 3.889vw, 56px); margin-top: clamp(36px, 3.889vw, 56px); }
-.brand-research-exhibits img { width: 100%; height: auto; }
+.brand-research-exhibits { margin-top: clamp(36px, 3.889vw, 56px); background: #030404; color: #fff; }
+.brand-research-stage { position: relative; display: grid; min-height: clamp(480px, 56.25vw, 960px); overflow: hidden; }
+.brand-research-stage > svg { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; font-weight: 400; pointer-events: none; }
+.brand-research-art-heading { font-size: 24px; font-weight: 500; }
 .brand-keyword-slide {
   display: grid;
   place-items: center;
-  min-height: 56.8vw;
-  padding: 50px var(--gutter);
-  background: #030404;
+  min-width: 0;
+  padding: clamp(30px, 3.5vw, 50px) var(--gutter);
   color: #fff;
 }
 .brand-keyword-slide table { border-collapse: collapse; table-layout: fixed; width: 100%; text-align: center; font-size: clamp(13px, 1.25vw, 18px); line-height: 1.45; }
@@ -140,8 +141,9 @@
 }
 .brand-hero-toggle { bottom: calc(var(--journey-height) + 16px); }
 .brand-lockup { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: #121923; }
-.brand-lockup > img { width: 100%; height: 100%; object-fit: contain; }
-.brand-lockup-left { display: grid; grid-template-rows: repeat(2, 1fr); min-height: 100%; }
+.brand-lockup-left { display: grid; grid-template-rows: repeat(2, 1fr); aspect-ratio: 635 / 438; }
+.brand-logo-construction { position: relative; aspect-ratio: 635 / 438; overflow: hidden; }
+.brand-logo-construction > :is(img, svg) { position: absolute; inset: 0; width: 100%; height: 100%; }
 .brand-slogan, .brand-wordmark { position: relative; min-height: 0; display: grid; place-content: center; justify-items: center; text-align: center; }
 .brand-slogan { isolation: isolate; overflow: hidden; background: var(--journey-blue); color: #fff; }
 .brand-slogan img { position: absolute; z-index: -1; inset: -39% auto auto -10.4%; width: 115%; height: auto; max-width: none; }
@@ -167,16 +169,22 @@
 }
 .brand-scene-controls button { color: #425964; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 .brand-scene-controls button:is([aria-pressed="true"], :hover) { color: #121923; text-decoration-line: underline; }
+.brand-research-controls { padding-top: 3px; }
+.brand-research-controls button { color: #abbec5; }
+.brand-research-controls button:is([aria-pressed="true"], :hover) { color: #fff; }
+.brand-logo-controls { padding: 0; }
+[data-motion-controls][hidden], [data-motion-fallback][hidden], [data-motion-stage] svg[hidden] { display: none; }
 .brand-motif { background: var(--alpine-silver); }
 .brand-motif-stage {
+  position: relative;
   display: grid;
   place-items: center;
-  min-height: clamp(165px, 15.65vw, 340px);
-  padding: 25px var(--gutter);
+  min-height: clamp(180px, 27.08vw, 440px);
+  overflow: hidden;
 }
-.brand-motif-stage img { width: auto; height: auto; max-width: min(65vw, 336px); max-height: 120px; }
-.brand-motif-stage img.is-entering { animation: brand-motif-enter 430ms ease both; }
-@keyframes brand-motif-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.brand-motif-stage img { width: min(54vw, 405px); height: auto; }
+.brand-motif-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.brand-motion-camera { transform-box: fill-box; transform-origin: center; }
 .brand-key-visual { background: #edf4f5; }
 .brand-key-media { position: relative; aspect-ratio: 1440 / 704; }
 .brand-key-media > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
@@ -319,12 +327,14 @@ body:has(.brand-image-dialog[open]) { overflow: hidden; }
   .branding-trail a { font-size: 13px; }
   .brand-research-findings { grid-template-columns: 1fr; gap: 32px; padding-inline: var(--gutter); }
   .brand-research-findings figure:first-child figcaption, .brand-research-findings figure:last-child figcaption { padding-inline: 0; }
+  .brand-research-stage { min-height: 405px; }
   .brand-keyword-slide { padding-inline: 12px; }
+  .brand-keyword-slide table { font-size: clamp(10px, 2.65vw, 13px); }
   .brand-keyword-slide td, .brand-keyword-slide th { padding-inline: 4px; }
   .brand-core { grid-template-columns: 1fr; gap: 18px; padding-inline: max(var(--gutter), 16vw); }
   .brand-value > div { inset-inline: 16%; }
   .brand-alps { padding-block: 20px 28px; }
-  .brand-motif-stage { min-height: 155px; }
+  .brand-lockup { grid-template-columns: 1fr; }
   .brand-scene-controls { gap: 3px 14px; }
   .brand-key-controls button { font-size: 12px; }
   .brand-media-button { padding: 6px 9px; font-size: 12px; }
@@ -344,6 +354,5 @@ body:has(.brand-image-dialog[open]) { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .brand-motif-stage img.is-entering { animation: none; }
   .brand-core.is-waiting .brand-value, .brand-gallery button:hover img { opacity: 1; transform: none; }
 }
