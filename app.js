@@ -354,17 +354,34 @@
 
   // Show the controls while the pointer moves over the film; hide them after a short rest.
   let controlsTimer = 0;
-  function showControls() {
+  let suppressUntil = 0;
+  const controls = film.querySelector('.film-controls');
+  function hideControls() {
+    clearTimeout(controlsTimer);
+    film.classList.remove('show-controls');
+    film.classList.add('controls-off');
+    // A mouse click leaves focus on the button; drop it so focus does not hold the panel open.
+    if (controls.contains(document.activeElement)) document.activeElement.blur();
+  }
+  function showControls(event) {
+    if (event && event.pointerType === 'mouse' && performance.now() < suppressUntil) return;
     film.classList.add('show-controls');
-    film.classList.remove('hide-cursor');
+    film.classList.remove('hide-cursor', 'controls-off');
     clearTimeout(controlsTimer);
     controlsTimer = setTimeout(() => {
-      if (film.querySelector('.film-controls:hover')) return showControls();
+      if (controls.matches(':hover')) return showControls();
       film.classList.remove('show-controls');
       film.classList.add('hide-cursor');
     }, 2500);
   }
   ['pointermove', 'pointerdown', 'touchstart'].forEach(e => film.addEventListener(e, showControls, { passive: true }));
+  // Leaving the control panel hides it at once; a short pause stops the next mouse move
+  // over the film from bringing it straight back.
+  controls.addEventListener('pointerleave', event => {
+    if (event.pointerType !== 'mouse') return;
+    suppressUntil = performance.now() + 900;
+    hideControls();
+  });
   film.addEventListener('pointerleave', () => {
     clearTimeout(controlsTimer);
     film.classList.remove('show-controls', 'hide-cursor');
