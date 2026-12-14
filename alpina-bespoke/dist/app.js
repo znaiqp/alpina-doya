@@ -187,10 +187,15 @@
   if ('IntersectionObserver' in window) {
     const videoWatcher = new IntersectionObserver(entries => {
       entries.forEach(({ target, isIntersecting }) => {
+        // data-once films play a single time, the first time they come into view.
+        const once = 'once' in target.dataset;
         if (isIntersecting) {
+          if (once && target.dataset.played) return;
           if (!target.src) target.src = target.dataset.src;
-          if (!reducedMotion.matches && !document.hidden) target.play().catch(() => {});
-        } else if (!target.paused) target.pause();
+          if (!reducedMotion.matches && !document.hidden) {
+            target.play().then(() => { if (once) target.dataset.played = 'true'; }).catch(() => {});
+          }
+        } else if (!once && !target.paused) target.pause();
       });
     }, { rootMargin: '200px 0px' });
     autoVideos.forEach(v => videoWatcher.observe(v));
