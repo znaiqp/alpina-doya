@@ -104,8 +104,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 }
 .navigation a:hover, .navigation a[aria-current="page"] { color: #000; }
 
-.film { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #111; overflow: hidden; }
-.film video { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* The film section fills the screen; the whole film stays visible, with black bands
+   above and below (or at the sides on very wide screens) depending on the screen ratio. */
+.film { position: relative; width: 100%; height: 100vh; height: 100svh; min-height: 320px; background: #000; overflow: hidden; }
+.film video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; background: #000; }
 .film-controls {
   position: absolute;
   inset: auto 32px 28px auto;
