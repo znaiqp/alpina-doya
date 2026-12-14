@@ -117,8 +117,26 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   background: rgb(0 0 0 / 42%);
   border: 1px solid rgb(255 255 255 / 20%);
   border-radius: 100px;
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition: opacity 300ms ease, transform 300ms ease;
 }
+/* Controls appear while the pointer moves over the film, while focused, or when it is paused. */
+.film.show-controls .film-controls, .film-controls:focus-within, .film.is-paused .film-controls {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.film.hide-cursor { cursor: none; }
 .film-controls button { min-height: 28px; border: 0; padding: 0; background: transparent; color: inherit; font-size: 14px; }
+.volume { width: 84px; height: 16px; margin: 0; accent-color: #fff; cursor: pointer; background: transparent; -webkit-appearance: none; appearance: none; }
+.volume::-webkit-slider-runnable-track { height: 2px; border-radius: 2px; background: linear-gradient(to right, #fff var(--level, 100%), rgb(255 255 255 / 30%) var(--level, 100%)); }
+.volume::-webkit-slider-thumb { -webkit-appearance: none; width: 10px; height: 10px; margin-top: -4px; border-radius: 50%; background: #fff; }
+.volume::-moz-range-track { height: 2px; border-radius: 2px; background: rgb(255 255 255 / 30%); }
+.volume::-moz-range-progress { height: 2px; background: #fff; }
+.volume::-moz-range-thumb { width: 10px; height: 10px; border: 0; border-radius: 50%; background: #fff; }
+.volume:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 .control-divider { width: 1px; height: 13px; background: rgb(255 255 255 / 40%); }
 .film-start {
   position: absolute;
@@ -185,6 +203,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   .navigation a { font-size: 13px; letter-spacing: -0.39px; }
   .film-controls { right: 12px; bottom: 12px; padding: 5px 12px; gap: 12px; }
   .film-controls button { font-size: 13px; }
+  .volume { width: 64px; }
   .overview { grid-template-columns: 1fr; gap: 24px; padding: 44px 24px 52px; min-height: 224px; }
   .overview h2 { font-size: 22px; }
   .overview p { font-size: 16px; line-height: 1.65; }

@@ -30,9 +30,24 @@
   let filmInView = true;
   let scrollQueued = false;
 
-  // Set the media property as well as the HTML attribute for Safari autoplay.
-  video.muted = true;
-  video.defaultMuted = true;
+  const volume = document.querySelector('#volume');
+  const film = document.querySelector('.film');
+  // The film starts with sound. Browsers block sound until the visitor interacts with the page,
+  // so it falls back to a muted start and turns the sound on at the first click, tap or key press.
+  let soundWanted = true;
+  video.muted = false;
+  video.volume = 1;
+
+  const unlockEvents = ['pointerdown', 'keydown', 'touchend'];
+  function unlockSound() {
+    unlockEvents.forEach(e => window.removeEventListener(e, unlockSound, true));
+    if (!soundWanted) return;
+    video.muted = false;
+    if (!video.paused || (!userPaused && activePage === 'background')) video.play().catch(() => {});
+  }
+  function armSoundUnlock() {
+    unlockEvents.forEach(e => window.addEventListener(e, unlockSound, { capture: true, passive: true }));
+  }
 
   const scenarioHero = scenarioPage.querySelector('.scenario-hero');
   const journeyNav = document.querySelector('#journey');
@@ -88,6 +103,9 @@
     playToggle.textContent = video.paused ? 'Play' : 'Pause';
     playToggle.setAttribute('aria-label', video.paused ? '영상 재생' : '영상 일시정지');
     soundToggle.textContent = video.muted ? 'Sound on' : 'Sound off';
+    volume.value = video.muted ? 0 : video.volume;
+    volume.style.setProperty('--level', `${volume.value * 100}%`);
+    film.classList.toggle('is-paused', video.paused && !document.hidden && activePage === 'background');
     soundToggle.setAttribute('aria-label', video.muted ? '영상 소리 켜기' : '영상 소리 끄기');
     soundToggle.setAttribute('aria-pressed', String(!video.muted));
   }
@@ -95,7 +113,16 @@
   async function playFilm() {
     if (activePage !== 'background' || userPaused || document.hidden || !filmInView) return;
     try {
-      await video.play();
+      video.muted = !soundWanted;
+      try {
+        await video.play();
+      } catch (error) {
+        if (error.name !== 'NotAllowedError' || video.muted) throw error;
+        // Sound was blocked: start muted now, unmute on the first interaction.
+        video.muted = true;
+        await video.play();
+        armSoundUnlock();
+      }
       filmStart.hidden = true;
       filmStatus.textContent = '';
     } catch (error) {
@@ -272,6 +299,8 @@
   });
   soundToggle.addEventListener('click', () => {
     video.muted = !video.muted;
+    if (!video.muted && video.volume === 0) video.volume = 1;
+    soundWanted = !video.muted;
     updatePlaybackControls();
     if (video.paused && !userPaused) void playFilm();
   });
@@ -280,6 +309,29 @@
     updatePlaybackControls();
   });
   video.addEventListener('pause', updatePlaybackControls);
+  volume.addEventListener('input', () => {
+    video.volume = Number(volume.value);
+    video.muted = video.volume === 0;
+    soundWanted = !video.muted;
+  });
+
+  // Show the controls while the pointer moves over the film; hide them after a short rest.
+  let controlsTimer = 0;
+  function showControls() {
+    film.classList.add('show-controls');
+    film.classList.remove('hide-cursor');
+    clearTimeout(controlsTimer);
+    controlsTimer = setTimeout(() => {
+      if (film.querySelector('.film-controls:hover')) return showControls();
+      film.classList.remove('show-controls');
+      film.classList.add('hide-cursor');
+    }, 2500);
+  }
+  ['pointermove', 'pointerdown', 'touchstart'].forEach(e => film.addEventListener(e, showControls, { passive: true }));
+  film.addEventListener('pointerleave', () => {
+    clearTimeout(controlsTimer);
+    film.classList.remove('show-controls', 'hide-cursor');
+  });
   video.addEventListener('volumechange', updatePlaybackControls);
   video.addEventListener('error', () => {
     filmStatus.textContent = '영상을 불러오지 못했습니다. 페이지를 새로고침해 주세요.';
