@@ -14,7 +14,7 @@ python3 server.py
 - 아래로 스크롤하면 피그마 구성의 헤더가 나타납니다.
 - Background는 피그마의 Overview 및 조사 영역을 반영합니다.
 - UX Scenario는 피그마 2026-BMW의 Desktop - 2 / UX Scenario 프레임을 반영한 페이지입니다. 첫 메인컷은 화면 비율과 관계없이 화면을 꽉 채우고(object-fit: cover), 그 위의 여정 바는 스크롤하면 헤더 아래에 붙어 현재 단계를 표시합니다.
-- 메인컷 영상: 파일을 `dist/assets/scenario/video/`에 넣고 `#scenario-video`의 `data-src`에 경로를 적으면 재생됩니다. 비어 있으면 포스터 이미지가 보입니다.
+- 영상은 `dist/assets/scenario/video/`에 있으며, 화면에 보일 때만 불러와 재생합니다(무음 반복). 각 영상의 첫 장면 이미지가 포스터로 쓰입니다.
 - Product, Space, Branding, Archive는 To be continued 페이지입니다.
 - 모바일에서는 6개 탭을 가로로 스크롤할 수 있습니다.
 

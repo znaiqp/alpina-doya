@@ -255,6 +255,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 .steps > * + * { margin-top: var(--step-gap); }
 .steps > .flow { margin-top: clamp(24px, 3vw, 48px); }
 .step-media img, .sense-media img, .flow img { display: block; width: 100%; height: auto; background: #eee; }
+.step-media video { display: block; width: 100%; height: auto; background: #111; object-fit: cover; }
+.split video { height: 100%; }
 .step--bleed .step-media img { background: #111; }
 .step figcaption { display: grid; grid-template-columns: var(--label-col) minmax(0, 1fr); padding-top: 28px; }
 .step-no { font-size: 14px; line-height: 1.6; letter-spacing: 0.02em; color: rgb(0 0 0 / 40%); }

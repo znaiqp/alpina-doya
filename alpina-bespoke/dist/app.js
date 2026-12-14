@@ -182,6 +182,22 @@
     });
   });
 
+  // Inline films: load when near the viewport, play only while visible.
+  const autoVideos = [...scenarioPage.querySelectorAll('video.auto-video')];
+  if ('IntersectionObserver' in window) {
+    const videoWatcher = new IntersectionObserver(entries => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (isIntersecting) {
+          if (!target.src) target.src = target.dataset.src;
+          if (!reducedMotion.matches && !document.hidden) target.play().catch(() => {});
+        } else if (!target.paused) target.pause();
+      });
+    }, { rootMargin: '200px 0px' });
+    autoVideos.forEach(v => videoWatcher.observe(v));
+  } else {
+    autoVideos.forEach(v => { v.src = v.dataset.src; });
+  }
+
   const revealTargets = scenarioPage.querySelectorAll('.chapter-head, .step, .sense, .flow');
   if ('IntersectionObserver' in window && !reducedMotion.matches) {
     const revealer = new IntersectionObserver(entries => {
