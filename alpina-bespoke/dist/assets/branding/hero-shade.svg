@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1440" height="810" viewBox="0 0 1440 810" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Hero / Soft text backdrop" clip-path="url(#clip0_0_35)">
+<path id="Vector" d="M1440 0H0V810H1440V0Z" fill="url(#paint0_radial_0_35)"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_35" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(224 342) scale(738 298.89)">
+<stop stop-color="#0D192C" stop-opacity="0.82"/>
+<stop offset="0.38" stop-color="#0D192C" stop-opacity="0.74"/>
+<stop offset="0.6" stop-color="#0D192C" stop-opacity="0.56"/>
+<stop offset="0.77" stop-color="#0D192C" stop-opacity="0.24"/>
+<stop offset="1" stop-color="#0D192C" stop-opacity="0"/>
+</radialGradient>
+<clipPath id="clip0_0_35">
+<rect width="1440" height="810" fill="white"/>
+</clipPath>
+</defs>
+</svg>
