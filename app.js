@@ -32,6 +32,7 @@
   const backgroundPage = document.querySelector('#background-page');
   const continuedPage = document.querySelector('#continued-page');
   const scenarioPage = document.querySelector('#scenario-page');
+  const brandingPage = document.querySelector('#branding-page');
   const journeyLinks = [...document.querySelectorAll('.journey a')];
   const chapters = journeyLinks.map(link => document.getElementById(link.dataset.chapter));
   document.documentElement.classList.add('js');
@@ -169,20 +170,27 @@
   function renderPage(initial = false) {
     const requested = location.hash.slice(1).toLowerCase();
     if (requested === 'main-content') return;
+    const target = requested.startsWith('brand-') ? document.getElementById(requested) : null;
+    const brandingSection = target?.matches('[data-brand-chapter]') && brandingPage.contains(target) ? target : null;
     if (journeyLinks.some(link => link.dataset.chapter === requested)) {
       if (activePage !== 'ux-scenario') history.replaceState(null, '', '#ux-scenario');
       else return;
     }
-    const nextPage = pages.has(requested) ? requested : 'background';
-    if (!initial && activePage === nextPage) return;
+    const nextPage = brandingSection ? 'branding' : pages.has(requested) ? requested : 'background';
+    if (!initial && activePage === nextPage) {
+      if (brandingSection) focusBrandingChapter(brandingSection);
+      return;
+    }
 
     if (activePage === 'background' && !initial) backgroundScroll = window.scrollY;
     activePage = nextPage;
     const isBackground = activePage === 'background';
     const isScenario = activePage === 'ux-scenario';
+    const isBranding = activePage === 'branding';
     backgroundPage.hidden = !isBackground;
     scenarioPage.hidden = !isScenario;
-    continuedPage.hidden = isBackground || isScenario;
+    brandingPage.hidden = !isBranding;
+    continuedPage.hidden = isBackground || isScenario || isBranding;
     document.title = `${pages.get(activePage)} — Doya BMW ALPINA`;
     // @protected:start footer-next-link (designated by Jinwoo Han — do not change without his approval)
     // Footer points to the next page in the navigation order (Archive wraps to Background).
@@ -199,7 +207,8 @@
       else link.removeAttribute('aria-current');
     });
 
-    if (!initial) window.scrollTo({ top: isBackground ? backgroundScroll : 0, behavior: 'instant' });
+    if (brandingSection) requestAnimationFrame(() => focusBrandingChapter(brandingSection));
+    else if (!initial) window.scrollTo({ top: isBackground ? backgroundScroll : 0, behavior: 'instant' });
     updateHeader();
 
     if (isBackground) {
@@ -207,11 +216,17 @@
       void playFilm();
     } else {
       video.pause();
-      const heading = isScenario ? '#scenario-heading' : '#continued-heading';
-      if (!initial) document.querySelector(heading).focus({ preventScroll: true });
+      const heading = isScenario ? '#scenario-heading' : isBranding ? '#branding-heading' : '#continued-heading';
+      if (!initial && !brandingSection) document.querySelector(heading).focus({ preventScroll: true });
       if (isScenario) { updateJourney(); playScenarioVideo(); }
       else if (!scenarioVideo.paused) scenarioVideo.pause();
     }
+    brandingPage.dispatchEvent(new CustomEvent('branding:visibility', { detail: isBranding }));
+  }
+
+  function focusBrandingChapter(chapter) {
+    chapter.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+    chapter.querySelector('h2')?.focus({ preventScroll: true });
   }
 
   window.addEventListener('scroll', () => {
@@ -242,7 +257,8 @@
   document.querySelector('.skip-link').addEventListener('click', event => {
     event.preventDefault();
     const target = activePage === 'background' ? document.querySelector('.overview')
-      : activePage === 'ux-scenario' ? scenarioPage : continuedPage;
+      : activePage === 'ux-scenario' ? scenarioPage
+      : activePage === 'branding' ? brandingPage : continuedPage;
     target.scrollIntoView();
     main.focus({ preventScroll: true });
   });

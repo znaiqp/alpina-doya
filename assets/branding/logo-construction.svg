@@ -1,0 +1,54 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="635" height="438" viewBox="0 0 635 438" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Symbol / Construction grid" clip-path="url(#clip0_0_4)">
+<rect width="635" height="438" fill="#111722"/>
+<rect id="Construction grid / Vertical" x="29.5" width="1" height="438" fill="#4782BD" fill-opacity="0.14"/>
+<rect id="Construction grid / Vertical_2" x="61.5" width="1" height="438" fill="#4782BD" fill-opacity="0.14"/>
+<rect id="Construction grid / Vertical_3" x="93.5" width="1" height="438" fill="#4782BD" fill-opacity="0.14"/>
+<rect id="Construction grid / Vertical_4" x="125.5" width="1" height="438" fill="#4782BD" fill-opacity="0.14"/>
+<rect id="Construction grid / Vertical_5" x="157.5" width="1" height="438" fill="#4782BD" fill-opacity="0.14"/>
+<rect id="Construction grid / Vertical_6" x="189.5" width="1" height="438" fill="#4782BD" fill-opacity="0.14"/>
+<rect id="Construction grid / Vertical_7" x="221.5" width="1" height="438" fill="#4782BD" fill-opacity="0.14"/>
+<rect id="Construction grid / Vertical_8" x="253.5" width="1" height="438" fill="#4782BD" fill-opacity="0.14"/>
+<rect id="Construction grid / Vertical_9" x="285.5" width="1" height="438" fill="#4782BD" fill-opacity="0.14"/>
+<rect id="Construction grid / Vertical_10" x="317.5" width="1" height="438" fill="#4782BD" fill-opacity="0.14"/>
+<rect id="Construction grid / Vertical_11" x="349.5" width="1" height="438" fill="#4782BD" fill-opacity="0.14"/>
+<rect id="Construction grid / Vertical_12" x="381.5" width="1" height="438" fill="#4782BD" fill-opacity="0.14"/>
+<rect id="Construction grid / Vertical_13" x="413.5" width="1" height="438" fill="#4782BD" fill-opacity="0.14"/>
+<rect id="Construction grid / Vertical_14" x="445.5" width="1" height="438" fill="#4782BD" fill-opacity="0.14"/>
+<rect id="Construction grid / Vertical_15" x="477.5" width="1" height="438" fill="#4782BD" fill-opacity="0.14"/>
+<rect id="Construction grid / Vertical_16" x="509.5" width="1" height="438" fill="#4782BD" fill-opacity="0.14"/>
+<rect id="Construction grid / Vertical_17" x="541.5" width="1" height="438" fill="#4782BD" fill-opacity="0.14"/>
+<rect id="Construction grid / Vertical_18" x="573.5" width="1" height="438" fill="#4782BD" fill-opacity="0.14"/>
+<rect id="Construction grid / Vertical_19" x="605.5" width="1" height="438" fill="#4782BD" fill-opacity="0.14"/>
+<rect id="Construction grid / Horizontal" y="27" width="635" height="1" fill="#4782BD" fill-opacity="0.14"/>
+<rect id="Construction grid / Horizontal_2" y="59" width="635" height="1" fill="#4782BD" fill-opacity="0.14"/>
+<rect id="Construction grid / Horizontal_3" y="91" width="635" height="1" fill="#4782BD" fill-opacity="0.14"/>
+<rect id="Construction grid / Horizontal_4" y="123" width="635" height="1" fill="#4782BD" fill-opacity="0.14"/>
+<rect id="Construction grid / Horizontal_5" y="155" width="635" height="1" fill="#4782BD" fill-opacity="0.14"/>
+<rect id="Construction grid / Horizontal_6" y="187" width="635" height="1" fill="#4782BD" fill-opacity="0.14"/>
+<rect id="Construction grid / Horizontal_7" y="219" width="635" height="1" fill="#4782BD" fill-opacity="0.14"/>
+<rect id="Construction grid / Horizontal_8" y="251" width="635" height="1" fill="#4782BD" fill-opacity="0.14"/>
+<rect id="Construction grid / Horizontal_9" y="283" width="635" height="1" fill="#4782BD" fill-opacity="0.14"/>
+<rect id="Construction grid / Horizontal_10" y="315" width="635" height="1" fill="#4782BD" fill-opacity="0.14"/>
+<rect id="Construction grid / Horizontal_11" y="347" width="635" height="1" fill="#4782BD" fill-opacity="0.14"/>
+<rect id="Construction grid / Horizontal_12" y="379" width="635" height="1" fill="#4782BD" fill-opacity="0.14"/>
+<rect id="Construction grid / Horizontal_13" y="411" width="635" height="1" fill="#4782BD" fill-opacity="0.14"/>
+<rect id="Center guide / Vertical" x="317.5" width="1" height="438" fill="#4782BD" fill-opacity="0.44"/>
+<rect id="Center guide / Horizontal" y="219" width="635" height="1" fill="#4782BD" fill-opacity="0.44"/>
+<g id="DOYA / Original symbol">
+<use xlink:href="#stroke0_0_4" fill="#4782BD" fill-opacity="0.28"/>
+<mask id="stroke1_0_4" fill="white">
+<use xlink:href="#stroke0_0_4"/>
+</mask>
+<path d="M430.598 302.249L500.5 302.393L395.038 135.464L328.409 135.607H265.414H251.768H239.962L134.5 302.249L161.146 302.536L253.919 154.009H339.713L430.598 302.249Z" stroke-width="2.6" stroke="#91C2F0" stroke-opacity="0.88" mask="url(#stroke1_0_4)"/>
+</g>
+<rect id="Symbol / Top guide" y="135.464" width="635" height="1" fill="#4782BD" fill-opacity="0.33"/>
+<rect id="Symbol / Baseline guide" y="302.536" width="635" height="1" fill="#4782BD" fill-opacity="0.33"/>
+</g>
+<defs>
+<clipPath id="clip0_0_4">
+<rect width="635" height="438" fill="white"/>
+</clipPath>
+<path id="stroke0_0_4" d="M430.598 302.249L500.5 302.393L395.038 135.464L328.41 135.607H265.414H251.768H239.962L134.5 302.249L161.146 302.536L253.919 154.009H339.713L430.598 302.249Z"/>
+</defs>
+</svg>

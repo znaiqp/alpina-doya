@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="122" viewBox="0 0 24 122" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Palette cursor / Exact brand-color stops">
+<rect id="Cursor / dark rim" x="9.9" width="4.2" height="48" fill="#0C1521" fill-opacity="0.86"/>
+<rect id="Cursor / white center" x="11.175" width="1.65" height="48" fill="white"/>
+<circle id="Cursor / dark outside edge" cx="12" cy="61" r="10.5" stroke-width="3" stroke="#0C1521" stroke-opacity="0.96"/>
+<rect id="Cursor / lower dark stem" x="9.9" y="74" width="4.2" height="48" fill="#0C1521" fill-opacity="0.86"/>
+<rect id="Cursor / lower light stem" x="11.175" y="74" width="1.65" height="48" fill="white"/>
+<circle id="Cursor / transparent color sample" cx="12" cy="61" r="9.6" stroke-width="1.8" stroke="white"/>
+</g>
+</svg>
