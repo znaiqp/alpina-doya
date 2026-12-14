@@ -151,9 +151,19 @@
   });
 
   // Journey map: highlight the chapter in view and scroll to a chapter without changing the page route.
+  const darkMedia = [...scenarioPage.querySelectorAll('[data-tone="dark"] .step-media')];
+
   function updateJourney() {
-    journeyNav.classList.toggle('is-stuck', journeyNav.getBoundingClientRect().top <= header.offsetHeight + 1
-      && scenarioHero.getBoundingClientRect().bottom < header.offsetHeight + journeyNav.offsetHeight + 2);
+    // Thin bar once the hero has scrolled away (chapter 01 starts); measured against the full bar height
+    // so the switch does not flicker as the bar changes size.
+    const barTop = header.offsetHeight;
+    const fullHeight = parseFloat(getComputedStyle(scenarioPage).getPropertyValue('--journey-height')) || 76;
+    const stuck = scenarioHero.getBoundingClientRect().bottom <= barTop + fullHeight;
+    journeyNav.classList.toggle('is-stuck', stuck);
+    // White ink over dark full-width media behind the bar.
+    const probe = barTop + journeyNav.offsetHeight / 2;
+    const dark = stuck && darkMedia.some(el => { const r = el.getBoundingClientRect(); return r.top <= probe && r.bottom >= probe; });
+    journeyNav.classList.toggle('is-dark', dark);
     const line = window.innerHeight * 0.45;
     let current = -1;
     chapters.forEach((chapter, index) => {

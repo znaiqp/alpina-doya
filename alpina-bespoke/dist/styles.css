@@ -13,7 +13,7 @@
   font-synthesis: none;
   color: #000;
   background: #fff;
-  --header-height: 112px;
+  --header-height: 61px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -58,7 +58,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   align-items: center;
   justify-content: space-between;
   gap: 48px;
-  padding: 40px 60px 40px 40px;
+  padding: 20px 20px 20px 30px;
   background: #fff;
   transform: translateY(-101%);
   visibility: hidden;
@@ -69,19 +69,19 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 .site-header.is-overlay .brand img { filter: invert(1); }
 .site-header.is-overlay .navigation a { color: rgb(255 255 255 / 55%); }
 .site-header.is-overlay .navigation a:hover, .site-header.is-overlay .navigation a[aria-current="page"] { color: #fff; }
-.brand { display: flex; flex: 0 0 162px; align-items: center; }
-.brand img { display: block; }
+.brand { display: flex; flex: 0 0 106px; align-items: center; }
+.brand img { display: block; width: 106px; height: auto; }
 .navigation {
   display: flex;
   align-items: center;
-  gap: clamp(22px, 4.861111vw, 70px);
+  gap: clamp(20px, 3.703704vw, 53px);
   white-space: nowrap;
 }
 .navigation a {
   flex: 0 0 auto;
-  font-size: 18px;
-  line-height: 1.3;
-  letter-spacing: -0.54px;
+  font-size: 14px;
+  line-height: 1.25;
+  letter-spacing: -0.42px;
   color: rgb(0 0 0 / 50%);
   transition: color 160ms ease;
 }
@@ -151,20 +151,21 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 
 
 @media (max-width: 1100px) {
-  :root { --header-height: 96px; }
-  .site-header { padding: 32px 28px; gap: 28px; }
-  .navigation { gap: clamp(18px, 2.5vw, 28px); }
-  .navigation a { font-size: 16px; }
+  :root { --header-height: 56px; }
+  .site-header { padding: 18px 20px; gap: 24px; }
+  .navigation { gap: clamp(16px, 2.5vw, 28px); }
+  .navigation a { font-size: 13px; }
   .overview { grid-template-columns: 25% minmax(0, 1fr); }
 }
 
 @media (max-width: 760px) {
-  :root { --header-height: 116px; }
-  .site-header { flex-direction: column; align-items: stretch; gap: 18px; padding: 20px 0 0; }
-  .brand { flex: 0 0 auto; padding-inline: 22px; }
-  .navigation { gap: 28px; padding: 0 22px 18px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  :root { --header-height: 80px; }
+  .site-header { flex-direction: column; align-items: stretch; gap: 12px; padding: 14px 0 0; }
+  .brand { flex: 0 0 auto; padding-inline: 20px; }
+  .brand img { width: 92px; }
+  .navigation { gap: 24px; padding: 0 20px 12px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
   .navigation::-webkit-scrollbar { display: none; }
-  .navigation a { font-size: 14px; letter-spacing: -0.42px; }
+  .navigation a { font-size: 13px; letter-spacing: -0.39px; }
   .film-controls { right: 12px; bottom: 12px; padding: 5px 12px; gap: 12px; }
   .film-controls button { font-size: 13px; }
   .overview { grid-template-columns: 1fr; gap: 24px; padding: 44px 24px 52px; min-height: 224px; }
@@ -188,6 +189,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   --gutter: 5.902778vw;
   --label-col: 24%;
   --journey-height: 76px;
+  --journey-compact: 44px;
   --journey-inset: clamp(40px, 11.111vh, 90px);
   --step-gap: clamp(64px, 6.667vw, 96px);
 }
@@ -228,11 +230,21 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 }
 .journey.is-stuck {
   --ink: 0 0 0;
-  background: rgb(255 255 255 / 94%);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 1px 0 rgb(0 0 0 / 8%);
+  /* The bar gets thinner when stuck; the extra margin keeps the content below from jumping. */
+  margin-bottom: calc(var(--journey-inset) + var(--journey-height) - var(--journey-compact));
+  background: rgb(255 255 255 / 55%);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 1px 0 rgb(0 0 0 / 6%);
+  transition: background-color 250ms ease, box-shadow 250ms ease;
 }
+.journey.is-stuck.is-dark {
+  --ink: 255 255 255;
+  background: rgb(0 0 0 / 22%);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 10%);
+}
+.journey.is-stuck a { flex-direction: row; align-items: baseline; gap: 8px; min-height: var(--journey-compact); padding: 13px 0 11px; font-size: 14px; }
+.journey.is-stuck a span { font-size: 11px; }
 .journey ol { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; padding: 0 var(--gutter); }
 .journey a { position: relative; display: flex; flex-direction: column; gap: 4px; min-height: var(--journey-height); padding: 16px 0 14px; font-size: 15px; line-height: 1.3; letter-spacing: -0.03em; color: rgb(var(--ink) / 35%); transition: color 200ms ease; white-space: nowrap; }
 .journey a span { font-size: 12px; letter-spacing: 0.02em; }
@@ -245,7 +257,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 .journey a:focus-visible { outline-offset: -2px; }
 
 /* Chapters */
-.chapter { padding-top: clamp(96px, 9.722vw, 140px); scroll-margin-top: calc(var(--header-height) + var(--journey-height)); }
+.chapter { padding-top: clamp(96px, 9.722vw, 140px); scroll-margin-top: calc(var(--header-height) + var(--journey-compact)); }
 .chapter-head, .steps > *:not(.step--bleed), .step--bleed figcaption { padding-inline: var(--gutter); }
 .chapter-head { display: grid; grid-template-columns: var(--label-col) minmax(0, 1fr); align-items: start; padding-bottom: clamp(40px, 4.444vw, 64px); }
 .chapter-head .chapter-no { margin: 0; color: #000; font-size: clamp(56px, 6.667vw, 96px); line-height: 0.9; letter-spacing: -0.05em; }
@@ -291,15 +303,17 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   .scenario { --label-col: 20%; }
   .journey ol { gap: 12px; }
   .journey a { font-size: 13px; white-space: normal; }
+  .journey.is-stuck a { font-size: 13px; gap: 6px; }
 }
 @media (max-width: 760px) {
-  .scenario { --gutter: 24px; --journey-height: 62px; --journey-inset: 24px; --step-gap: 56px; }
+  .scenario { --gutter: 24px; --journey-height: 62px; --journey-compact: 40px; --journey-inset: 24px; --step-gap: 56px; }
   .hero-copy { padding-top: calc(var(--header-height) + 48px); }
   .scenario-lead { margin-top: 24px; }
   .journey ol { display: flex; gap: 24px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
   .journey ol::-webkit-scrollbar { display: none; }
   .journey li { flex: 0 0 auto; }
   .journey a { min-height: var(--journey-height); padding: 12px 0 10px; font-size: 13px; white-space: nowrap; }
+  .journey.is-stuck a { padding: 12px 0 10px; font-size: 13px; }
   .chapter-head, .step figcaption { grid-template-columns: 1fr; gap: 12px; }
   .chapter-head .chapter-no { font-size: 48px; }
   .chapter-head p { font-size: 16px; }
