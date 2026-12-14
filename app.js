@@ -290,7 +290,7 @@
         const once = 'once' in target.dataset;
         if (isIntersecting) {
           if (once && target.dataset.played) return;
-          if (!target.src) target.src = target.dataset.src;
+          if (!target.src) { target.muted = true; target.defaultMuted = true; target.src = target.dataset.src; }
           if (!document.hidden) {
             const attempt = startVideo(target);
             if (attempt) attempt.then(() => { if (once) target.dataset.played = 'true'; }).catch(() => {});
