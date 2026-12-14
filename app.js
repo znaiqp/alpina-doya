@@ -10,6 +10,7 @@
     ['archive', 'Archive'],
   ]);
   const header = document.querySelector('#site-header');
+  // @protected:start footer-overlay (designated by Jinwoo Han — do not change without his approval)
   const footer = document.querySelector('#site-footer');
   const footerNext = document.querySelector('#footer-next');
   const footerNextLabel = document.querySelector('#footer-next-label');
@@ -27,6 +28,7 @@
     const rise = Math.min(1, Math.max(0, (window.innerHeight - top) / Math.max(footer.offsetHeight, 1)));
     footer.style.setProperty('--rise', rise.toFixed(3));
   }
+  // @protected:end footer-overlay
   const backgroundPage = document.querySelector('#background-page');
   const continuedPage = document.querySelector('#continued-page');
   const scenarioPage = document.querySelector('#scenario-page');
@@ -72,6 +74,7 @@
   const journeyNav = document.querySelector('#journey');
   const scenarioVideo = document.querySelector('#scenario-video');
 
+  // @protected:start header-bar (designated by Jinwoo Han — do not change without his approval)
   function updateHeader() {
     const visible = activePage !== 'background' || window.scrollY > 32;
     header.classList.toggle('is-visible', visible);
@@ -81,6 +84,7 @@
       && scenarioHero.getBoundingClientRect().bottom > header.offsetHeight;
     header.classList.toggle('is-overlay', overHero);
   }
+  // @protected:end header-bar
 
   // The hero film is optional: set data-src on #scenario-video once the file is in assets.
   // Muted films may autoplay in every browser, but the property must be set too (Safari),
@@ -172,12 +176,14 @@
     scenarioPage.hidden = !isScenario;
     continuedPage.hidden = isBackground || isScenario;
     document.title = `${pages.get(activePage)} — Doya BMW ALPINA`;
+    // @protected:start footer-next-link (designated by Jinwoo Han — do not change without his approval)
     // Footer points to the next page in the navigation order (Archive wraps to Background).
     const order = [...pages.keys()];
     const next = order[(order.indexOf(activePage) + 1) % order.length];
     footerNext.href = `#${next}`;
     footerNextLabel.textContent = pages.get(next);
     footerNext.setAttribute('aria-label', `다음 페이지: ${pages.get(next)}`);
+    // @protected:end footer-next-link
     updateFooter();
 
     document.querySelectorAll('.navigation a').forEach(link => {
