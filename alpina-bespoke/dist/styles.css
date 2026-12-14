@@ -250,6 +250,11 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 .step-media img, .sense-media img, .flow img { display: block; width: 100%; height: auto; background: #eee; }
 .step-media video { display: block; width: 100%; height: auto; background: #111; object-fit: cover; }
 .split video { height: 100%; }
+/* Hide Safari's built-in play glyph and controls on the site's films; they start themselves. */
+video::-webkit-media-controls,
+video::-webkit-media-controls-start-playback-button,
+video::-webkit-media-controls-overlay-play-button,
+video::-webkit-media-controls-panel { display: none !important; -webkit-appearance: none; opacity: 0; }
 /* Zone films are taller than the zone frame: crop to the Figma frame ratio. */
 .zone .step-media video { aspect-ratio: 843 / 485; }
 .step-media video[width="1270"] { aspect-ratio: 1270 / 714; }
