@@ -49,12 +49,40 @@
   }
 
   // The hero film is optional: set data-src on #scenario-video once the file is in assets.
+  // Muted films may autoplay in every browser, but the property must be set too (Safari),
+  // and Low Power Mode or a blocked autoplay is retried on the first touch, click, key or scroll.
+  function retryOnGesture(video) {
+    if (video.dataset.retry) return;
+    video.dataset.retry = 'true';
+    const events = ['pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll'];
+    const retry = () => {
+      events.forEach(e => window.removeEventListener(e, retry, true));
+      delete video.dataset.retry;
+      video.play().catch(() => {});
+    };
+    events.forEach(e => window.addEventListener(e, retry, { capture: true, passive: true }));
+  }
+
+  function startVideo(video) {
+    video.muted = true;
+    video.defaultMuted = true;
+    const attempt = video.play();
+    if (attempt) attempt.catch(error => { if (error.name !== 'AbortError') retryOnGesture(video); });
+    return attempt;
+  }
+
   function playScenarioVideo() {
     if (!scenarioVideo.dataset.src) return;
-    if (!scenarioVideo.src) scenarioVideo.src = scenarioVideo.dataset.src;
-    if (reducedMotion.matches || document.hidden || activePage !== 'ux-scenario') return;
-    scenarioVideo.play().catch(() => {});
+    if (!scenarioVideo.getAttribute('src')) {
+      // Phones and small windows get the lighter 1280px film so it starts sooner.
+      const small = window.matchMedia('(max-width: 900px)').matches && scenarioVideo.dataset.srcSmall;
+      scenarioVideo.src = small ? scenarioVideo.dataset.srcSmall : scenarioVideo.dataset.src;
+      scenarioVideo.load();
+    }
+    if (document.hidden || activePage !== 'ux-scenario') return;
+    startVideo(scenarioVideo);
   }
+  scenarioVideo.addEventListener('canplay', () => { if (scenarioVideo.paused) playScenarioVideo(); });
 
   function updatePlaybackControls() {
     playToggle.textContent = video.paused ? 'Play' : 'Pause';
@@ -202,8 +230,9 @@
         if (isIntersecting) {
           if (once && target.dataset.played) return;
           if (!target.src) target.src = target.dataset.src;
-          if (!reducedMotion.matches && !document.hidden) {
-            target.play().then(() => { if (once) target.dataset.played = 'true'; }).catch(() => {});
+          if (!document.hidden) {
+            const attempt = startVideo(target);
+            if (attempt) attempt.then(() => { if (once) target.dataset.played = 'true'; }).catch(() => {});
           }
         } else if (!once && !target.paused) target.pause();
       });
