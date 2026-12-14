@@ -21,6 +21,14 @@
   font-style: normal;
 }
 
+@font-face {
+  font-family: Pretendard;
+  src: url("assets/fonts/Pretendard-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
@@ -409,25 +417,25 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   opacity: calc(var(--rise) * 1.4 - 0.2);
   transform: translateY(calc((1 - var(--rise)) * 40px));
 }
-.footer-eyebrow { font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(240 239 234 / 70%); }
 .footer-next-link {
   display: inline-flex;
   align-items: baseline;
-  gap: 0.28em;
+  gap: 0.2em;
   font-family: var(--font-display);
   font-weight: 400;
   font-size: clamp(48px, 8.333vw, 120px);
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.05em;
   color: #f0efea;
 }
-.footer-arrow { display: inline-block; font-family: Pretendard, sans-serif; font-weight: 300; transition: transform 300ms cubic-bezier(.2,.7,.2,1); }
+.footer-arrow { display: inline-block; flex: 0 0 auto; width: 0.72em; height: auto; align-self: center; transition: transform 300ms cubic-bezier(.2,.7,.2,1); }
 .footer-next-link:hover .footer-arrow, .footer-next-link:focus-visible .footer-arrow { transform: translateX(0.18em); }
 .footer-next-link span:last-child { background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat; transition: background-size 400ms ease; padding-bottom: 0.06em; }
 .footer-next-link:hover span:last-child, .footer-next-link:focus-visible span:last-child { background-size: 100% 1px; }
 .footer-next-link:focus-visible { outline: 2px solid #f0efea; outline-offset: 10px; }
 
 .footer-team {
+  font-weight: 500;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 32px;
