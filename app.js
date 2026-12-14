@@ -19,7 +19,6 @@
   const video = document.querySelector('#hero-video');
   const playToggle = document.querySelector('#play-toggle');
   const soundToggle = document.querySelector('#sound-toggle');
-  const filmStart = document.querySelector('#film-start');
   const filmStatus = document.querySelector('#film-status');
   const main = document.querySelector('#main-content');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -126,13 +125,13 @@
         await video.play();
         armSoundUnlock();
       }
-      filmStart.hidden = true;
       filmStatus.textContent = '';
     } catch (error) {
       if (error.name === 'AbortError') return;
       if (activePage === 'background' && !userPaused && filmInView) {
-        filmStart.hidden = false;
-        filmStatus.textContent = 'Play film 버튼을 눌러 영상을 재생하세요.';
+        // Even a muted start was blocked (e.g. Low Power Mode): the control panel stays visible
+        // while paused, and the first interaction starts the film.
+        retryOnGesture(video);
       }
     }
     updatePlaybackControls();
@@ -296,10 +295,6 @@
       video.pause();
     }
   });
-  filmStart.addEventListener('click', () => {
-    userPaused = false;
-    void playFilm();
-  });
   soundToggle.addEventListener('click', () => {
     video.muted = !video.muted;
     if (!video.muted && video.volume === 0) video.volume = 1;
@@ -308,7 +303,6 @@
     if (video.paused && !userPaused) void playFilm();
   });
   video.addEventListener('play', () => {
-    filmStart.hidden = true;
     updatePlaybackControls();
   });
   video.addEventListener('pause', updatePlaybackControls);
@@ -379,7 +373,6 @@
   video.addEventListener('error', () => {
     filmStatus.textContent = '영상을 불러오지 못했습니다. 페이지를 새로고침해 주세요.';
     filmStatus.classList.remove('visually-hidden');
-    filmStart.hidden = true;
   });
 
   if ('IntersectionObserver' in window) {
