@@ -53,7 +53,7 @@ function keyframes(animations, element, property, steps) {
   track(animations, element, property, allSteps.map(([ms, ...rest]) => [ms / duration, ...rest]));
 }
 
-function playback(region, { initial, cues = [], render, selectFrame = render }, watchViewport, reduceMotion) {
+function playback(region, { initial, cues = [], render }, watchViewport, reduceMotion) {
   const stage = region.querySelector('[data-motion-stage]');
   const controls = region.querySelector('[data-motion-controls]');
   const play = controls.querySelector('[data-motion-play]');
@@ -66,9 +66,10 @@ function playback(region, { initial, cues = [], render, selectFrame = render }, 
   let autoplay = true;
   let resume = false;
   let selected = -1;
+  let preview;
 
-  function show(draw = render) {
-    draw(time);
+  function show() {
+    render(time);
     const index = cues.findLastIndex(cue => time >= cue.start);
     if (index === selected) return;
     selected = index;
@@ -77,10 +78,11 @@ function playback(region, { initial, cues = [], render, selectFrame = render }, 
 
   function tick(now) {
     request = undefined;
-    time = Math.min(duration, time + (now - (previous ?? now)));
+    const end = preview?.end ?? duration;
+    time = Math.min(end, time + (now - (previous ?? now)));
     previous = now;
     show();
-    if (time === duration) {
+    if (time === end) {
       playing = false;
       resume = false;
     }
@@ -95,7 +97,7 @@ function playback(region, { initial, cues = [], render, selectFrame = render }, 
       request = undefined;
       previous = undefined;
     }
-    const action = playing ? 'Pause' : time === duration ? 'Replay' : 'Play';
+    const action = playing ? 'Pause' : time === (preview?.end ?? duration) ? 'Replay' : 'Play';
     if (play.textContent !== action) play.textContent = action;
     play.setAttribute('aria-label', `${action} ${play.dataset.motionLabel}`);
   }
@@ -105,7 +107,7 @@ function playback(region, { initial, cues = [], render, selectFrame = render }, 
     if (playing) {
       playing = false;
     } else {
-      if (!resume) time = 0;
+      if (!resume) time = preview?.start ?? 0;
       resume = true;
       playing = true;
       show();
@@ -115,11 +117,14 @@ function playback(region, { initial, cues = [], render, selectFrame = render }, 
 
   play.addEventListener('click', toggle);
   buttons.forEach((button, index) => button.addEventListener('click', () => {
+    const cue = cues[index];
     autoplay = false;
-    playing = false;
-    resume = false;
-    time = cues[index].still;
-    show(selectFrame);
+    preview = reduceMotion.matches ? undefined : cue.preview;
+    playing = Boolean(preview);
+    resume = playing;
+    previous = undefined;
+    time = preview?.start ?? cue.still;
+    show();
     sync();
   }));
 
@@ -379,61 +384,61 @@ function motifScene(region, watchViewport, reduceMotion) {
   const wordmarkHeight = 21.884;
   const wordmarkScale = 600 / wordmarkWidth;
   const crossfadeDuration = 700;
-  const startTimes = [620, 4000, 8000];
+  const wordmarkReturn = 440;
+  const wordmarkHold = 650;
+  const sceneStarts = [0, 4000, 8000];
+  // Highlight the A diagonal, P shoulder, and A crown in the original lettering.
+  const sourceStrokes = [[197, 0, 18, 22], [277, 0, 16, 16], [166, 0, 49, 12.5]];
   const timeline = [];
-  const crossfades = [];
-  const wordmark = svg(art, 'path', {
-    d: logoPaths.wordmark,
-    fill: midnight,
+  const defs = svg(art, 'defs');
+  const wordmarkCrops = sourceStrokes.map(([x, y, width, height], index) => {
+    const id = `brand-motif-source-${index}`;
+    svg(svg(defs, 'clipPath', { id }), 'rect', { x, y, width, height });
+    return `url(#${id})`;
+  });
+  const wordmark = svg(art, 'g', {
     transform: `translate(${centerX - wordmarkWidth * wordmarkScale / 2} ${centerY - wordmarkHeight * wordmarkScale / 2}) scale(${wordmarkScale})`,
     'data-motif-wordmark': '',
   });
-  keyframes(timeline, wordmark, 'opacity', [[startTimes[0], 1, ease], [startTimes[0] + crossfadeDuration, 0]]);
+  svg(wordmark, 'path', { d: logoPaths.wordmark, fill: midnight });
+  const highlight = svg(wordmark, 'path', { d: logoPaths.wordmark, fill: journey, 'data-motif-source-stroke': '' });
 
-  const motifs = motifPaths.map(([name, [width, height, path]], index) => {
+  const wordmarkFrames = [[0, 1]];
+  const cues = motifPaths.map(([name, [width, height, path]], index) => {
+    const start = sceneStarts[index];
+    const next = sceneStarts[index + 1];
+    const wordmarkStart = start + (index === 0 ? 0 : wordmarkReturn);
+    const fadeStart = wordmarkStart + wordmarkHold;
+    const still = fadeStart + crossfadeDuration;
+    if (index > 0) wordmarkFrames.push([start, 0, ease], [wordmarkStart, 1]);
+    wordmarkFrames.push([fadeStart, 1, ease], [still, 0]);
+
     const scale = 405 / width;
-    const shape = svg(art, 'path', {
+    const motif = svg(art, 'path', {
       d: path,
       fill: midnight,
       transform: `translate(${centerX - width * scale / 2} ${centerY - height * scale / 2}) scale(${scale})`,
       'data-motif-fill': name,
     });
-    const start = startTimes[index];
-    const next = startTimes[index + 1];
-    const frames = [[start, 0, ease], [start + crossfadeDuration, 1]];
-    if (next !== undefined) frames.push([next, 1, ease], [next + crossfadeDuration, 0]);
-    keyframes(timeline, shape, 'opacity', frames);
-    return shape;
+    const frames = [[fadeStart, 0, ease], [still, 1]];
+    if (next !== undefined) frames.push([next, 1, ease], [next + wordmarkReturn, 0]);
+    keyframes(timeline, motif, 'opacity', frames);
+    return { start, still, preview: { start: wordmarkStart, end: still + 1100 } };
   });
-  const layers = [wordmark, ...motifs];
+  keyframes(timeline, wordmark, 'opacity', wordmarkFrames);
 
-  function render(time) {
-    crossfades.forEach(animation => animation.cancel());
-    crossfades.length = 0;
-    timeline.forEach(animation => { animation.currentTime = time; });
-  }
-
-  function selectFrame(time) {
-    if (reduceMotion.matches) {
-      render(time);
-      return;
-    }
-    const visibleOpacities = layers.map(layer => Number(getComputedStyle(layer).opacity));
-    render(time);
-    layers.forEach((layer, index) => {
-      const from = visibleOpacities[index];
-      const to = Number(getComputedStyle(layer).opacity);
-      if (from !== to) {
-        crossfades.push(layer.animate([{ opacity: from }, { opacity: to }], { duration: crossfadeDuration, easing: ease }));
-      }
-    });
-  }
-
+  let sourceIndex = -1;
   playback(region, {
-    initial: 3000,
-    cues: startTimes.map((start, index) => ({ start: index === 0 ? 0 : start, still: start + crossfadeDuration })),
-    render,
-    selectFrame,
+    initial: reduceMotion.matches ? cues[0].still : 0,
+    cues,
+    render(time) {
+      const index = cues.findLastIndex(cue => time >= cue.start);
+      if (sourceIndex !== index) {
+        sourceIndex = index;
+        highlight.setAttribute('clip-path', wordmarkCrops[index]);
+      }
+      timeline.forEach(animation => { animation.currentTime = time; });
+    },
   }, watchViewport, reduceMotion);
 }
 
