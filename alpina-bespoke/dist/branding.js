@@ -41,9 +41,23 @@
   const chapters = [...page.querySelectorAll('[data-brand-chapter]')];
   const links = [...page.querySelectorAll('.branding-trail a')];
   let scrollRequest;
+  const trail = page.querySelector('.branding-trail');
+  const siteHeader = document.querySelector('#site-header');
+  const darkSurfaces = [...page.querySelectorAll('.branding-hero, .brand-research-exhibits, .brand-core, .brand-alps, .brand-lockup, .brand-slogan, .alpine-light, .brand-package-film'), document.querySelector('#site-footer')];
+  function updateTrail() {
+    const barTop = siteHeader.offsetHeight;
+    const stuck = trail.getBoundingClientRect().top <= barTop + 0.5;
+    trail.classList.toggle('is-stuck', stuck);
+    const probe = barTop + trail.offsetHeight / 2;
+    trail.classList.toggle('is-dark', stuck && darkSurfaces.some(el => {
+      const r = el.getBoundingClientRect();
+      return r.height > 0 && r.top <= probe && r.bottom >= probe;
+    }));
+  }
   function updateChapter() {
     scrollRequest = undefined;
     if (page.hidden) return;
+    updateTrail();
     const readingLine = Math.min(innerHeight * 0.38, 330);
     const chapter = chapters.findLast(section => section.getBoundingClientRect().top <= readingLine) ?? chapters[0];
     for (const link of links) {

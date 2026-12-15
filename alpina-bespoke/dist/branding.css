@@ -3,6 +3,8 @@
   --label-col: 21.18vw;
   --journey-height: 74px;
   --journey-inset: 0px;
+  --journey-compact: 44px;
+  --trail-inset: clamp(40px, 8.125vw, 117px);
   --step-gap: clamp(52px, 6.111vw, 88px);
   --alpine-silver: #e7f4f8;
   --alpina-midnight: #425964;
@@ -22,7 +24,7 @@
   flex-direction: column;
   justify-content: flex-start;
   min-height: clamp(620px, 56.736vw, 860px);
-  padding-bottom: clamp(40px, 8.125vw, 117px);
+  padding-bottom: calc(var(--journey-height) + var(--trail-inset));
   isolation: isolate;
   color: #fff;
   background: #2d3e50;
@@ -48,24 +50,48 @@
 .branding-slogan-ko { margin-top: 8px; color: rgb(255 255 255 / 90%); font-size: clamp(18px, 1.667vw, 24px); line-height: 1.35; letter-spacing: -.03em; }
 .branding-intro { margin-top: 27px; font-size: clamp(17px, 1.528vw, 22px); line-height: 1.55; letter-spacing: -.03em; }
 .branding-intro-ko { margin-top: 12px; color: rgb(255 255 255 / 84%); font-size: 15px; line-height: 1.6; letter-spacing: -.01em; }
+/* Chapter bar: sits on the hero, then sticks under the header like the journey map on the other pages. */
 .branding-trail {
+  position: sticky;
+  top: calc(var(--header-height) - 1px);
+  z-index: 10;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 17px;
+  margin-top: calc(-1 * (var(--journey-height) + var(--trail-inset)));
+  margin-bottom: var(--trail-inset);
   padding: 0 var(--gutter);
+  --ink: 255 255 255;
+  transition: background-color 250ms ease, box-shadow 250ms ease;
 }
+.branding-trail.is-stuck {
+  --ink: 0 0 0;
+  margin-bottom: calc(var(--trail-inset) + var(--journey-height) - var(--journey-compact));
+  background: rgb(255 255 255 / 55%);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 1px 0 rgb(0 0 0 / 6%);
+}
+.branding-trail.is-stuck.is-dark {
+  --ink: 255 255 255;
+  background: rgb(0 0 0 / 22%);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 10%);
+}
+.branding-trail.is-stuck a { grid-auto-flow: column; justify-content: start; align-items: baseline; gap: 8px; min-height: var(--journey-compact); padding: 13px 0 11px; font-size: 14px; }
+.branding-trail.is-stuck a span:first-child { font-size: 11px; }
 .branding-trail a {
   display: grid;
   align-content: start;
   gap: 4px;
   min-height: var(--journey-height);
   padding: 16px 0 18px;
-  border-top: 1px solid rgb(255 255 255 / 35%);
-  color: rgb(255 255 255 / 35%);
+  border-top: 1px solid rgb(var(--ink) / 35%);
+  color: rgb(var(--ink) / 35%);
+  transition: color 200ms ease;
   font-size: 15px;
 }
 .branding-trail a span:first-child { font-size: 12px; }
-.branding-trail a:is(:hover, [aria-current="location"]) { border-color: #fff; color: #fff; }
+.branding-trail a:is(:hover, [aria-current="location"]) { border-color: rgb(var(--ink)); color: rgb(var(--ink)); }
 
 .brand-chapter { padding-top: clamp(70px, 9.72vw, 140px); }
 .brand-chapter:last-of-type { padding-bottom: clamp(72px, 10vw, 145px); }
@@ -414,7 +440,7 @@ body:has(.brand-image-dialog[open]) { overflow: hidden; }
 .brand-dialog-next { right: 10px; }
 
 @media (max-width: 760px) {
-  .branding { --gutter: 24px; --journey-height: 62px; }
+  .branding { --gutter: 24px; --journey-height: 62px; --journey-compact: 40px; --trail-inset: 24px; }
   .branding-hero { min-height: 650px; justify-content: space-between; }
   .branding-hero-media .branding-hero-image { object-position: 30% center; }
   .branding-trail { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
