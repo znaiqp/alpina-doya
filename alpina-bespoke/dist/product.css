@@ -286,6 +286,10 @@
 @keyframes product-part-in {from{opacity:0}to{opacity:1}}
 .product-part-leader {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;opacity:0;transition:opacity .25s ease}
 .product-part-leader polyline {fill:none;stroke:#eef4f7;stroke-width:1.5;filter:drop-shadow(0 1px 1px #263a45);vector-effect:non-scaling-stroke}
+.product-page .product-last-frame {display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.product-page [data-complete="true"] .product-last-frame {display:block}
+.product-page [data-product-parts] .product-parts {z-index:3}
+.product-page [data-complete="true"] .product-progress::after {transform:scaleX(1)}
 .product-parts-skip {position:absolute;left:16px;bottom:16px;z-index:6;font-size:13px;padding:6px 12px}
 .product-page .product-tool-grid li {grid-column:span 2}
 .product-page .product-tool-grid li:nth-last-child(-n+2) {grid-column:span 2}

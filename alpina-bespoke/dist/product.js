@@ -62,6 +62,7 @@
   }
 
   function startFilm(video) {
+    video.closest('[data-product-parts]')?.removeAttribute('data-complete');
     loadFilm(video);
     if (video.ended || (video.hasAttribute('data-film-once') && video.currentTime >= video.duration - 1 / 15)) video.currentTime = 0;
     void video.play().catch(() => {});
@@ -200,7 +201,13 @@
     assembly.querySelector('.product-view').append(line);
     const skip = document.createElement('button'); skip.className = 'product-parts-skip product-player-button'; skip.textContent = '내부 바로 보기';
     assembly.querySelector('.product-view').append(skip);
-    skip.onclick=()=>{loadFilm(video);const finish=()=>{video.currentTime=Math.max(0,video.duration-1/30);video.pause();video.dispatchEvent(new Event('ended'))};if(Number.isFinite(video.duration))finish();else video.addEventListener('loadedmetadata',finish,{once:true})};
+    const lastFrame = document.createElement('img');
+    lastFrame.className = 'product-last-frame';
+    lastFrame.alt = video.getAttribute('aria-label') + ' 마지막 장면';
+    lastFrame.src = video.dataset.src.replace('.mp4', '-final.webp');
+    assembly.querySelector('.product-view').append(lastFrame);
+    skip.onclick=()=>{films.get(video).requested=false;video.pause();video.dispatchEvent(new Event('ended'))};
+    video.addEventListener('ended',()=>{assembly.dataset.complete='true'});
     video.addEventListener('ended',()=>{skip.hidden=true});
     video.addEventListener('play',()=>{skip.hidden=false});
 
@@ -223,6 +230,7 @@
 
     pins.hidden = !reducedMotion.matches;
     video.addEventListener('play', () => {
+      if (assembly.dataset.complete === 'true') { video.pause(); return; }
       pinned = undefined;
       show();
       pins.hidden = true;
