@@ -261,6 +261,32 @@
   .product-video-scrub .product-view { position: relative; top: auto; }
 }
 /* Product-specific media controls; shared site typography and footer are inherited. */
+.product-page {--product-gap:clamp(64px,6.667vw,96px)}
+.product-page .product-chapter + .product-chapter {padding-top:clamp(96px,9.722vw,140px)}
+.product-page .product-chapter + .product-chapter::before {top:clamp(48px,4.861vw,70px)}
+.product-page .product-pair,.product-page .product-mode-cards {column-gap:32px;row-gap:64px}
+.product-page .product-lounge-gallery img {aspect-ratio:627/782;object-fit:cover}
+.product-page .product-mode-copy strong {font-family:Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:700;font-size:clamp(20px,1.667vw,24px);line-height:1.35;letter-spacing:-.03em}
+.product-page .product-mode-copy span {font-size:17px;line-height:1.65;letter-spacing:-.03em}
+.product-page .product-mode-copy span[lang="en"] {font-size:14px;line-height:1.6;letter-spacing:-.01em;color:rgb(0 0 0 / 45%)}
+@media(max-width:760px){
+  .product-page {--product-gap:56px}
+  .product-page .product-pair,.product-page .product-mode-cards {gap:16px}
+  .product-page .product-mode-copy span {font-size:15px}
+  .product-page .product-mode-copy span[lang="en"] {font-size:14px}
+}
+@media (prefers-reduced-motion: no-preference) {
+  .product-page .product-scroll-reveal {opacity:0}
+  .product-page .product-scroll-reveal.product-revealed {
+    opacity:1;
+    animation:product-scroll-enter 700ms cubic-bezier(.2,.7,.2,1) var(--product-reveal-delay,0ms) backwards;
+  }
+  .product-page .product-scroll-reveal:focus-within {opacity:1;animation:none}
+  @keyframes product-scroll-enter {
+    from {opacity:0;translate:0 32px}
+    to {opacity:1;translate:0 0}
+  }
+}
 .product-page .product-progress {position:absolute;inset:auto 0 0;height:3px;background:#dce3e6b3;pointer-events:none;z-index:6;overflow:hidden}
 .product-progress::after {content:"";display:block;width:100%;height:100%;background:#263f4d;transform:scaleX(var(--elapsed,0));transform-origin:left}
 .product-page .product-view video {cursor:pointer;touch-action:manipulation}
