@@ -1,12 +1,17 @@
-import {
-  cloudPositions, figmaTracks, groupOutlines, groupWords, logoPaths, mandalCells, mandalWords, motifPaths,
-} from './assets/branding/motion-data.js';
+(() => {
+'use strict';
+
+const {
+  cloudPositions, figmaTracks, groupOutlines, groupWords, logoPaths, mandalWords, motifPaths,
+} = window.doyaBrandMotionData;
 
 const duration = 12200;
 const svgNamespace = 'http://www.w3.org/2000/svg';
 const silver = '#e7f4f8';
 const midnight = '#425964';
-const highlight = '#edffc0';
+const heritage = '#20222f';
+const vision = '#7ea2a3';
+const journey = '#1185c9';
 const ease = 'ease-in-out';
 
 function svg(parent, name, attributes = {}, content) {
@@ -122,7 +127,6 @@ function playback(region, { initial, cues = [], render }, watchViewport, reduceM
   stage.querySelectorAll('[data-motion-fallback]').forEach(fallback => { fallback.hidden = true; });
   stage.querySelector('svg').removeAttribute('hidden');
   show();
-  const readingArea = `${-Math.round(innerHeight * 0.15)}px 0px ${-Math.round(innerHeight * 0.26)}px`;
   watchViewport(stage, inView => {
     visible = inView;
     if (visible && autoplay) {
@@ -135,7 +139,7 @@ function playback(region, { initial, cues = [], render }, watchViewport, reduceM
       }
     }
     sync();
-  }, 0.24, readingArea);
+  }, 0.24);
   reduceMotion.addEventListener('change', () => {
     if (!reduceMotion.matches || !playing) return;
     playing = false;
@@ -155,20 +159,38 @@ function researchScene(region, watchViewport, reduceMotion) {
   figmaTrack(animations, camera, figmaTracks.research);
 
   const grid = svg(camera, 'g');
-  for (const [x, y, width, height, tint] of mandalCells) {
-    svg(grid, 'rect', {
-      x, y, width, height, fill: '#fff', 'fill-opacity': tint,
-      stroke: '#fff', 'stroke-width': 0.7, 'stroke-opacity': 0.37,
-    });
+  const left = 348.7;
+  const top = 84;
+  const cellSize = 77.2;
+  const cellPalette = [
+    '.........',
+    '.s..v..v.',
+    '.........',
+    '...vvv...',
+    '.v.vmv.v.',
+    '...vvv...',
+    '.........',
+    '.v..m..v.',
+    '.........',
+  ];
+  const cellColors = { '.': heritage, m: midnight, s: silver, v: vision };
+  for (const [row, cells] of cellPalette.entries()) {
+    for (const [column, swatch] of [...cells].entries()) {
+      svg(grid, 'rect', {
+        x: left + column * cellSize, y: top + row * cellSize,
+        width: cellSize, height: cellSize, fill: cellColors[swatch], 'fill-opacity': swatch === '.' ? 0.52 : 1,
+        stroke: silver, 'stroke-width': 0.7, 'stroke-opacity': 0.42,
+      });
+    }
   }
   keyframes(animations, grid, 'opacity', [[1660, 0, ease], [3230, 1], [4880, 1, ease], [5440, 0]]);
   const focus = svg(camera, 'g', { 'data-research-focus': '' });
   svg(focus, 'rect', {
-    x: 348.7, y: 84, width: 232.4, height: 232.4, fill: 'none', stroke: highlight, 'stroke-width': 2.2,
-    style: 'filter: drop-shadow(0 0 10px #c6ff85)',
+    x: 348.7, y: 84, width: 232.4, height: 232.4, fill: 'none', stroke: journey, 'stroke-width': 2.2,
+    style: `filter: drop-shadow(0 0 10px ${journey})`,
   });
   svg(focus, 'rect', {
-    x: 426.7, y: 161.2, width: 76.7, height: 77.7, fill: highlight, 'fill-opacity': 0.17, stroke: highlight,
+    x: 426.7, y: 161.2, width: 76.7, height: 77.7, fill: journey, 'fill-opacity': 0.12, stroke: journey,
   });
   keyframes(animations, focus, 'opacity', [[3780, 0, 'ease-out'], [4210, 1], [4640, 1, ease], [5320, 0]]);
 
@@ -176,8 +198,9 @@ function researchScene(region, watchViewport, reduceMotion) {
   const flying = svg(camera, 'g', { 'aria-hidden': 'true', 'data-flying-words': '' });
   const flights = [];
   for (const [index, [word, x, y, opacity]] of mandalWords.entries()) {
-    const light = mandalCells.some(([cx, cy, w, h, tint]) => tint > 0.5 && x > cx && x < cx + w && y > cy && y < cy + h);
-    text(settled, word, x, y, 8.25, { fill: light ? '#030404' : silver, opacity: opacity / 100 });
+    const swatch = cellPalette[Math.floor((y - top) / cellSize)]?.[Math.floor((x - left) / cellSize)];
+    const textColor = swatch === 's' || swatch === 'v' ? heritage : silver;
+    text(settled, word, x, y, 8.25, { fill: textColor, opacity: Math.max(0.84, opacity / 100) });
 
     const label = text(flying, word, x, y, 10, { fill: silver, class: 'brand-motion-camera' });
     const [cloudX, cloudY] = cloudPositions[index];
@@ -203,7 +226,7 @@ function researchScene(region, watchViewport, reduceMotion) {
 
   const clusters = svg(art, 'g', { 'data-research-groups': '' });
   for (const [x, y, d] of groupOutlines) {
-    svg(clusters, 'path', { d, transform: `translate(${x} ${y})`, fill: '#fff', stroke: '#fff', 'stroke-width': 0.75, opacity: 0.3 });
+    svg(clusters, 'path', { d, transform: `translate(${x} ${y})`, fill: heritage, 'fill-opacity': 0.55, stroke: vision, 'stroke-width': 0.75 });
   }
   text(clusters, 'Keyword Grouping', 86, 60, 24, { fill: silver, 'text-anchor': 'start', class: 'brand-research-art-heading' });
   const movingKeywords = svg(art, 'g', { 'aria-hidden': 'true', 'data-joining-keywords': '' });
@@ -212,13 +235,13 @@ function researchScene(region, watchViewport, reduceMotion) {
   groupWords.forEach(([word, x, y, opacity], index) => {
     const primary = index < headings.size;
     const label = text(clusters, word, x, y, primary ? 21 : 14, {
-      fill: primary ? highlight : silver, opacity: opacity / 100, 'font-weight': primary ? 700 : 400,
+      fill: silver, opacity: Math.max(0.84, opacity / 100), 'font-weight': primary ? 600 : 500,
     });
     if (!primary) return;
     const start = 7450 + index * 61;
     const end = 8840 + index * 72;
     const heading = headings.get(word);
-    const movingLabel = text(movingKeywords, word, 0, 0, 21, { fill: highlight, 'font-weight': 700, 'data-keyword': word });
+    const movingLabel = text(movingKeywords, word, 0, 0, 21, { fill: silver, 'font-weight': 600, 'data-keyword': word });
     keyframes(animations, movingLabel, 'opacity', [[start - 20, 0], [start + 20, 1], [end, 1, ease], [end + 260, 0]]);
     keyframes(animations, label, 'opacity', [[start, 1], [start + 30, 0]]);
     keyframes(animations, heading, 'opacity', [[end, 0, ease], [end + 240, 1]]);
@@ -392,7 +415,7 @@ function motifScene(region, watchViewport, reduceMotion) {
   }, watchViewport, reduceMotion);
 }
 
-export function setupBrandMotion(page, watchViewport, reduceMotion) {
+function setupBrandMotion(page, watchViewport, reduceMotion) {
   for (const [selector, setup] of [
     ['[data-research-motion]', researchScene],
     ['[data-logo-motion]', logoScene],
@@ -402,3 +425,6 @@ export function setupBrandMotion(page, watchViewport, reduceMotion) {
     if (region) setup(region, watchViewport, reduceMotion);
   }
 }
+
+window.setupDoyaBrandMotion = setupBrandMotion;
+})();

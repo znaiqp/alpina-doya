@@ -7,16 +7,26 @@
     <meta name="description" content="Doya — BMW ALPINA Bespoke. 감각을 발견하고 나만의 알피나를 완성하는 여정.">
     <title>Doya — BMW ALPINA Bespoke</title>
     <link rel="icon" href="assets/alpina-bespoke.svg" type="image/svg+xml">
-    <link rel="preload" href="assets/Pretendard-SemiBold.otf" as="font" type="font/otf" crossorigin>
-    <link rel="preload" href="assets/fonts/Aboreto-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css?v=202612150533">
-    <link rel="stylesheet" href="branding.css?v=branding-motion">
-    <link rel="stylesheet" href="space.css?v=20261215-product-space">
+    <link rel="stylesheet" href="branding.css?v=20261215-wayfinding">
+    <link rel="stylesheet" href="space.css?v=20261215-wayfinding">
     <link rel="stylesheet" href="product.css">
     <!-- Protected design (designated by Jinwoo Han): loads last so it takes priority. -->
     <link rel="stylesheet" href="protected.css?v=202612150552">
-    <script src="app.js?v=20261215-product-space" defer></script>
-    <script type="module" src="branding.js?v=branding-motion"></script>
+    <script>
+      // The local preview needs inline font data because file URLs have opaque origins.
+      if (location.protocol === "file:") {
+        const fonts = document.createElement("link");
+        fonts.rel = "stylesheet";
+        fonts.href = "local-fonts.css";
+        fonts.setAttribute("blocking", "render");
+        document.head.append(fonts);
+      }
+    </script>
+    <script src="app.js?v=20261215-wayfinding" defer></script>
+    <script src="assets/branding/motion-data.js?v=20261215-wayfinding" defer></script>
+    <script src="branding-motion.js?v=20261215-wayfinding" defer></script>
+    <script src="branding.js?v=20261215-wayfinding" defer></script>
     <script src="space.js?v=20261215-product-space" defer></script>
     <script src="story-journey.js" defer></script>
     <script src="product.js" defer></script>
@@ -738,7 +748,73 @@
               </div></figcaption>
             </figure>
             <figure class="step">
-              <img class="brand-wayfinding" src="assets/branding/wayfinding.webp" width="1270" height="1218" alt="입구, 이동 방향, 객실, 전시, 주차 등 24개 DOYA HAUS 안내 픽토그램" loading="lazy" decoding="async">
+              <div class="brand-pictograms" data-pictograms>
+                <div class="brand-pictogram-focus" aria-hidden="true">
+                  <img class="brand-pictogram-guide" src="assets/branding/pictograms/construction-guide.svg" width="344" height="344" alt="" loading="lazy">
+                  <div class="brand-pictogram-frame" style="--focus-animation:kf_7298_3531_opacity_0"><span class="brand-pictogram-glyph brand-pictogram-glyph--focus"><img src="assets/branding/pictograms/entrance-focus.svg" alt="" loading="lazy" decoding="async" style="--glyph-x:10.142%;--glyph-y:12.637%;--glyph-w:79.738%;--glyph-h:74.967%"></span>
+                    <div class="brand-pictogram-caption"><span lang="en">Entrance</span><span lang="ko">입구</span></div>
+                  </div>
+                  <div class="brand-pictogram-frame" style="--focus-animation:kf_7298_3546_opacity_0"><span class="brand-pictogram-glyph brand-pictogram-glyph--focus"><img src="assets/branding/pictograms/lounge-focus.svg" alt="" loading="lazy" decoding="async" style="--glyph-x:10%;--glyph-y:16.98%;--glyph-w:80%;--glyph-h:66.11%"></span>
+                    <div class="brand-pictogram-caption"><span lang="en">Lounge</span><span lang="ko">라운지</span></div>
+                  </div>
+                  <div class="brand-pictogram-frame" style="--focus-animation:kf_7298_3562_opacity_0"><span class="brand-pictogram-glyph brand-pictogram-glyph--focus"><img src="assets/branding/pictograms/information-focus.svg" alt="" loading="lazy" decoding="async" style="--glyph-x:0.038%;--glyph-y:-0.02%;--glyph-w:100%;--glyph-h:100%"></span>
+                    <div class="brand-pictogram-caption"><span lang="en">Information</span><span lang="ko">안내</span></div>
+                  </div>
+                  <div class="brand-pictogram-frame" style="--focus-animation:kf_7298_3579_opacity_0"><span class="brand-pictogram-glyph brand-pictogram-glyph--focus"><img src="assets/branding/pictograms/stairs-focus.svg" alt="" loading="lazy" decoding="async" style="--glyph-x:10.26%;--glyph-y:17.38%;--glyph-w:79.61%;--glyph-h:64.47%"></span>
+                    <div class="brand-pictogram-caption"><span lang="en">Stairs</span><span lang="ko">계단</span></div>
+                  </div>
+                  <div class="brand-pictogram-frame" style="--focus-animation:kf_7298_3597_opacity_0"><span class="brand-pictogram-glyph brand-pictogram-glyph--focus"><img src="assets/branding/pictograms/elevator-focus.svg" alt="" loading="lazy" decoding="async" style="--glyph-x:0.017%;--glyph-y:-0.038%;--glyph-w:100%;--glyph-h:100%"></span>
+                    <div class="brand-pictogram-caption"><span lang="en">Elevator</span><span lang="ko">엘리베이터</span></div>
+                  </div>
+                  <div class="brand-pictogram-frame" style="--focus-animation:kf_7298_3619_opacity_0"><span class="brand-pictogram-glyph brand-pictogram-glyph--focus"><img src="assets/branding/pictograms/wheelchair-access-focus.svg" alt="" loading="lazy" decoding="async" style="--glyph-x:10.037%;--glyph-y:10.992%;--glyph-w:84.31%;--glyph-h:77.94%"></span>
+                    <div class="brand-pictogram-caption"><span lang="en">Wheelchair access</span><span lang="ko">휠체어 접근</span></div>
+                  </div>
+                  <div class="brand-pictogram-frame" style="--focus-animation:kf_7298_3639_opacity_0"><span class="brand-pictogram-glyph brand-pictogram-glyph--focus"><img src="assets/branding/pictograms/bespoke-studio-focus.svg" alt="" loading="lazy" decoding="async" style="--glyph-x:0.017%;--glyph-y:0.032%;--glyph-w:100%;--glyph-h:100%"></span>
+                    <div class="brand-pictogram-caption"><span lang="en">Bespoke studio</span><span lang="ko">비스포크 스튜디오</span></div>
+                  </div>
+                  <div class="brand-pictogram-frame" style="--focus-animation:kf_7298_3656_opacity_0"><span class="brand-pictogram-glyph brand-pictogram-glyph--focus"><img src="assets/branding/pictograms/scent-room-focus.svg" alt="" loading="lazy" decoding="async" style="--glyph-x:-0.023%;--glyph-y:0.032%;--glyph-w:100%;--glyph-h:100%"></span>
+                    <div class="brand-pictogram-caption"><span lang="en">Scent room</span><span lang="ko">시향 공간</span></div>
+                  </div>
+                  <div class="brand-pictogram-frame" style="--focus-animation:kf_7298_3674_opacity_0"><span class="brand-pictogram-glyph brand-pictogram-glyph--focus"><img src="assets/branding/pictograms/glass-focus.svg" alt="" loading="lazy" decoding="async" style="--glyph-x:0.017%;--glyph-y:0.015%;--glyph-w:100%;--glyph-h:100%"></span>
+                    <div class="brand-pictogram-caption"><span lang="en">Glass</span><span lang="ko">잔</span></div>
+                  </div>
+                  <div class="brand-pictogram-frame" style="--focus-animation:kf_7298_3690_opacity_0"><span class="brand-pictogram-glyph brand-pictogram-glyph--focus"><img src="assets/branding/pictograms/restrooms-focus.svg" alt="" loading="lazy" decoding="async" style="--glyph-x:0.038%;--glyph-y:-0.038%;--glyph-w:100%;--glyph-h:100%"></span>
+                    <div class="brand-pictogram-caption"><span lang="en">Restrooms</span><span lang="ko">화장실</span></div>
+                  </div>
+                  <div class="brand-pictogram-frame" style="--focus-animation:kf_7298_3723_opacity_0"><span class="brand-pictogram-glyph brand-pictogram-glyph--focus"><img src="assets/branding/pictograms/exhibition-focus.svg" alt="" loading="lazy" decoding="async" style="--glyph-x:0.038%;--glyph-y:0.032%;--glyph-w:100%;--glyph-h:100%"></span>
+                    <div class="brand-pictogram-caption"><span lang="en">Exhibition</span><span lang="ko">전시</span></div>
+                  </div>
+                  <div class="brand-pictogram-frame" style="--focus-animation:kf_7298_3740_opacity_0"><span class="brand-pictogram-glyph brand-pictogram-glyph--focus"><img src="assets/branding/pictograms/photo-focus.svg" alt="" loading="lazy" decoding="async" style="--glyph-x:-0.023%;--glyph-y:-0.017%;--glyph-w:100%;--glyph-h:100%"></span>
+                    <div class="brand-pictogram-caption"><span lang="en">Photo</span><span lang="ko">촬영</span></div>
+                  </div>
+                </div>
+                <ul class="brand-pictogram-index" lang="en" aria-label="DOYA HAUS wayfinding icons">
+                  <li><span class="brand-pictogram-glyph"><img src="assets/branding/pictograms/entrance.svg" alt="" loading="lazy" decoding="async" style="--glyph-x:10.148%;--glyph-y:12.636%;--glyph-w:79.737%;--glyph-h:74.967%"></span><span>Entrance</span></li>
+                  <li><span class="brand-pictogram-glyph"><img src="assets/branding/pictograms/direction.svg" alt="" loading="lazy" decoding="async" style="--glyph-x:10.111%;--glyph-y:21.677%;--glyph-w:79.69%;--glyph-h:51.63%"></span><span>Direction</span></li>
+                  <li><span class="brand-pictogram-glyph"><img src="assets/branding/pictograms/information.svg" alt="" loading="lazy" decoding="async" style="--glyph-x:0.034%;--glyph-y:-0.023%;--glyph-w:100%;--glyph-h:100%"></span><span>Information</span></li>
+                  <li><span class="brand-pictogram-glyph"><img src="assets/branding/pictograms/exit.svg" alt="" loading="lazy" decoding="async" style="--glyph-x:9.977%;--glyph-y:11.807%;--glyph-w:79.63%;--glyph-h:76.34%"></span><span>Exit</span></li>
+                  <li><span class="brand-pictogram-glyph"><img src="assets/branding/pictograms/stairs.svg" alt="" loading="lazy" decoding="async" style="--glyph-x:10.26%;--glyph-y:17.38%;--glyph-w:79.61%;--glyph-h:64.47%"></span><span>Stairs</span></li>
+                  <li><span class="brand-pictogram-glyph"><img src="assets/branding/pictograms/elevator.svg" alt="" loading="lazy" decoding="async" style="--glyph-x:0.011%;--glyph-y:-0.034%;--glyph-w:100%;--glyph-h:100%"></span><span>Elevator</span></li>
+                  <li><span class="brand-pictogram-glyph"><img src="assets/branding/pictograms/restrooms.svg" alt="" loading="lazy" decoding="async" style="--glyph-x:0.034%;--glyph-y:-0.034%;--glyph-w:100%;--glyph-h:100%"></span><span>Restrooms</span></li>
+                  <li><span class="brand-pictogram-glyph"><img src="assets/branding/pictograms/wheelchair-access.svg" alt="" loading="lazy" decoding="async" style="--glyph-x:10.037%;--glyph-y:10.996%;--glyph-w:84.31%;--glyph-h:77.94%"></span><span>Wheelchair access</span></li>
+                  <li><span class="brand-pictogram-glyph"><img src="assets/branding/pictograms/lounge.svg" alt="" loading="lazy" decoding="async" style="--glyph-x:10%;--glyph-y:16.98%;--glyph-w:80%;--glyph-h:66.11%"></span><span>Lounge</span></li>
+                  <li><span class="brand-pictogram-glyph"><img src="assets/branding/pictograms/bespoke-studio.svg" alt="" loading="lazy" decoding="async" style="--glyph-x:0.011%;--glyph-y:0.034%;--glyph-w:100%;--glyph-h:100%"></span><span>Bespoke studio</span></li>
+                  <li><span class="brand-pictogram-glyph"><img src="assets/branding/pictograms/exhibition.svg" alt="" loading="lazy" decoding="async" style="--glyph-x:0.034%;--glyph-y:0.034%;--glyph-w:100%;--glyph-h:100%"></span><span>Exhibition</span></li>
+                  <li><span class="brand-pictogram-glyph"><img src="assets/branding/pictograms/scent-room.svg" alt="" loading="lazy" decoding="async" style="--glyph-x:-0.023%;--glyph-y:0.034%;--glyph-w:100%;--glyph-h:100%"></span><span>Scent room</span></li>
+                  <li><span class="brand-pictogram-glyph"><img src="assets/branding/pictograms/name-tag.svg" alt="" loading="lazy" decoding="async" style="--glyph-x:0%;--glyph-y:0.011%;--glyph-w:100%;--glyph-h:100%"></span><span>Name tag</span></li>
+                  <li><span class="brand-pictogram-glyph"><img src="assets/branding/pictograms/glass.svg" alt="" loading="lazy" decoding="async" style="--glyph-x:0.011%;--glyph-y:0.011%;--glyph-w:100%;--glyph-h:100%"></span><span>Glass</span></li>
+                  <li><span class="brand-pictogram-glyph"><img src="assets/branding/pictograms/unit.svg" alt="" loading="lazy" decoding="async" style="--glyph-x:10.04%;--glyph-y:11.61%;--glyph-w:80%;--glyph-h:76.13%"></span><span>Unit</span></li>
+                  <li><span class="brand-pictogram-glyph"><img src="assets/branding/pictograms/phone.svg" alt="" loading="lazy" decoding="async" style="--glyph-x:-0.023%;--glyph-y:0.011%;--glyph-w:100%;--glyph-h:100%"></span><span>Phone</span></li>
+                  <li><span class="brand-pictogram-glyph"><img src="assets/branding/pictograms/men.svg" alt="" loading="lazy" decoding="async" style="--glyph-x:33.61%;--glyph-y:10.63%;--glyph-w:32.76%;--glyph-h:78.73%"></span><span>Men</span></li>
+                  <li><span class="brand-pictogram-glyph"><img src="assets/branding/pictograms/women.svg" alt="" loading="lazy" decoding="async" style="--glyph-x:31.341%;--glyph-y:10.64%;--glyph-w:37.35%;--glyph-h:78.73%"></span><span>Women</span></li>
+                  <li><span class="brand-pictogram-glyph"><img src="assets/branding/pictograms/up.svg" alt="" loading="lazy" decoding="async" style="--glyph-x:2.18%;--glyph-y:3.23%;--glyph-w:0%;--glyph-h:0%"></span><span>Up</span></li>
+                  <li><span class="brand-pictogram-glyph"><img src="assets/branding/pictograms/down.svg" alt="" loading="lazy" decoding="async" style="--glyph-x:3.477%;--glyph-y:3.91%;--glyph-w:0%;--glyph-h:0%"></span><span>Down</span></li>
+                  <li><span class="brand-pictogram-glyph"><img src="assets/branding/pictograms/terrace.svg" alt="" loading="lazy" decoding="async" style="--glyph-x:0%;--glyph-y:-0.023%;--glyph-w:100%;--glyph-h:100%"></span><span>Terrace</span></li>
+                  <li><span class="brand-pictogram-glyph"><img src="assets/branding/pictograms/community-room.svg" alt="" loading="lazy" decoding="async" style="--glyph-x:0.011%;--glyph-y:-0.023%;--glyph-w:100%;--glyph-h:100%"></span><span>Community room</span></li>
+                  <li><span class="brand-pictogram-glyph"><img src="assets/branding/pictograms/parking.svg" alt="" loading="lazy" decoding="async" style="--glyph-x:0.034%;--glyph-y:-0.023%;--glyph-w:100%;--glyph-h:100%"></span><span>Parking</span></li>
+                  <li><span class="brand-pictogram-glyph"><img src="assets/branding/pictograms/photo.svg" alt="" loading="lazy" decoding="async" style="--glyph-x:-0.023%;--glyph-y:-0.023%;--glyph-w:100%;--glyph-h:100%"></span><span>Photo</span></li>
+                </ul>
+              </div>
               <figcaption><span class="step-no">02.4</span><div>
                 <h3 lang="en">Wayfinding Icons</h3>
                 <p lang="en">The DOYA HAUS pictograms repeat the brand’s angled lines and curves across entrances, guest rooms, and amenities.</p>
@@ -772,17 +848,17 @@
                   </div>
                   <div class="alpine-palette">
                     <div class="alpine-palette-head" lang="en">
-                      <p>ALPINA Color Palette</p><span data-alpine-selection>Alpine Silver · #E7F4F8</span>
+                      <p>ALPINA Color Palette</p>
                     </div>
                     <div class="alpine-spectrum" aria-hidden="true">
-                      <span class="alpine-marker" data-alpine-marker><img src="assets/branding/palette-cursor.svg" width="24" height="122" alt="" loading="lazy" decoding="async"></span>
+                      <span class="alpine-marker" data-alpine-marker></span>
                     </div>
                     <div class="alpine-stops" role="group" aria-label="브랜드 컬러와 알프스 시간대 선택">
-                      <button type="button" data-alpine-stop="0" data-phase="Morning" data-color="Alpine Silver" data-hex="#E7F4F8" aria-pressed="true"><span>Alpine Silver</span><span>#E7F4F8</span></button>
-                      <button type="button" data-alpine-stop="1" data-phase="Daylight" data-color="Vision Blue-Green" data-hex="#7EA2A3" aria-pressed="false"><span>Vision Blue-Green</span><span>#7EA2A3</span></button>
-                      <button type="button" data-alpine-stop="2" data-phase="Dusk" data-color="ALPINA Midnight" data-hex="#425964" aria-pressed="false"><span>ALPINA Midnight</span><span>#425964</span></button>
-                      <button type="button" data-alpine-stop="3" data-phase="Night" data-color="Heritage Blue" data-hex="#20222F" aria-pressed="false"><span>Heritage Blue</span><span>#20222F</span></button>
-                      <button type="button" data-alpine-stop="4" data-phase="Blue Hour" data-color="Journey Blue" data-hex="#1185C9" aria-pressed="false"><span>Journey Blue</span><span>#1185C9</span></button>
+                      <button type="button" data-alpine-stop="0" data-phase="Morning" data-color="Alpine Silver" data-hex="#E7F4F8" aria-label="Alpine Silver · #E7F4F8" aria-pressed="true"><span aria-hidden="true">Alpine Silver</span><span aria-hidden="true">#E7F4F8</span></button>
+                      <button type="button" data-alpine-stop="1" data-phase="Daylight" data-color="Vision Blue-Green" data-hex="#7EA2A3" aria-label="Vision Blue-Green · #7EA2A3" aria-pressed="false"><span aria-hidden="true">Vision Blue-Green</span><span aria-hidden="true">#7EA2A3</span></button>
+                      <button type="button" data-alpine-stop="2" data-phase="Dusk" data-color="ALPINA Midnight" data-hex="#425964" aria-label="ALPINA Midnight · #425964" aria-pressed="false"><span aria-hidden="true">ALPINA Midnight</span><span aria-hidden="true">#425964</span></button>
+                      <button type="button" data-alpine-stop="3" data-phase="Night" data-color="Heritage Blue" data-hex="#20222F" aria-label="Heritage Blue · #20222F" aria-pressed="false"><span aria-hidden="true">Heritage Blue</span><span aria-hidden="true">#20222F</span></button>
+                      <button type="button" data-alpine-stop="4" data-phase="Blue Hour" data-color="Journey Blue" data-hex="#1185C9" aria-label="Journey Blue · #1185C9" aria-pressed="false"><span aria-hidden="true">Journey Blue</span><span aria-hidden="true">#1185C9</span></button>
                     </div>
                     <div class="alpine-controls">
                       <button type="button" data-alpine-play>Play</button>
@@ -882,6 +958,12 @@
                 <video data-brand-film data-src="assets/branding/package-film.mp4" muted loop playsinline preload="none" poster="assets/branding/package-poster.webp" width="1440" height="900" aria-label="DOYA 패키지 필름"></video>
                 <button class="brand-media-button" type="button" data-brand-film-toggle data-film-label="package film">Play package film</button>
               </div>
+            </div>
+            <div class="step step--bleed step-media">
+              <img src="assets/branding/package-dielines.png" width="1440" height="810" alt="대형 패키지와 소형 샘플러 패키지의 도면. 각 부품의 그래픽과 재단선, 접는 선을 보여줍니다." loading="lazy" decoding="async">
+            </div>
+            <div class="step step--bleed step-media brand-carry-packaging">
+              <img src="assets/branding/carry-packaging.webp" width="1600" height="893" alt="DOYA 휴대 패키지 디자인" loading="lazy" decoding="async">
             </div>
           </div>
         </section>
@@ -1399,7 +1481,7 @@
       <article class="scenario space-page" id="space-page" aria-labelledby="space-heading" data-story-journey="space" hidden>
         <div class="scenario-hero space-hero" data-tone="dark">
           <div class="hero-media step-media" aria-hidden="true">
-            <img class="hero-video" src="assets/space/studio.webp" alt="" width="1440" height="810" decoding="async" loading="lazy">
+            <img class="hero-video" src="assets/space/hero.webp" alt="" width="1600" height="900" decoding="async" loading="lazy">
           </div>
           <div class="hero-copy">
             <p class="eyebrow" lang="en">ALPINA ISLAND — SPACE</p>
@@ -1410,12 +1492,12 @@
         </div>
         <nav class="journey space-journey" aria-label="Space 페이지 이동">
           <ol>
-            <li><a href="#space-concept" lang="en"><span>00</span>Concept</a></li>
-            <li><a href="#space-dock" lang="en"><span>01</span>Sampler &amp; Dock</a></li>
-            <li><a href="#space-workbench" lang="en"><span>02</span>Workbench</a></li>
-            <li><a href="#space-lounge" lang="en"><span>03</span>Furniture &amp; Lounge</a></li>
-            <li><a href="#space-process" lang="en"><span>04</span>Process</a></li>
-            <li><a href="#space-credit" lang="en"><span>05</span>Credit</a></li>
+            <li><a href="#space-concept" lang="en"><span>01</span>Concept</a></li>
+            <li><a href="#space-site" lang="en"><span>02</span>Site &amp; Floor Plan</a></li>
+            <li><a href="#space-cmf" lang="en"><span>03</span>Spatial CMF</a></li>
+            <li><a href="#space-arrival" lang="en"><span>04</span>Arrival</a></li>
+            <li><a href="#space-studio" lang="en"><span>05</span>Bespoke Studio</a></li>
+            <li><a href="#space-stay" lang="en"><span>06</span>Stay at DOYA HAUS</a></li>
           </ol>
         </nav>
 
@@ -1449,6 +1531,10 @@
             <div>
               <h2 id="space-site-heading" lang="en" tabindex="-1">Site &amp; Floor Plan</h2>
               <p>제주 중산간의 농경지와 자연림 사이에 접근 동선, 스튜디오, 숙박 공간을 배치했습니다.</p>
+              <nav class="space-plan-links" aria-label="공간 도면 바로가기">
+                <a href="#space-floor-layout" lang="en">Spatial Layout by Floor</a>
+                <a href="#space-isometric" lang="en">Exploded Isometric</a>
+              </nav>
             </div>
           </header>
           <div class="steps">

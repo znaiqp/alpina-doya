@@ -1,5 +1,3 @@
-import { setupBrandMotion } from './branding-motion.js';
-
 (() => {
   'use strict';
 
@@ -9,7 +7,7 @@ import { setupBrandMotion } from './branding-motion.js';
   const readyToPlay = () => !page.hidden && !document.hidden;
   const visibilityHandlers = [];
 
-  function watchViewport(element, onVisibility, threshold = 0.25, rootMargin = '0px') {
+  function watchViewport(element, onVisibility, threshold = 0.25) {
     let inView = false;
     function update() {
       onVisibility(inView && readyToPlay());
@@ -18,7 +16,7 @@ import { setupBrandMotion } from './branding-motion.js';
       new IntersectionObserver(([entry]) => {
         inView = entry.isIntersecting && entry.intersectionRatio >= threshold;
         update();
-      }, { threshold, rootMargin }).observe(element);
+      }, { threshold }).observe(element);
     } else {
       const measure = () => {
         const bounds = element.getBoundingClientRect();
@@ -109,7 +107,13 @@ import { setupBrandMotion } from './branding-motion.js';
     reveal.observe(core);
   }
 
-  setupBrandMotion(page, watchViewport, reduceMotion);
+  window.setupDoyaBrandMotion?.(page, watchViewport, reduceMotion);
+  const pictograms = page.querySelector('[data-pictograms]');
+  if (pictograms) {
+    watchViewport(pictograms.querySelector('.brand-pictogram-focus'), inView => {
+      pictograms.classList.toggle('is-playing', inView && !reduceMotion.matches);
+    });
+  }
 
   function setupKeyVisual() {
     const region = page.querySelector('[data-brand-key-visual]');
@@ -227,7 +231,6 @@ import { setupBrandMotion } from './branding-motion.js';
     const marker = region.querySelector('[data-alpine-marker]');
     const day = region.querySelector('[data-alpine-day]');
     const night = region.querySelector('[data-alpine-night]');
-    const label = region.querySelector('[data-alpine-selection]');
     const phase = region.querySelector('[data-alpine-phase]');
     const status = region.querySelector('[data-alpine-status]');
     const play = region.querySelector('[data-alpine-play]');
@@ -271,7 +274,6 @@ import { setupBrandMotion } from './branding-motion.js';
         wasTransitioning = transitioning;
         const chosen = colors[index].dataset;
         phase.textContent = chosen.phase;
-        label.textContent = `${chosen.color} · ${chosen.hex}`;
         if (!tracks.length) {
           marker.style.left = `${10 + index * 20}%`;
           day.style.opacity = dayPoses[index];
@@ -279,7 +281,6 @@ import { setupBrandMotion } from './branding-motion.js';
         }
         colors.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index && !transitioning)));
         phase.style.opacity = transitioning ? '0.6' : '1';
-        label.style.opacity = transitioning ? '0' : '1';
       }
     }
 

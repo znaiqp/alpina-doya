@@ -220,7 +220,7 @@
       else link.removeAttribute('aria-current');
     });
 
-    if (linkedSection) requestAnimationFrame(() => focusStorySection(linkedSection));
+    if (linkedSection) requestAnimationFrame(() => focusStorySection(linkedSection, initial));
     else if (!initial) window.scrollTo({ top: isBackground ? backgroundScroll : 0, behavior: 'instant' });
     updateHeader();
 
@@ -240,11 +240,11 @@
     spacePage.dispatchEvent(new CustomEvent('space:visibility', { detail: isSpace }));
   }
 
-  function focusStorySection(section) {
+  function focusStorySection(section, initial = false) {
     const credits = section.id === 'space-credit';
     const destination = credits ? footer : section;
     const heading = credits ? footer.querySelector('.footer-link') : section.querySelector('h2, h3');
-    destination.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+    destination.scrollIntoView({ behavior: initial || reducedMotion.matches ? 'instant' : 'smooth' });
     heading?.focus({ preventScroll: true });
   }
 
