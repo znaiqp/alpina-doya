@@ -269,74 +269,7 @@ const figmaTracks = {
       [27.295, "1"],
       [100, "1"]
     ]
-  },
-  "motifCameras": [
-    {
-      opacity: [
-        [0, "0", "ease-out"],
-        [3.033, "1"],
-        [12.459, "1", "ease-in-out"],
-        [17.377, "0"],
-        [100, "0"]
-      ],
-      scale: [
-        [0, "1"],
-        [4.59, "1", "ease-in-out"],
-        [12.787, "2.9"],
-        [100, "2.9"]
-      ],
-      translate: [
-        [0, "0px 0px"],
-        [4.59, "0px 0px", "ease-in-out"],
-        [12.787, "398.286px -80.748px"],
-        [100, "398.286px -80.748px"]
-      ]
-    },
-    {
-      opacity: [
-        [0, "0"],
-        [32.787, "0", "ease-out"],
-        [35.82, "1"],
-        [45.246, "1", "ease-in-out"],
-        [50.164, "0"],
-        [100, "0"]
-      ],
-      scale: [
-        [0, "1"],
-        [37.377, "1", "ease-in-out"],
-        [45.574, "2.7"],
-        [100, "2.7"]
-      ],
-      translate: [
-        [0, "0px 0px"],
-        [37.377, "0px 0px", "ease-in-out"],
-        [45.574, "207.187px 223.061px"],
-        [100, "207.187px 223.061px"]
-      ]
-    },
-    {
-      opacity: [
-        [0, "0"],
-        [65.574, "0", "ease-out"],
-        [68.607, "1"],
-        [78.033, "1", "ease-in-out"],
-        [82.951, "0"],
-        [100, "0"]
-      ],
-      scale: [
-        [0, "1"],
-        [70.164, "1", "ease-in-out"],
-        [78.361, "2.32"],
-        [100, "2.32"]
-      ],
-      translate: [
-        [0, "0px 0px"],
-        [70.164, "0px 0px", "ease-in-out"],
-        [78.361, "-108.233px 210.137px"],
-        [100, "-108.233px 210.137px"]
-      ]
-    }
-  ]
+  }
 };
 
 window.doyaBrandMotionData = { cloudPositions, figmaTracks, groupOutlines, groupWords, logoPaths, mandalWords, motifPaths };
