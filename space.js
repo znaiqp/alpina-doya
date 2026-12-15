@@ -10,7 +10,7 @@
     const subject = video.getAttribute('aria-label');
     const state = { inView: false, choice: undefined };
     films.set(video, state);
-    toggle.hidden = false;
+    toggle.hidden = true;
 
     function updateLabel() {
       const action = video.paused ? '재생' : '일시정지';
@@ -40,7 +40,7 @@
   }
 
   function syncFilm(video, state) {
-    if (!page.hidden && !document.hidden && state.inView && (state.choice ?? !reducedMotion.matches)) {
+    if (!page.hidden && !document.hidden && state.inView && (state.choice ?? true)) {
       start(video);
     } else {
       video.pause();

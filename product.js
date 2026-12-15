@@ -69,8 +69,8 @@
   }
 
   function syncFilm(video, state) {
-    video.parentElement.querySelector('.product-film-toggle').hidden = state.isScrub && !reducedMotion.matches;
-    const approved = state.requested ?? (!reducedMotion.matches && !state.isScrub);
+    video.parentElement.querySelector('.product-film-toggle').hidden = true;
+    const approved = state.requested ?? !state.isScrub;
     if (isActive() && state.inView && approved) startFilm(video);
     else video.pause();
   }
@@ -93,7 +93,7 @@
     let pending;
     function renderScrub() {
       pending = undefined;
-      if (!isActive() || reducedMotion.matches) return;
+      if (!isActive()) return;
       const bounds = region.getBoundingClientRect();
       if (bounds.bottom < 0 || bounds.top > innerHeight * 1.25) return;
       loadFilm(video);
@@ -289,7 +289,7 @@
 
   function syncReview() {
     const clip = clips[clipIndex].dataset;
-    if (!isActive() || !reviewInView || finished || !(wantsReview ?? !reducedMotion.matches)) {
+    if (!isActive() || !reviewInView || finished || !(wantsReview ?? true)) {
       reviewVideo.pause();
       return;
     }
@@ -319,7 +319,7 @@
   }
 
   for (const offset of reviewOffsets) offset.addEventListener('click', () => {
-    wantsReview = !reducedMotion.matches || wantsReview === true;
+    wantsReview = true;
     displayClip(clipIndex + Number(offset.dataset.researchOffset));
   });
   for (const event of ['play', 'pause']) reviewVideo.addEventListener(event, updateReviewLabel);

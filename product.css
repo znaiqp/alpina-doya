@@ -350,3 +350,6 @@
  .product-sequence-running [data-sequence-step]::before,.product-sequence-running [data-sequence-step]::after{animation:none}
  .product-page .product-prototypes img,.product-page .product-part-label,.product-page .product-sequence button,.product-part-leader {animation:none;transition:none}
 }
+
+/* Films autoplay; their play/pause buttons are not shown. */
+.product-film-toggle { display: none !important; }
