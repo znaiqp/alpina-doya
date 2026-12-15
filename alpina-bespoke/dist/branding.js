@@ -69,7 +69,7 @@
     let visible = false;
     let choice;
     function sync() {
-      if (!visible || !(choice ?? !reduceMotion.matches)) {
+      if (!visible || !(choice ?? true)) {
         video.pause();
         return;
       }
@@ -127,7 +127,7 @@
       { start: 7.84, still: 11.35, end: 12.10 },
     ];
     let selected = 0;
-    let requested = !reduceMotion.matches;
+    let requested = true;
     let visible = false;
     let choice;
     let seekTo = 0;
@@ -197,7 +197,7 @@
     for (const [index, option] of options.entries()) {
       option.addEventListener('click', () => {
         select(index);
-        choice = !reduceMotion.matches;
+        choice = true;
         requested = choice;
         single = true;
         seekTo = ranges[index].start;

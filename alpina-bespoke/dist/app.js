@@ -76,14 +76,17 @@
   const scenarioVideo = document.querySelector('#scenario-video');
 
   // @protected:start header-bar (designated by Jinwoo Han — do not change without his approval)
+  const brandingHero = document.querySelector('.branding-hero');
   const headerDarkSurfaces = [...document.querySelectorAll('[data-tone="dark"] .step-media, #background-page .film, .stat-slide, #bg-02 .bg-overlay, #site-footer')];
   function updateHeader() {
     const visible = activePage !== 'background' || window.scrollY > 32;
     header.classList.toggle('is-visible', visible);
     header.inert = !visible;
-    // On the UX Scenario hero the header sits transparent over the film.
-    const overHero = activePage === 'ux-scenario'
-      && scenarioHero.getBoundingClientRect().bottom > header.offsetHeight;
+    // On the UX Scenario and Branding heroes the header sits transparent over the image
+    // (Branding added per Jinwoo Han's Figma, 2026-12-15).
+    const heroEl = activePage === 'ux-scenario' ? scenarioHero
+      : activePage === 'branding' ? brandingHero : null;
+    const overHero = !!heroEl && heroEl.getBoundingClientRect().bottom > header.offsetHeight;
     header.classList.toggle('is-overlay', overHero);
     // Over dark media the header switches to the dark glass of the journey map (approved by Jinwoo Han, 2026-12-15).
     const probe = header.offsetHeight / 2;

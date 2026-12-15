@@ -8,9 +8,9 @@
     <title>Doya — BMW ALPINA Bespoke</title>
     <link rel="icon" href="assets/alpina-bespoke.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css?v=202612151458">
-    <link rel="stylesheet" href="branding.css?v=20261215-wayfinding">
-    <link rel="stylesheet" href="space.css?v=20261215-wayfinding">
-    <link rel="stylesheet" href="product.css?v=20261215-ux-aligned">
+    <link rel="stylesheet" href="branding.css?v=202612151519-autoplay">
+    <link rel="stylesheet" href="space.css?v=202612151514-autoplay">
+    <link rel="stylesheet" href="product.css?v=202612151514-autoplay">
     <!-- Protected design (designated by Jinwoo Han): loads last so it takes priority. -->
     <link rel="stylesheet" href="protected.css?v=202612150552">
     <script>
@@ -23,13 +23,13 @@
         document.head.append(fonts);
       }
     </script>
-    <script src="app.js?v=202612151458-wayfinding" defer></script>
+    <script src="app.js?v=202612151516-autoplay" defer></script>
     <script src="assets/branding/motion-data.js?v=20261215-wayfinding" defer></script>
     <script src="branding-motion.js?v=20261215-wayfinding" defer></script>
-    <script src="branding.js?v=20261215-wayfinding" defer></script>
-    <script src="space.js?v=20261215-product-space" defer></script>
+    <script src="branding.js?v=202612151514-autoplay" defer></script>
+    <script src="space.js?v=202612151514-autoplay" defer></script>
     <script src="story-journey.js" defer></script>
-    <script src="product.js?v=20261215-ux-aligned" defer></script>
+    <script src="product.js?v=202612151514-autoplay" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
@@ -580,15 +580,14 @@
       <article class="branding" id="branding-page" aria-labelledby="branding-heading" hidden>
         <header class="branding-hero">
           <div class="branding-hero-media" aria-hidden="true">
-            <video data-brand-film data-src="assets/branding/package-film.mp4" muted loop playsinline preload="none" poster="assets/branding/package-poster.webp"></video>
-            <img class="branding-hero-shade" src="assets/branding/hero-shade.svg" width="1440" height="810" alt="">
+            <img class="branding-hero-image" src="assets/branding/hero-gift.webp" width="2880" height="1634" alt="" fetchpriority="high" decoding="async">
           </div>
           <div class="hero-copy">
             <p class="eyebrow" lang="en">DOYA BMW ALPINA</p>
             <h1 id="branding-heading" lang="en" tabindex="-1">A View into You</h1>
             <p class="branding-slogan-ko">나를 마주하다</p>
             <p class="branding-intro" lang="en">A bespoke journey through the senses of Jeju<br>to discover what you love.</p>
-            <p class="branding-intro-ko">제주의 감각을 따라 자신이 좋아하는 것을 발견하는 비스포크 여정</p>
+            <p class="branding-intro-ko">알프스 산의 형상을 따라 전개되는 BMW 의 비스포크의 새로운 이름</p>
           </div>
           <nav class="branding-trail" aria-label="브랜딩 챕터">
             <a href="#brand-research" aria-current="location"><span>01</span> <span lang="en">Brand Research</span></a>
@@ -596,7 +595,6 @@
             <a href="#brand-system"><span>03</span> <span lang="en">Graphic System</span></a>
             <a href="#brand-applications"><span>04</span> <span lang="en">Applications</span></a>
           </nav>
-          <button class="brand-media-button brand-hero-toggle" type="button" data-brand-film-toggle data-film-label="film">Play film</button>
         </header>
 
         <section class="brand-chapter" id="brand-research" data-brand-chapter aria-labelledby="brand-research-title">

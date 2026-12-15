@@ -21,45 +21,47 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  min-height: clamp(620px, 56.25vw, 860px);
+  min-height: clamp(620px, 56.736vw, 860px);
+  padding-bottom: clamp(40px, 8.125vw, 117px);
   isolation: isolate;
   color: #fff;
   background: #2d3e50;
 }
 .branding-hero-media,
 .branding-hero-media video,
-.branding-hero-media .branding-hero-shade { position: absolute; inset: 0; width: 100%; height: 100%; }
+.branding-hero-media .branding-hero-image { position: absolute; inset: 0; width: 100%; height: 100%; }
+.branding-hero-media .branding-hero-image { max-width: none; object-fit: cover; object-position: center; }
+.branding-hero-media::after { content: ""; position: absolute; inset: 0; background: rgb(0 0 0 / 50%); }
 .branding-hero-media { z-index: -1; overflow: hidden; }
 .branding-hero-media video { object-fit: cover; }
-.branding-hero-media .branding-hero-shade { object-fit: fill; }
 .branding-hero h1 {
-  margin-top: 20px;
+  margin-top: 17px;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(44px, 5.556vw, 80px);
-  line-height: 1.08;
+  font-size: clamp(36px, 3.889vw, 56px);
+  line-height: 1.15;
   letter-spacing: -.05em;
   text-transform: uppercase;
 }
-.branding-hero .eyebrow { color: rgb(255 255 255 / 88%); }
-.branding-slogan-ko { margin-top: 10px; font-size: clamp(18px, 1.667vw, 24px); line-height: 1.35; letter-spacing: -.03em; }
-.branding-intro { margin-top: 26px; font-size: clamp(17px, 1.528vw, 22px); line-height: 1.55; letter-spacing: -.03em; }
-.branding-intro-ko { margin-top: 10px; color: rgb(255 255 255 / 88%); font-size: 15px; line-height: 1.6; }
+.branding-hero .hero-copy { padding-top: clamp(120px, 16.111vw, 232px); padding-bottom: clamp(48px, 8.75vw, 126px); }
+.branding-hero .eyebrow { font-size: 14px; line-height: 1.2; letter-spacing: -.01em; color: rgb(255 255 255 / 88%); }
+.branding-slogan-ko { margin-top: 8px; color: rgb(255 255 255 / 90%); font-size: clamp(18px, 1.667vw, 24px); line-height: 1.35; letter-spacing: -.03em; }
+.branding-intro { margin-top: 27px; font-size: clamp(17px, 1.528vw, 22px); line-height: 1.55; letter-spacing: -.03em; }
+.branding-intro-ko { margin-top: 12px; color: rgb(255 255 255 / 84%); font-size: 15px; line-height: 1.6; letter-spacing: -.01em; }
 .branding-trail {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  gap: 17px;
   padding: 0 var(--gutter);
-  background: linear-gradient(transparent, rgb(13 25 44 / 42%));
 }
 .branding-trail a {
   display: grid;
   align-content: start;
   gap: 4px;
   min-height: var(--journey-height);
-  padding: 12px 0;
-  border-top: 1px solid rgb(255 255 255 / 55%);
-  color: rgb(255 255 255 / 88%);
+  padding: 16px 0 18px;
+  border-top: 1px solid rgb(255 255 255 / 35%);
+  color: rgb(255 255 255 / 35%);
   font-size: 15px;
 }
 .branding-trail a span:first-child { font-size: 12px; }
@@ -135,6 +137,8 @@
 .brand-alps .step-media, .brand-package-film { position: relative; }
 .brand-alps video { aspect-ratio: 1440 / 552; }
 .brand-package-film video { aspect-ratio: 1440 / 900; }
+/* Films autoplay; their play/pause buttons are not shown. */
+.brand-media-button { display: none !important; }
 .brand-media-button {
   position: absolute;
   right: clamp(14px, 2.5vw, 34px);
@@ -145,7 +149,6 @@
   color: #fff;
   background: rgb(17 26 36 / 75%);
 }
-.brand-hero-toggle { bottom: calc(var(--journey-height) + 16px); }
 .brand-lockup { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: #121923; }
 .brand-lockup-left { display: grid; grid-template-rows: repeat(2, 1fr); aspect-ratio: 635 / 438; }
 .brand-logo-construction { position: relative; aspect-ratio: 635 / 438; overflow: hidden; }
@@ -413,7 +416,7 @@ body:has(.brand-image-dialog[open]) { overflow: hidden; }
 @media (max-width: 760px) {
   .branding { --gutter: 24px; --journey-height: 62px; }
   .branding-hero { min-height: 650px; justify-content: space-between; }
-  .branding-hero-media .branding-hero-shade { object-fit: cover; object-position: left; }
+  .branding-hero-media .branding-hero-image { object-position: 30% center; }
   .branding-trail { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
   .branding-trail a { font-size: 13px; }
   .brand-research-findings { grid-template-columns: 1fr; gap: 32px; padding-inline: var(--gutter); }
@@ -429,7 +432,6 @@ body:has(.brand-image-dialog[open]) { overflow: hidden; }
   .brand-scene-controls { gap: 3px 14px; }
   .brand-key-controls button { font-size: 12px; }
   .brand-media-button { padding: 6px 9px; font-size: 12px; }
-  .brand-hero-toggle { bottom: calc(2 * var(--journey-height) + 12px); }
   .alpine-heading { margin-bottom: 135px; }
   .alpine-stops button { min-height: 62px; padding-inline: 2px; }
   .brand-palette-guide { --category-width: 0px; --base-width: 60%; gap: 7px; }
@@ -446,3 +448,5 @@ body:has(.brand-image-dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .brand-core.is-waiting .brand-value, .brand-gallery button:hover img { opacity: 1; transform: none; }
 }
+
+.brand-key-controls [data-key-toggle] { display: none !important; }
