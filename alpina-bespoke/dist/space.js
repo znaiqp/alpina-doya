@@ -2,61 +2,7 @@
   'use strict';
 
   const page = document.querySelector('#space-page');
-  const hero = page.querySelector('.space-hero');
-  const journey = page.querySelector('.space-journey');
-  const header = document.querySelector('#site-header');
-  const footer = document.querySelector('#site-footer');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const links = [...journey.querySelectorAll('a')];
-  const destinations = new Map(links.map(link => [
-    document.getElementById(link.hash.slice(1)), link,
-  ]));
-  const sections = [...page.querySelectorAll('[data-space-anchor]')].filter(section => destinations.has(section));
-  const creditLink = destinations.get(document.getElementById('space-credit'));
-  const darkMedia = [...page.querySelectorAll('[data-tone="dark"] .step-media'), footer];
-  let selectedJourneyLink;
-  let frame;
-
-  function updateJourney() {
-    frame = undefined;
-    if (page.hidden) return;
-
-    const barTop = header.offsetHeight;
-    const journeyHeight = parseFloat(getComputedStyle(page).getPropertyValue('--journey-height'));
-    const stuck = hero.getBoundingClientRect().bottom <= barTop + journeyHeight;
-    journey.classList.toggle('is-stuck', stuck);
-    const probe = barTop + journey.offsetHeight / 2;
-    journey.classList.toggle('is-dark', stuck && darkMedia.some(media => {
-      const bounds = media.getBoundingClientRect();
-      return bounds.top <= probe && bounds.bottom >= probe;
-    }));
-
-    const readingLine = innerHeight * 0.45;
-    const activeSection = sections.findLast(section => section.getBoundingClientRect().top <= readingLine);
-    const selected = footer.getBoundingClientRect().top <= readingLine ? creditLink : destinations.get(activeSection) ?? links[0];
-    if (selected === selectedJourneyLink) return;
-    selectedJourneyLink?.removeAttribute('aria-current');
-    selected.setAttribute('aria-current', 'step');
-    selectedJourneyLink = selected;
-
-    const list = selected.closest('ol');
-    if (list.scrollWidth > list.clientWidth) {
-      const bounds = list.getBoundingClientRect();
-      const linkBounds = selected.getBoundingClientRect();
-      if (linkBounds.left < bounds.left || linkBounds.right > bounds.right) {
-        list.scrollTo({ left: list.scrollLeft + linkBounds.left - bounds.left - 24, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
-      }
-    }
-  }
-
-  function requestJourneyUpdate() {
-    if (!page.hidden && frame === undefined) frame = requestAnimationFrame(updateJourney);
-  }
-
-  window.addEventListener('scroll', requestJourneyUpdate, { passive: true });
-  window.addEventListener('resize', requestJourneyUpdate);
-  page.addEventListener('space:visibility', requestJourneyUpdate);
-  requestJourneyUpdate();
 
   const films = new Map();
   for (const video of page.querySelectorAll('.space-film')) {

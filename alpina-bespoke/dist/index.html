@@ -11,12 +11,15 @@
     <link rel="preload" href="assets/fonts/Aboreto-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css?v=202612150533">
     <link rel="stylesheet" href="branding.css?v=branding-motion">
-    <link rel="stylesheet" href="space.css">
+    <link rel="stylesheet" href="space.css?v=20261215-product-space">
+    <link rel="stylesheet" href="product.css">
     <!-- Protected design (designated by Jinwoo Han): loads last so it takes priority. -->
     <link rel="stylesheet" href="protected.css?v=202612150552">
-    <script src="app.js?v=20261215-space" defer></script>
+    <script src="app.js?v=20261215-product-space" defer></script>
     <script type="module" src="branding.js?v=branding-motion"></script>
-    <script src="space.js" defer></script>
+    <script src="space.js?v=20261215-product-space" defer></script>
+    <script src="story-journey.js" defer></script>
+    <script src="product.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
@@ -890,7 +893,510 @@
         </dialog>
       </article>
 
-      <article class="scenario space-page" id="space-page" aria-labelledby="space-heading" hidden>
+      <article class="scenario product-page" id="product-page" aria-labelledby="product-heading" data-story-journey="product" hidden>
+        <div class="scenario-hero product-hero" data-tone="dark">
+          <div class="hero-media step-media" aria-hidden="true">
+            <img src="assets/product/hero.webp" alt="" loading="lazy" decoding="async" class="hero-video" width="1440" height="810">
+          </div>
+          <div class="hero-copy">
+            <p class="eyebrow" lang="en">Phase 3 — Product</p>
+            <h1 id="product-heading" lang="en" tabindex="-1">Collect by Hand,<br>Shape in the Studio</h1>
+            <p class="scenario-lead">제주에서 모은 감각을 스튜디오에서 다시 펼쳐 보고, 나만의 ALPINA에 담습니다.</p>
+            <p class="scenario-lead-en" lang="en">Revisit the sights, sounds, scents and textures of Jeju in the studio and bring them into your ALPINA.</p>
+          </div>
+        </div>
+        <nav class="journey product-journey" aria-label="Product 페이지 이동">
+          <ol>
+            <li><a href="#product-product-system" lang="en"><span>00</span>Product System</a></li>
+            <li><a href="#product-sampler" lang="en"><span>01</span>Sampler &amp; Dock</a></li>
+            <li><a href="#product-workbench" lang="en"><span>02</span>Workbench</a></li>
+            <li><a href="#product-lounge" lang="en"><span>03</span>Furniture &amp; Lounge</a></li>
+            <li><a href="#product-process" lang="en"><span>04</span>Process</a></li>
+          </ol>
+        </nav>
+
+        <section class="chapter product-chapter" id="product-product-system" aria-labelledby="product-product-system-heading" data-product-anchor>
+          <header class="chapter-head">
+            <p class="chapter-no" aria-hidden="true">01</p>
+            <div>
+              <h2 id="product-product-system-heading" lang="en" tabindex="-1">Product System</h2>
+              <p>샘플러로 모은 감각을 도킹 스테이션에서 다시 불러오고, 워크벤치에서 기억을 떠올리며 소재를 고릅니다.</p>
+            </div>
+          </header>
+          <div class="steps">
+            <figure class="step step--bleed" data-tone="dark">
+              <div class="step-media">
+                <div class="product-view product-product-system"><img src="assets/product/product-system.webp" alt="샘플러, 도킹 스테이션과 워크벤치" loading="lazy" decoding="async"></div>
+              </div>
+              <figcaption>
+                <span class="step-no">00.1</span>
+                <div>
+                  <h3 lang="en">Three Products, One Journey</h3>
+                  <p>샘플러와 도킹 스테이션, 워크벤치를 거쳐 제주에서의 경험이 나만의 ALPINA로 이어집니다.</p>
+                  <p class="en" lang="en">The sampler, docking station and workbench bring your experience of Jeju into your own ALPINA.</p>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="step step--bleed">
+              <div class="step-media">
+                <div class="product-pair product-language">
+                  <div class="product-view">
+                  <video data-product-film data-src="assets/product/language-ridge.mp4" poster="assets/product/language-ridge.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="알프스 능선에서 가져온 샘플러의 곡선"></video>
+                  <button class="product-film-toggle" type="button" hidden>재생</button>
+                </div>
+                  <div class="product-view">
+                  <video data-product-film data-src="assets/product/language-lake.mp4" poster="assets/product/language-lake.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="알프스 호수에서 가져온 도킹 스테이션의 곡선"></video>
+                  <button class="product-film-toggle" type="button" hidden>재생</button>
+                </div>
+                </div>
+              </div>
+              <figcaption>
+                <span class="step-no">00.2</span>
+                <div>
+                  <h3 lang="en">Design Language</h3>
+                  <p>알프스의 능선과 호수에서 따온 윤곽을 둥근 사각형에 담았습니다. 매끈한 금속과 산의 실루엣을 담은 차분한 텍스타일이 대비를 이룹니다.</p>
+                  <p class="en" lang="en">The contours of Alpine ridges and lakes inspired the rounded shapes. Smooth metal contrasts with the soft silhouettes of mountains on the fabric.</p>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="chapter product-chapter" id="product-sampler" aria-labelledby="product-sampler-heading" data-product-anchor>
+          <header class="chapter-head">
+            <p class="chapter-no" aria-hidden="true">02</p>
+            <div>
+              <h2 id="product-sampler-heading" lang="en" tabindex="-1">Sampler &amp; Docking Station</h2>
+              <p>한 손으로 다이얼을 돌려 제주의 빛과 소리, 향과 질감을 모읍니다.</p>
+            </div>
+          </header>
+          <div class="steps">
+            <figure class="step step--bleed" data-tone="dark">
+              <div class="step-media">
+                <div class="product-view">
+                  <video data-product-film data-src="assets/product/sampler-teaser.mp4" poster="assets/product/sampler-teaser.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="센서리 샘플러 소개 영상"></video>
+                  <button class="product-film-toggle" type="button" hidden>재생</button>
+                </div>
+              </div>
+              <figcaption>
+                <span class="step-no">01.1</span>
+                <div>
+                  <h3 lang="en">Sensory Sampler</h3>
+                  <p>센서리 샘플러는 제주를 걸으며 마주한 풍경과 소리, 향과 질감을 한 손에 담는 작은 기기입니다. 이렇게 모은 감각은 나만의 ALPINA를 디자인하는 출발점이 됩니다.</p>
+                  <p class="en" lang="en">The Sensory Sampler is a handheld device that captures the sights, sounds, scents and textures of Jeju. Your collection becomes the starting point for designing your ALPINA.</p>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="step step--bleed">
+              <div class="step-media">
+                <div class="product-view product-view--dial">
+                  <video data-product-film data-src="assets/product/dial-motion.mp4" poster="assets/product/dial-motion.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="샘플러 다이얼과 내부 센서 모듈의 회전"></video>
+                  <button class="product-film-toggle" type="button" hidden>재생</button>
+                </div>
+                <div data-product-dial>
+                  <div class="product-dial">
+                    <img src="assets/product/sampler-dial.webp" alt="네 가지 감각 선택용 샘플러 다이얼" loading="lazy" decoding="async" class="product-dial-device">
+                    <div class="product-mode-switch">
+                      <button type="button" data-mode-offset="-1" aria-label="이전 모드"><img src="assets/product/mode-previous.svg" alt="" loading="lazy" decoding="async"></button>
+                      <div class="product-mode-copy" aria-live="polite">
+                        <strong lang="en">Vision</strong>
+                        <span lang="ko">뷰파인더 · 풍경</span>
+                        <span lang="en">Viewfinder · Landscape</span>
+                      </div>
+                      <button type="button" data-mode-offset="1" aria-label="다음 모드"><img src="assets/product/mode-next.svg" alt="" loading="lazy" decoding="async"></button>
+                    </div>
+                  </div>
+                  <div class="product-mode-cards">
+                    <button type="button" aria-label="Vision 모드" aria-pressed="true" data-mode-name="Vision" data-mode-ko="뷰파인더 · 풍경" data-mode-en="Viewfinder · Landscape"><img src="assets/product/mode-vision.webp" alt="샘플러로 제주 풍경을 기록하는 장면" loading="lazy" decoding="async"></button>
+                    <button type="button" aria-label="Touch 모드" aria-pressed="false" data-mode-name="Touch" data-mode-ko="스캐너 + LiDAR · 질감" data-mode-en="Scanner + LiDAR · Texture"><img src="assets/product/mode-touch.webp" alt="샘플러로 표면의 질감을 스캔하는 장면" loading="lazy" decoding="async"></button>
+                    <button type="button" aria-label="Sound 모드" aria-pressed="false" data-mode-name="Sound" data-mode-ko="스테레오 마이크 · 소리" data-mode-en="Stereo Microphone · Sound"><img src="assets/product/mode-sound.webp" alt="샘플러로 자연의 소리를 기록하는 장면" loading="lazy" decoding="async"></button>
+                    <button type="button" aria-label="Scent 모드" aria-pressed="false" data-mode-name="Scent" data-mode-ko="향 센서 · 향" data-mode-en="Scent Sensor · Scent"><img src="assets/product/mode-scent.webp" alt="제주의 향을 기록하는 샘플러" loading="lazy" decoding="async"></button>
+                  </div>
+                </div>
+              </div>
+              <figcaption>
+                <span class="step-no">01.2</span>
+                <div>
+                  <h3 lang="en">Four Modes</h3>
+                  <p>다이얼을 한 칸씩 돌려 모드를 선택하고 풍경과 소리, 질감과 향을 기록합니다.</p>
+                  <p class="en" lang="en">Turn the dial one step at a time to select a mode and capture a scene, a sound, a texture or a scent.</p>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="step step--bleed" data-tone="dark">
+              <div class="step-media">
+                <div class="product-video-scrub" data-product-scrub>
+                  <div class="product-view">
+                  <video data-product-film data-film-scrub data-src="assets/product/hand-to-dock.mp4" poster="assets/product/hand-to-dock.webp" width="720" height="1280" muted playsinline preload="none" aria-label="샘플러가 손에서 도킹 스테이션으로 이동하는 장면"></video>
+                  <button class="product-film-toggle" type="button" hidden>재생</button>
+                </div>
+                </div>
+              </div>
+              <figcaption>
+                <span class="step-no">01.3</span>
+                <div>
+                  <h3 lang="en">From Hand to Dock</h3>
+                  <p>여행 중에는 샘플러를 손에 들고 감각을 기록합니다. 스튜디오로 돌아와 샘플러를 도킹하면 그동안 모은 기록을 한자리에서 살펴볼 수 있습니다.</p>
+                  <p class="en" lang="en">Carry the sampler as you travel. Back in the studio, dock it to explore everything you collected in one place.</p>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="step step--bleed" data-tone="dark">
+              <div class="step-media">
+                <div data-product-sequence><div class="product-view">
+                  <video data-product-film data-src="assets/product/studio-docking.mp4" poster="assets/product/studio-docking.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="비스포크 스튜디오에서 샘플러를 도킹하는 장면"></video>
+                  <button class="product-film-toggle" type="button" hidden>재생</button>
+                </div><ol class="product-sequence" aria-label="시연 장면">
+                  <li><button type="button" data-sequence-step="0"><span>01</span><strong lang="en">Pick Up</strong><span>샘플러 들기</span></button></li>
+                  <li><button type="button" data-sequence-step="1"><span>02</span><strong lang="en">Dock</strong><span>샘플러 도킹</span></button></li>
+                  <li><button type="button" data-sequence-step="2"><span>03</span><strong lang="en">Welcome</strong><span>환영 조명</span></button></li>
+                  <li><button type="button" data-sequence-step="3"><span>04</span><strong lang="en">Control Hub</strong><span>존 전환</span></button></li>
+                </ol></div>
+              </div>
+              <figcaption>
+                <span class="step-no">01.4</span>
+                <div>
+                  <h3 lang="en">Studio Docking</h3>
+                  <p>샘플러를 도킹하면 비스포크 스튜디오가 나만의 공간으로 바뀝니다. 환영 조명이 켜진 뒤 다이얼을 돌려 각 존을 오가며 수집한 감각을 다시 경험합니다.</p>
+                  <p class="en" lang="en">Dock the sampler to personalise the Bespoke Studio. After the welcome lights come on, turn the dial to move between zones and revisit your collection.</p>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="step step--bleed" data-tone="dark">
+              <div class="step-media">
+                <div class="product-view">
+                  <video data-product-film data-src="assets/product/changing-modes.mp4" poster="assets/product/changing-modes.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="샘플러 다이얼을 돌려 감각 존을 전환하는 장면"></video>
+                  <button class="product-film-toggle" type="button" hidden>재생</button>
+                </div>
+              </div>
+              <figcaption>
+                <span class="step-no">01.5</span>
+                <div>
+                  <h3 lang="en">Changing Modes</h3>
+                  <p>도킹한 샘플러의 다이얼로 스튜디오 전체를 제어합니다. 다이얼을 돌리면 다시 경험하고 싶은 감각에 맞춰 공간 모드가 바뀝니다.</p>
+                  <p class="en" lang="en">Once docked, the sampler’s dial controls the entire studio. Turn it to switch to the spatial mode designed for the sense you want to revisit.</p>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="step step--bleed" data-tone="dark">
+              <div class="step-media">
+                <div data-product-sequence><div class="product-view">
+                  <video data-product-film data-src="assets/scenario/video/hero.mp4" poster="assets/scenario/05-1-docking.jpg" width="1440" height="810" muted loop playsinline preload="none" aria-label="알피나 센터 콘솔에서 샘플러를 감지하는 장면"></video>
+                  <button class="product-film-toggle" type="button" hidden>재생</button>
+                </div><ol class="product-sequence" aria-label="시연 장면">
+                  <li><button type="button" data-sequence-step="0"><span>01</span><strong lang="en">Dock</strong><span>콘솔에 도킹</span></button></li>
+                  <li><button type="button" data-sequence-step="1"><span>02</span><strong lang="en">Recognise</strong><span>자동 인식</span></button></li>
+                  <li><button type="button" data-sequence-step="2"><span>03</span><strong lang="en">Generate</strong><span>무드 생성</span></button></li>
+                  <li><button type="button" data-sequence-step="3"><span>04</span><strong lang="en">Apply</strong><span>테마 적용</span></button></li>
+                </ol></div>
+              </div>
+              <figcaption>
+                <span class="step-no">01.6</span>
+                <div>
+                  <h3 lang="en">In-Car Docking</h3>
+                  <p>센터 콘솔에 샘플러를 올려놓으면 차량이 수집한 기록을 읽어 조명과 화면, 사운드에 테마를 적용합니다. 영상 속 콘솔은 시연용 모형입니다.</p>
+                  <p class="en" lang="en">Place the sampler on the centre console. The car reads your collection and applies a theme to the lighting, displays and sound. The console shown is a demonstration model.</p>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="step step--bleed product-exploded" data-tone="dark">
+              <div class="step-media" data-product-parts>
+                <div class="product-view">
+                  <video data-product-film data-film-once data-src="assets/product/sampler-inside.mp4" poster="assets/product/sampler-inside.webp" width="960" height="540" muted playsinline preload="none" aria-label="센서리 샘플러 분해 구조"></video>
+                  <button class="product-film-toggle" type="button" hidden>재생</button>
+                </div>
+                <div class="product-parts">
+                  <button type="button" aria-label="Viewfinder &amp; Camera" aria-pressed="false" data-part-name="Viewfinder &amp; Camera" data-part-description="풍경과 색을 촬영해 시각 정보를 수집합니다." style="--x:49.79%;--y:29.07%"><img src="assets/product/part-marker-1.svg" alt="" loading="lazy" decoding="async"></button>
+                  <button type="button" aria-label="Main Board" aria-pressed="false" data-part-name="Main Board" data-part-description="각 센서가 수집한 정보를 처리하고 기기 동작을 제어합니다." style="--x:50.00%;--y:52.22%"><img src="assets/product/part-marker-2.svg" alt="" loading="lazy" decoding="async"></button>
+                  <button type="button" aria-label="Scent Sensor" aria-pressed="false" data-part-name="Scent Sensor" data-part-description="주변의 향을 감지해 후각 정보를 수집합니다." style="--x:33.96%;--y:49.81%"><img src="assets/product/part-marker-3.svg" alt="" loading="lazy" decoding="async"></button>
+                  <button type="button" aria-label="High-Sensitivity Microphone" aria-pressed="false" data-part-name="High-Sensitivity Microphone" data-part-description="주변의 소리를 섬세하게 담아 청각 정보를 수집합니다." style="--x:65.83%;--y:49.81%"><img src="assets/product/part-marker-4.svg" alt="" loading="lazy" decoding="async"></button>
+                  <button type="button" aria-label="LiDAR &amp; 2D Scanner" aria-pressed="false" data-part-name="LiDAR &amp; 2D Scanner" data-part-description="표면의 형태와 질감을 스캔해 촉각 정보를 수집합니다." style="--x:50.00%;--y:64.81%"><img src="assets/product/part-marker-5.svg" alt="" loading="lazy" decoding="async"></button>
+                </div>
+                <p class="product-part-label" aria-live="polite" hidden><strong lang="en"></strong><span></span></p>
+              </div>
+              <figcaption>
+                <span class="step-no">01.7a</span>
+                <div>
+                  <h3 lang="en">Sensory Sampler</h3>
+                  <p>상단 다이얼을 90° 돌릴 때마다 내부 센서 모듈이 함께 회전합니다. 네 모듈은 각각 풍경, 소리, 질감, 향을 기록합니다.</p>
+                  <p class="en" lang="en">Each 90° turn of the dial rotates the sensor carousel. The four modules capture sights, sounds, textures and scents.</p>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="step step--bleed product-exploded" data-tone="dark">
+              <div class="step-media" data-product-parts>
+                <div class="product-view">
+                  <video data-product-film data-film-once data-src="assets/product/dock-inside.mp4" poster="assets/product/dock-inside.webp" width="960" height="540" muted playsinline preload="none" aria-label="도킹 스테이션 분해 구조"></video>
+                  <button class="product-film-toggle" type="button" hidden>재생</button>
+                </div>
+                <div class="product-parts">
+                  <button type="button" aria-label="Air Vent" aria-pressed="false" data-part-name="Air Vent" data-part-description="정화된 공기와 향을 내보내 후각 경험을 전달합니다." style="--x:46.56%;--y:18.33%"><img src="assets/product/part-marker-6.svg" alt="" loading="lazy" decoding="async"></button>
+                  <button type="button" aria-label="Charging &amp; Lift Module" aria-pressed="false" data-part-name="Charging &amp; Lift Module" data-part-description="샘플러를 충전하고 리프팅 장치로 안착 높이를 조절합니다." style="--x:50.10%;--y:16.48%"><img src="assets/product/part-marker-7.svg" alt="" loading="lazy" decoding="async"></button>
+                  <button type="button" aria-label="Speaker &amp; Woofer" aria-pressed="false" data-part-name="Speaker &amp; Woofer" data-part-description="공간을 채우는 소리와 깊이 있는 저음을 재생합니다." style="--x:47.19%;--y:41.30%"><img src="assets/product/part-marker-8.svg" alt="" loading="lazy" decoding="async"></button>
+                  <button type="button" aria-label="Filter &amp; Scent Containers" aria-pressed="false" data-part-name="Filter &amp; Scent Containers" data-part-description="공기를 정화하고, 향료를 나누어 보관해 후각 경험을 구성합니다." style="--x:48.23%;--y:73.52%"><img src="assets/product/part-marker-9.svg" alt="" loading="lazy" decoding="async"></button>
+                </div>
+                <p class="product-part-label" aria-live="polite" hidden><strong lang="en"></strong><span></span></p>
+              </div>
+              <figcaption>
+                <span class="step-no">01.7b</span>
+                <div>
+                  <h3 lang="en">Docking Station</h3>
+                  <p>상판의 홈을 따라 샘플러가 안착하면 도킹 스테이션의 포고 핀이 샘플러 하단의 접점과 맞닿아 충전이 시작됩니다. 이때부터 샘플러로 스튜디오를 제어할 수 있습니다.</p>
+                  <p class="en" lang="en">As the sampler settles into the recess, spring-loaded pins meet the contacts on its underside and charging begins. The docked sampler now controls the studio.</p>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="step step--bleed">
+              <div class="step-media">
+                <div class="product-pair product-language">
+                  <div class="product-view">
+                  <video data-product-film data-src="assets/product/language-ridge.mp4" poster="assets/product/language-ridge.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="알프스 능선에서 가져온 샘플러의 곡선"></video>
+                  <button class="product-film-toggle" type="button" hidden>재생</button>
+                </div>
+                  <div class="product-view">
+                  <video data-product-film data-src="assets/product/language-lake.mp4" poster="assets/product/language-lake.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="알프스 호수에서 가져온 도킹 스테이션의 곡선"></video>
+                  <button class="product-film-toggle" type="button" hidden>재생</button>
+                </div>
+                </div>
+              </div>
+              <figcaption>
+                <span class="step-no">00.2</span>
+                <div>
+                  <h3 lang="en">Design Language</h3>
+                  <p>알프스의 능선과 호수에서 따온 곡선을 샘플러와 도킹 스테이션에 적용했습니다. 매끈한 금속 표면과 산의 실루엣을 담은 텍스타일이 서로 다른 질감을 드러냅니다.</p>
+                  <p class="en" lang="en">Curves drawn from Alpine ridges and lakes shape the sampler and docking station. Smooth metal surfaces contrast with the texture of the mountain-patterned fabric.</p>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="chapter product-chapter" id="product-workbench" aria-labelledby="product-workbench-heading" data-product-anchor>
+          <header class="chapter-head">
+            <p class="chapter-no" aria-hidden="true">03</p>
+            <div>
+              <h2 id="product-workbench-heading" lang="en" tabindex="-1">Workbench</h2>
+              <p>워크벤치에서 비스포크 스튜디오의 스크린을 조작하고, 수집한 감각을 실제 색상·소재·마감(CMF) 샘플과 비교합니다.</p>
+            </div>
+          </header>
+          <div class="steps">
+            <figure class="step step--bleed" data-tone="dark">
+              <div class="step-media">
+                <div class="product-view">
+                  <video data-product-film data-src="assets/product/workbench-owner.mp4" poster="assets/product/workbench-owner.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="워크벤치의 곡면, 조명과 재료 보관 공간을 살펴보는 영상"></video>
+                  <button class="product-film-toggle" type="button" hidden>재생</button>
+                </div>
+              </div>
+              <figcaption>
+                <span class="step-no">02.1</span>
+                <div>
+                  <h3 lang="en">At the Workbench</h3>
+                  <p>스튜디오의 곡면 카운터를 따라 이동하며 큐레이터와 함께 가죽과 패브릭, 다양한 마감재를 직접 만져 봅니다.</p>
+                  <p class="en" lang="en">Move along the curved counter with the curator and feel the differences between leather, fabrics and other finishes.</p>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="step step--bleed">
+              <div class="step-media">
+                <ul class="product-tool-grid"><li><img src="assets/product/tool-haptic.webp" alt="Haptic pad" loading="lazy" decoding="async"><span lang="en">Haptic pad</span></li>
+                  <li><img src="assets/product/tool-drawer.webp" alt="CMF drawer" loading="lazy" decoding="async"><span lang="en">CMF drawer</span></li>
+                  <li><img src="assets/product/tool-trackpad.webp" alt="Trackpad" loading="lazy" decoding="async"><span lang="en">Trackpad</span></li>
+                  <li><img src="assets/product/tool-lamp.webp" alt="Movable Lamp" loading="lazy" decoding="async"><span lang="en">Movable Lamp</span></li>
+                  <li><img src="assets/product/tool-mist.webp" alt="Mist outlet" loading="lazy" decoding="async"><span lang="en">Mist outlet</span></li></ul>
+              </div>
+              <figcaption>
+                <span class="step-no">02.2</span>
+                <div>
+                  <h3 lang="en">Tools Within Reach</h3>
+                  <p>촉각 패드로 질감을 느끼고 서랍에서 실물 샘플을 꺼내 비교합니다. 트랙패드로 스크린 월을 조작하고, 레일을 따라 워크벤치를 옮기며 각 존의 향과 소리를 경험합니다.</p>
+                  <p class="en" lang="en">Feel textures on the haptic pad and compare them with samples from the drawers. Use the trackpad to control the screen wall and move the workbench along the rail to explore the scents and sounds of each zone.</p>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="step step--bleed" data-tone="dark">
+              <div class="step-media">
+                <div data-product-sequence><div class="product-view">
+                  <video data-product-film data-src="assets/product/workbench-touch.mp4" poster="assets/product/workbench-touch.webp" width="960" height="551" muted loop playsinline preload="none" aria-label="소재의 질감을 촉각 패드에서 비교하는 장면"></video>
+                  <button class="product-film-toggle" type="button" hidden>재생</button>
+                </div><ol class="product-sequence" aria-label="시연 장면">
+                  <li><button type="button" data-sequence-step="0"><span>01</span><strong lang="en">Approach</strong><span>워크벤치로 이동</span></button></li>
+                  <li><button type="button" data-sequence-step="1"><span>02</span><strong lang="en">Touch</strong><span>손 올리기</span></button></li>
+                  <li><button type="button" data-sequence-step="2"><span>03</span><strong lang="en">Feel</strong><span>질감 비교</span></button></li>
+                  <li><button type="button" data-sequence-step="3"><span>04</span><strong lang="en">Preview</strong><span>차량 적용 미리보기</span></button></li>
+                </ol></div>
+              </div>
+              <figcaption>
+                <span class="step-no">02.3</span>
+                <div>
+                  <h3 lang="en">From Touch to Trim</h3>
+                  <p>패드에 손을 올려 여행 중 수집한 질감을 비교합니다. 선택한 소재를 차량 내부에 적용한 모습은 스크린 월에서 확인합니다.</p>
+                  <p class="en" lang="en">Rest your hand on the pad to compare textures collected on your journey. The screen wall shows how your chosen material looks inside the car.</p>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="step step--bleed">
+              <div class="step-media">
+                <div class="product-view product-view--still"><img src="assets/product/material-archive.webp" alt="워크벤치의 곡면을 따라 배열한 소재 서랍" loading="lazy" decoding="async"></div>
+              </div>
+              <figcaption>
+                <span class="step-no">02.4</span>
+                <div>
+                  <h3 lang="en">Material Archive</h3>
+                  <p>워크벤치의 곡면을 따라 배치한 수납 모듈에 다양한 소재와 마감 샘플을 보관합니다. 오너와 큐레이터는 샘플을 직접 꺼내 색상과 질감을 비교하며 조합을 완성합니다.</p>
+                  <p class="en" lang="en">Storage modules along the curved workbench hold a range of materials and finishes. Owners and curators can take out samples and compare colours and textures to find the right combination.</p>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="chapter product-chapter" id="product-lounge" aria-labelledby="product-lounge-heading" data-product-anchor>
+          <header class="chapter-head">
+            <p class="chapter-no" aria-hidden="true">04</p>
+            <div>
+              <h2 id="product-lounge-heading" lang="en" tabindex="-1">Furniture &amp; Lounge Objects</h2>
+              <p>제품의 부드러운 곡선과 소재의 대비를 라운지까지 이어 갑니다.</p>
+            </div>
+          </header>
+          <div class="steps">
+            <figure class="step step--bleed">
+              <div class="step-media">
+                <div class="product-view"><img src="assets/product/lounge-collection.webp" alt="라운지 소파와 테이블 컬렉션" loading="lazy" decoding="async"></div>
+                <div class="product-pair product-lounge-gallery"><img src="assets/product/lounge-in-use.webp" alt="라운지 가구가 놓인 내부" loading="lazy" decoding="async">
+                  <img src="assets/product/lounge-spatial-view.webp" alt="도야 하우스 라운지 전경" loading="lazy" decoding="async"></div>
+              </div>
+              <figcaption>
+                <span class="step-no">03.1</span>
+                <div>
+                  <h3 lang="en">In the Lounge</h3>
+                  <p>소파와 테이블의 둥근 모서리는 샘플러와 도킹 스테이션의 곡선을 닮았습니다. 선명한 색감의 가죽과 무광 금속의 대비가 라운지에 차분한 깊이를 더합니다.</p>
+                  <p class="en" lang="en">The rounded edges of the sofas and tables echo the sampler and docking station. Richly coloured leather contrasts with matte metal, lending the lounge a quiet depth.</p>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="chapter product-chapter" id="product-process" aria-labelledby="product-process-heading" data-product-anchor>
+          <header class="chapter-head">
+            <p class="chapter-no" aria-hidden="true">05</p>
+            <div>
+              <h2 id="product-process-heading" lang="en" tabindex="-1">Process</h2>
+              <p>스케치와 가상 스튜디오 테스트, 실물 프로토타입을 통해 손에 닿는 형태와 조작 방식을 다듬었습니다.</p>
+            </div>
+          </header>
+          <div class="steps">
+            <figure class="step step--bleed">
+              <div class="step-media">
+                <div class="product-sketches"><img src="assets/product/sketch-1.webp" alt="제품 콘셉트 스케치 1" loading="lazy" decoding="async">
+                  <img src="assets/product/sketch-2.webp" alt="제품 콘셉트 스케치 2" loading="lazy" decoding="async">
+                  <img src="assets/product/sketch-3.webp" alt="제품 콘셉트 스케치 3" loading="lazy" decoding="async"></div>
+              </div>
+              <figcaption>
+                <span class="step-no">04.1</span>
+                <div>
+                  <h3 lang="en">Concept Sketches</h3>
+                  <p>스케치로 제품의 비례와 형태를 구체화했습니다.</p>
+                  <p class="en" lang="en">We refined the proportions and forms of the products through sketching.</p>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="step step--bleed">
+              <div class="step-media">
+                <div class="product-pair product-development"><img src="assets/product/development-base.webp" alt="샘플러 초기 형태의 발전 과정, 하단" loading="lazy" decoding="async">
+                  <img src="assets/product/development-top.webp" alt="샘플러 초기 형태의 발전 과정, 상단" loading="lazy" decoding="async"></div>
+              </div>
+              <figcaption>
+                <span class="step-no">04.2</span>
+                <div>
+                  <h3 lang="en">Design Development</h3>
+                  <p>웨어러블로 시작한 디자인을 네 가지 감각을 수집하는 휴대용 샘플러로 발전시켰습니다. 손바닥에 닿는 모서리를 둥글게 다듬고, 휴대하기 쉽도록 크기를 점차 줄였습니다.</p>
+                  <p class="en" lang="en">The wearable concept evolved into a handheld sampler for four senses. We rounded the edges that rest against the palm and gradually reduced the size to make it easier to carry.</p>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="step step--bleed" data-tone="dark">
+              <div class="step-media">
+                <div class="product-unreal" data-product-unreal>
+                  <div class="product-view">
+                    <video poster="assets/product/unreal-1.webp" width="1280" height="720" muted playsinline preload="none" aria-label="언리얼 엔진 제품 사용성 테스트"></video>
+                    <button class="product-film-toggle" type="button" data-research-play>재생</button>
+                  </div>
+                  <div class="product-player-toolbar">
+                    <div aria-live="polite"><p lang="ko">공간 둘러보기</p><p lang="en">Studio tour</p></div>
+                    <div class="product-player-controls">
+                      <button class="product-player-button" type="button" data-research-offset="-1" aria-label="이전 장면">‹</button>
+                      <button class="product-player-button" type="button" data-research-offset="1" aria-label="다음 장면">›</button>
+                    </div>
+                  </div>
+                  <ol hidden>
+                    <li data-research-src="assets/product/unreal-1.mp4" data-research-poster="assets/product/unreal-1.webp" data-title-en="Studio tour" data-title-ko="공간 둘러보기"></li>
+                    <li data-research-src="assets/product/unreal-2.mp4" data-research-poster="assets/product/unreal-2.webp" data-title-en="Dock and collect the sampler" data-title-ko="샘플러 도킹 및 수령"></li>
+                    <li data-research-src="assets/product/unreal-3.mp4" data-research-poster="assets/product/unreal-3.webp" data-title-en="Switch studio modes" data-title-ko="다이얼로 공간 모드 변경"></li>
+                    <li data-research-src="assets/product/unreal-4.mp4" data-research-poster="assets/product/unreal-4.webp" data-title-en="Open a workbench drawer" data-title-ko="워크벤치 서랍 열기"></li>
+                    <li data-research-src="assets/product/unreal-5.mp4" data-research-poster="assets/product/unreal-5.webp" data-title-en="Scent interaction" data-title-ko="센트 존 인터랙션"></li>
+                    <li data-research-src="assets/product/unreal-6.mp4" data-research-poster="assets/product/unreal-6.webp" data-title-en="Sound interaction" data-title-ko="사운드 존 인터랙션"></li>
+                  </ol>
+                </div>
+              </div>
+              <figcaption>
+                <span class="step-no">04.3</span>
+                <div>
+                  <h3 lang="en">UX Research Using Unreal Engine</h3>
+                  <p>언리얼 엔진으로 가상 스튜디오를 구현해 도킹 위치가 적절한지, 다이얼과 서랍에 손이 자연스럽게 닿는지 확인했습니다. 센트 존과 사운드 존의 조작 방식도 테스트했습니다.</p>
+                  <p class="en" lang="en">We built a virtual studio in Unreal Engine to test the docking position and check how easily people could reach the dial and drawers. We also tested the controls in the scent and sound zones.</p>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="step step--bleed">
+              <div class="step-media">
+                <ul class="product-prototypes"><li><button type="button" data-prototype="Sampler Assembly" aria-label="Sampler Assembly 이미지 확대"><img src="assets/product/prototype-sampler-assembly.webp" alt="Sampler Assembly" loading="lazy" decoding="async"></button></li>
+                  <li><button type="button" data-prototype="Docking Fit" aria-label="Docking Fit 이미지 확대"><img src="assets/product/prototype-docking-fit.webp" alt="Docking Fit" loading="lazy" decoding="async"></button></li>
+                  <li><button type="button" data-prototype="Workbench Layout" aria-label="Workbench Layout 이미지 확대"><img src="assets/product/prototype-workbench-layout.webp" alt="Workbench Layout" loading="lazy" decoding="async"></button></li>
+                  <li><button type="button" data-prototype="Working CMF Drawer" aria-label="Working CMF Drawer 이미지 확대"><img src="assets/product/prototype-cmf-drawer.webp" alt="Working CMF Drawer" loading="lazy" decoding="async"></button></li>
+                  <li><button type="button" data-prototype="Paper Prototype" aria-label="Paper Prototype 이미지 확대"><img src="assets/product/prototype-paper.webp" alt="Paper Prototype" loading="lazy" decoding="async"></button></li>
+                  <li><button type="button" data-prototype="Interface Layout" aria-label="Interface Layout 이미지 확대"><img src="assets/product/prototype-interface.webp" alt="Interface Layout" loading="lazy" decoding="async"></button></li>
+                  <li><button type="button" data-prototype="Screen Sequence" aria-label="Screen Sequence 이미지 확대"><img src="assets/product/prototype-screen-sequence.webp" alt="Screen Sequence" loading="lazy" decoding="async"></button></li>
+                  <li><button type="button" data-prototype="Theme Preview" aria-label="Theme Preview 이미지 확대"><img src="assets/product/prototype-theme-preview.webp" alt="Theme Preview" loading="lazy" decoding="async"></button></li>
+                  <li><button type="button" data-prototype="Theme Comparison" aria-label="Theme Comparison 이미지 확대"><img src="assets/product/prototype-theme-comparison.webp" alt="Theme Comparison" loading="lazy" decoding="async"></button></li></ul>
+              </div>
+              <figcaption>
+                <span class="step-no">04.4</span>
+                <div>
+                  <h3 lang="en">Physical Prototyping</h3>
+                  <p>제품과 인터페이스를 다양한 실물 모형으로 만들어 직접 사용해 보고, 그 결과를 디자인에 반영했습니다.</p>
+                  <p class="en" lang="en">We tested physical prototypes of the products and interfaces and used what we learned to refine the designs.</p>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="step step--bleed">
+              <div class="step-media">
+                <ul class="product-textiles"><li><img src="assets/product/textile-1.svg" alt="Alpine textile pattern 1" loading="lazy" decoding="async"></li>
+                  <li><img src="assets/product/textile-2.svg" alt="Alpine textile pattern 2" loading="lazy" decoding="async"></li>
+                  <li><img src="assets/product/textile-3.svg" alt="Alpine textile pattern 3" loading="lazy" decoding="async"></li>
+                  <li><img src="assets/product/textile-4.svg" alt="Alpine textile pattern 4" loading="lazy" decoding="async"></li>
+                  <li><img src="assets/product/textile-5.svg" alt="Alpine textile pattern 5" loading="lazy" decoding="async"></li></ul>
+              </div>
+              <figcaption>
+                <span class="step-no">04.5</span>
+                <div>
+                  <h3 lang="en">Alpine Textile Studies</h3>
+                  <p>겹겹이 이어지는 알프스의 능선을 따라 윤곽을 그렸습니다. 햇빛이 드는 사면과 그늘진 골짜기를 두 가지 남색으로 표현하고, 능선의 기울기와 간격을 달리해 다섯 가지 텍스타일 패턴을 만들었습니다.</p>
+                  <p class="en" lang="en">We traced the overlapping ridgelines of the Alps, using two shades of navy for sunlit slopes and shaded valleys. Varying the angles and spacing of the ridges gave us five textile patterns.</p>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <dialog class="product-prototype-dialog" aria-label="프로토타입 이미지 확대">
+          <button class="product-player-button" type="button" aria-label="닫기">×</button>
+          <img alt="">
+          <p lang="en"></p>
+        </dialog>
+      </article>
+
+      <article class="scenario space-page" id="space-page" aria-labelledby="space-heading" data-story-journey="space" hidden>
         <div class="scenario-hero space-hero" data-tone="dark">
           <div class="hero-media step-media" aria-hidden="true">
             <img class="hero-video" src="assets/space/studio.webp" alt="" width="1440" height="810" decoding="async" loading="lazy">
@@ -974,9 +1480,20 @@
               </figcaption>
             </figure>
             <figure class="step step--bleed space-diagram">
-              <div class="step-media"><img src="assets/space/space-program.webp" width="1440" height="844" loading="lazy" decoding="async" alt="도착, 이동, 비스포크 상담과 숙박 기능 간의 인접 관계를 그린 공간 프로그램"></div>
+              <div class="step-media"><img src="assets/space/user-circulation.webp" width="1440" height="755" loading="lazy" decoding="async" alt="감각 수집 전후에 오너가 진입로, 정원, 스튜디오와 숙박 공간을 이동하는 동선 비교"></div>
               <figcaption>
-                <span class="step-no">02.1</span>
+                <span class="step-no">02.2</span>
+                <div>
+                  <h3 lang="en">Site Plan</h3>
+                  <p>수변 정원을 지나 로비와 라운지로 들어서면 비스포크 스튜디오로 이어집니다. 스튜디오에서 객실까지는 정원을 바라보는 반외부 통로로 연결됩니다.</p>
+                  <p class="en" lang="en">The approach leads past a water garden to the lobby and lounge, then to the studio. A covered garden passage continues toward the guest rooms.</p>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="step step--bleed space-diagram">
+              <div class="step-media"><img src="assets/space/program-diagram.webp" width="1440" height="828" loading="lazy" decoding="async" alt="도착, 이동, 비스포크 상담과 숙박 기능 간의 인접 관계를 그린 공간 프로그램"></div>
+              <figcaption>
+                <span class="step-no">02.3</span>
                 <div>
                   <h3 lang="en">Space Program</h3>
                   <p>2박 3일 동안 오너는 도착과 여정 상담을 시작으로 차량 인수와 반납, 비스포크 상담, 숙박까지 여러 단계를 거치며 공간 사이를 이동합니다. 각 공간의 기능과 이용 순서를 분석해 연속해서 사용하는 공간은 가깝게 연결하고, 독립적으로 운영되는 공간은 분리했습니다.</p>
@@ -984,14 +1501,86 @@
                 </div>
               </figcaption>
             </figure>
-            <figure class="step step--bleed space-diagram">
-              <div class="step-media"><img src="assets/space/site-plan.webp" width="1440" height="810" loading="lazy" decoding="async" alt="수변 정원, 로비와 라운지, 비스포크 스튜디오, 객실과 정원 통로를 보여 주는 배치도"></div>
+            <figure class="step step--bleed space-diagram" id="space-floor-layout" aria-labelledby="space-floor-layout-heading" data-space-anchor>
+              <div class="step-media space-floor-layout">
+                <div class="space-floor" lang="en">
+                  <p class="space-floor-level">1F</p>
+                  <p class="space-floor-summary">Arrival, lounge and sensory review</p>
+                  <div class="space-floor-drawing">
+                    <img src="assets/space/floor-1.svg" width="600" height="230" loading="lazy" decoding="async" alt="1층의 평면과 이동 동선">
+                      <span class="space-zone-index" style="--x:51.16%;--y:38.02%" aria-hidden="true">4</span>
+                      <span class="space-zone-index" style="--x:25.69%;--y:62.90%" aria-hidden="true">2</span>
+                      <span class="space-zone-index" style="--x:33.62%;--y:56.97%" aria-hidden="true">3</span>
+                      <span class="space-zone-index" style="--x:81.26%;--y:49.43%" aria-hidden="true">5</span>
+                  </div>
+                  <ul class="space-zone-legend" aria-label="1F">
+                      <li><span>4</span>Main Lobby</li>
+                      <li><span>2</span>Lounge &amp; Café</li>
+                      <li><span>3</span>Stair Hall</li>
+                      <li><span>5</span>Sensory Studio</li>
+                  </ul>
+                </div>
+                <div class="space-floor" lang="en">
+                  <p class="space-floor-level">2F</p>
+                  <p class="space-floor-summary">Private rooms and bespoke consultation</p>
+                  <div class="space-floor-drawing">
+                    <img src="assets/space/floor-2.svg" width="600" height="230" loading="lazy" decoding="async" alt="2층의 평면과 이동 동선">
+                      <span class="space-zone-index" style="--x:23.51%;--y:31.63%" aria-hidden="true">1</span>
+                      <span class="space-zone-index" style="--x:33.62%;--y:56.97%" aria-hidden="true">3</span>
+                      <span class="space-zone-index" style="--x:81.08%;--y:48.75%" aria-hidden="true">6</span>
+                  </div>
+                  <ul class="space-zone-legend" aria-label="2F">
+                      <li><span>1</span>Private Rooms</li>
+                      <li><span>6</span>Bespoke Consultation</li>
+                      <li><span>3</span>Stair Hall</li>
+                  </ul>
+                </div>
+              </div>
               <figcaption>
-                <span class="step-no">02.2</span>
+                <span class="step-no">02.4</span>
                 <div>
-                  <h3 lang="en">Site Plan</h3>
-                  <p>수변 정원을 지나 로비와 라운지로 들어서면 비스포크 스튜디오로 이어집니다. 스튜디오에서 객실까지는 정원을 바라보는 반외부 통로로 연결됩니다.</p>
-                  <p class="en" lang="en">The approach leads past a water garden to the lobby and lounge, then to the studio. A covered garden passage continues toward the guest rooms.</p>
+                  <h3 id="space-floor-layout-heading" tabindex="-1" lang="en">Spatial Layout by Floor</h3>
+                  <p>1층에는 메인 로비와 라운지·카페, 제주에서 기록한 감각을 다시 만나는 스튜디오가 있습니다. 2층에는 프라이빗 룸과 비스포크 상담 공간이 배치됩니다.</p>
+                  <p class="en" lang="en">The main lobby, lounge and café, and sensory studio occupy 1F. Private rooms and bespoke consultation spaces are arranged on 2F.</p>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="step step--bleed space-diagram" id="space-isometric" aria-labelledby="space-isometric-heading" data-space-anchor>
+              <div class="step-media space-isometric">
+                <div class="space-isometric-model" role="img" aria-label="위부터 2층 프라이빗 룸과 상담실, 계단과 엘리베이터, 1층 로비와 감각 스튜디오를 분리한 라이노 모델">
+                  <img class="space-isometric-guides" src="assets/space/isometric-guides.svg" width="1440" height="825" loading="lazy" decoding="async" alt="">
+                  <img class="space-isometric-storey" src="assets/space/isometric-ground.webp" style="--x:8.92%;--y:50.96%;--w:87.96%" loading="lazy" decoding="async" alt="">
+                  <img class="space-isometric-storey" src="assets/space/isometric-stairs.webp" style="--x:40.47%;--y:41.30%;--w:42.63%" loading="lazy" decoding="async" alt="">
+                  <img class="space-isometric-storey" src="assets/space/isometric-upper.webp" style="--x:12.06%;--y:10.09%;--w:82.54%" loading="lazy" decoding="async" alt="">
+                      <span class="space-zone-index" style="--x:26.59%;--y:31.92%" aria-hidden="true">1</span>
+                      <span class="space-zone-index" style="--x:34.16%;--y:81.91%" aria-hidden="true">2</span>
+                      <span class="space-zone-index" style="--x:42.61%;--y:57.10%" aria-hidden="true">3</span>
+                      <span class="space-zone-index" style="--x:50.46%;--y:66.27%" aria-hidden="true">4</span>
+                      <span class="space-zone-index" style="--x:86.68%;--y:59.51%" aria-hidden="true">5</span>
+                      <span class="space-zone-index" style="--x:86.71%;--y:15.28%" aria-hidden="true">6</span>
+                </div>
+                <div class="space-isometric-key" lang="en">
+                  <dl>
+                    <div><dt>2F</dt><dd>Private rooms &amp; bespoke</dd></div>
+                    <div><dt>Stairs &amp; lift</dt><dd>Vertical circulation</dd></div>
+                    <div><dt>1F</dt><dd>Arrival &amp; sensory review</dd></div>
+                  </dl>
+                  <ol class="space-zone-legend" aria-label="Isometric legend">
+                      <li><span>1</span>Private Rooms</li>
+                      <li><span>2</span>Lounge &amp; Café</li>
+                      <li><span>3</span>Stair Hall</li>
+                      <li><span>4</span>Main Lobby</li>
+                      <li><span>5</span>Sensory Studio</li>
+                      <li><span>6</span>Bespoke Consultation</li>
+                  </ol>
+                </div>
+              </div>
+              <figcaption>
+                <span class="step-no">02.7</span>
+                <div>
+                  <h3 id="space-isometric-heading" tabindex="-1" lang="en">Exploded Isometric</h3>
+                  <p>1층과 2층, 사이를 연결하는 계단과 엘리베이터를 분리해 각 층의 공간 구성을 보여 줍니다. 번호는 층별 구성도와 같습니다.</p>
+                  <p class="en" lang="en">The 1F and 2F programs are shown in an exploded view with the stairs and lift between them. The numbered spaces correspond to the floor zoning diagrams.</p>
                 </div>
               </figcaption>
             </figure>
