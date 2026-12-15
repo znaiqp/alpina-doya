@@ -140,25 +140,29 @@
 .brand-core {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-content: center;
-  gap: clamp(24px, 3.4vw, 54px);
-  min-height: clamp(360px, 40vw, 580px);
-  padding: clamp(56px, 7.5vw, 105px) var(--gutter);
+  align-items: center;
+  gap: 3.4%;
+  min-height: clamp(360px, 56.25vw, 900px);
+  padding: clamp(44px, 8vw, 115px) 1.8%;
   background: var(--core-value-backdrop);
   color: #fff;
 }
-.brand-value { display: grid; align-content: start; justify-items: center; gap: clamp(22px, 3.1vw, 44px); text-align: center; }
+.brand-value { position: relative; text-align: center; }
 .brand-value img {
-  width: min(100%, 244px);
-  height: clamp(78px, 9vw, 116px);
-  object-fit: contain;
-  filter: brightness(1.65);
-  opacity: .8;
+  width: 100%;
+  height: auto;
+  /* Follow the card edges inside the rectangular artwork exports. */
+  clip-path: polygon(
+    0 13.2%, .35% 12.45%, .95% 11.95%, 1.87% 11.57%,
+    85.51% .12%, 86.92% 0, 88.08% .24%,
+    99.24% 8.66%, 99.8% 9.21%, 100% 9.9%,
+    100% 87.28%, 99.76% 87.97%, 99.06% 88.55%, 98.13% 88.75%,
+    15.65% 99.86%, 13.78% 100%, 12.38% 99.8%, 0 90.28%
+  );
 }
-.brand-value:nth-child(2) img { transform: rotate(180deg); }
-.brand-value > div { max-width: 30ch; }
+.brand-value > div { position: absolute; inset: 43% 14% auto; }
 .brand-value h4 { font-size: clamp(16px, 1.5vw, 22px); line-height: 1.2; }
-.brand-value p { margin-top: 8px; font-size: clamp(13px, 1.1vw, 16px); line-height: 1.45; word-break: keep-all; }
+.brand-value p { margin-top: 8px; font-size: clamp(11px, .95vw, 14px); line-height: 1.45; word-break: keep-all; }
 .brand-core.is-waiting .brand-value { transform: translateY(22.5px); opacity: .55; }
 .brand-core .brand-value { transition: opacity 720ms ease-out, transform 720ms ease-out; }
 .brand-core .brand-value:nth-child(2) { transition-delay: 170ms; }
@@ -481,7 +485,8 @@ body:has(.brand-image-dialog[open]) { overflow: hidden; }
   .brand-keyword-slide { padding-inline: 12px; }
   .brand-keyword-slide table { font-size: clamp(10px, 2.65vw, 13px); }
   .brand-keyword-slide td, .brand-keyword-slide th { padding-inline: 4px; }
-  .brand-core { grid-template-columns: 1fr; gap: 52px; }
+  .brand-core { grid-template-columns: 1fr; gap: 18px; padding-inline: max(var(--gutter), 16vw); }
+  .brand-value > div { inset-inline: 16%; }
   .brand-alps { padding-block: 20px 28px; }
   .brand-lockup { grid-template-columns: 1fr; }
   .brand-scene-controls { gap: 3px 14px; }
