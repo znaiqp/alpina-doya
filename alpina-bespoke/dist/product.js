@@ -388,4 +388,50 @@
   enlarged.addEventListener('pointerdown',e=>{start=[e.clientX,e.clientY];enlarged.setPointerCapture(e.pointerId)});
   enlarged.addEventListener('pointerup',e=>{if(!start)return;const dx=e.clientX-start[0],dy=e.clientY-start[1];start=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.2)showPhoto(index+(dx<0?1:-1))});
   enlarged.addEventListener('pointercancel',()=>{start=null});
+
+  // Observe individual blocks so tall sketches and sticky films retain their layout.
+  if ('IntersectionObserver' in window) {
+    const targets = new Set(page.querySelectorAll('.chapter-head > *, .step > figcaption > *, .product-mode-copy, .product-player-toolbar'));
+    const groups = '.product-pair, .product-tool-grid, .product-mode-cards, .product-prototypes, .product-sketches, .product-textiles';
+    for (const media of page.querySelectorAll('.step > .step-media')) {
+      if (media.querySelector('[data-product-scrub]')) continue;
+      if (!media.querySelector(groups)) targets.add(media);
+      else for (const child of media.children) {
+        if (!child.matches(groups) && !child.querySelector(groups)) targets.add(child);
+      }
+    }
+    for (const group of page.querySelectorAll(groups)) {
+      [...group.children].forEach((child, index) => {
+        targets.add(child);
+        const column = group.classList.contains('product-tool-grid') ? (index < 2 ? index : index - 2)
+          : group.classList.contains('product-prototypes') ? index % 3 : index % 2;
+        child.style.setProperty('--product-reveal-delay', `${column * 120}ms`);
+      });
+    }
+    const reveal = new IntersectionObserver(entries => {
+      if (!isActive()) return;
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('product-revealed');
+        reveal.unobserve(entry.target);
+      }
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+    for (const target of targets) {
+      target.classList.add('product-scroll-reveal');
+      reveal.observe(target);
+    }
+    function revealVisible() {
+      if (!isActive()) return;
+      for (const target of targets) {
+        const bounds = target.getBoundingClientRect();
+        if (bounds.bottom < 0 || (bounds.top < innerHeight * .92 && bounds.bottom > 0)) {
+          target.classList.add('product-revealed');
+          reveal.unobserve(target);
+        }
+      }
+    }
+    page.addEventListener(visibility, () => requestAnimationFrame(revealVisible));
+    document.addEventListener('visibilitychange', revealVisible);
+    revealVisible();
+  }
 })();
