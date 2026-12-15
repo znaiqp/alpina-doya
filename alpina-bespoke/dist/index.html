@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="styles.css?v=202612150533">
     <link rel="stylesheet" href="branding.css?v=20261215-wayfinding">
     <link rel="stylesheet" href="space.css?v=20261215-wayfinding">
-    <link rel="stylesheet" href="product.css">
+    <link rel="stylesheet" href="product.css?v=20261215-integrated">
     <!-- Protected design (designated by Jinwoo Han): loads last so it takes priority. -->
     <link rel="stylesheet" href="protected.css?v=202612150552">
     <script>
@@ -29,7 +29,7 @@
     <script src="branding.js?v=20261215-wayfinding" defer></script>
     <script src="space.js?v=20261215-product-space" defer></script>
     <script src="story-journey.js" defer></script>
-    <script src="product.js" defer></script>
+    <script src="product.js?v=20261215-integrated" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
@@ -1008,7 +1008,7 @@
           <div class="steps">
             <figure class="step step--bleed" data-tone="dark">
               <div class="step-media">
-                <div class="product-view product-product-system"><img src="assets/product/product-system.webp" alt="샘플러, 도킹 스테이션과 워크벤치" loading="lazy" decoding="async"></div>
+                <div class="product-view product-product-system"><img src="assets/product/product-system.webp" alt="샘플러, 도킹 스테이션과 워크벤치" loading="lazy" decoding="async" width="1600" height="900"></div>
               </div>
               <figcaption>
                 <span class="step-no">00.1</span>
@@ -1077,7 +1077,7 @@
                 </div>
                 <div data-product-dial>
                   <div class="product-dial">
-                    <img src="assets/product/sampler-dial.webp" alt="네 가지 감각 선택용 샘플러 다이얼" loading="lazy" decoding="async" class="product-dial-device">
+                    <img src="assets/product/sampler-dial.webp" alt="네 가지 감각 선택용 샘플러 다이얼" loading="lazy" decoding="async" class="product-dial-device" width="1440" height="810">
                     <div class="product-mode-switch">
                       <button type="button" data-mode-offset="-1" aria-label="이전 모드"><img src="assets/product/mode-previous.svg" alt="" loading="lazy" decoding="async"></button>
                       <div class="product-mode-copy" aria-live="polite">
@@ -1089,10 +1089,10 @@
                     </div>
                   </div>
                   <div class="product-mode-cards">
-                    <button type="button" aria-label="Vision 모드" aria-pressed="true" data-mode-name="Vision" data-mode-ko="뷰파인더 · 풍경" data-mode-en="Viewfinder · Landscape"><img src="assets/product/mode-vision.webp" alt="샘플러로 제주 풍경을 기록하는 장면" loading="lazy" decoding="async"></button>
-                    <button type="button" aria-label="Touch 모드" aria-pressed="false" data-mode-name="Touch" data-mode-ko="스캐너 + LiDAR · 질감" data-mode-en="Scanner + LiDAR · Texture"><img src="assets/product/mode-touch.webp" alt="샘플러로 표면의 질감을 스캔하는 장면" loading="lazy" decoding="async"></button>
-                    <button type="button" aria-label="Sound 모드" aria-pressed="false" data-mode-name="Sound" data-mode-ko="스테레오 마이크 · 소리" data-mode-en="Stereo Microphone · Sound"><img src="assets/product/mode-sound.webp" alt="샘플러로 자연의 소리를 기록하는 장면" loading="lazy" decoding="async"></button>
-                    <button type="button" aria-label="Scent 모드" aria-pressed="false" data-mode-name="Scent" data-mode-ko="향 센서 · 향" data-mode-en="Scent Sensor · Scent"><img src="assets/product/mode-scent.webp" alt="제주의 향을 기록하는 샘플러" loading="lazy" decoding="async"></button>
+                    <button type="button" aria-label="Vision 모드" aria-pressed="true" data-mode-name="Vision" data-mode-ko="뷰파인더 · 풍경" data-mode-en="Viewfinder · Landscape"><img src="assets/product/mode-vision.webp" alt="샘플러로 제주 풍경을 기록하는 장면" loading="lazy" decoding="async" width="1600" height="893"></button>
+                    <button type="button" aria-label="Touch 모드" aria-pressed="false" data-mode-name="Touch" data-mode-ko="스캐너 + LiDAR · 질감" data-mode-en="Scanner + LiDAR · Texture"><img src="assets/product/mode-touch.webp" alt="샘플러로 표면의 질감을 스캔하는 장면" loading="lazy" decoding="async" width="1600" height="893"></button>
+                    <button type="button" aria-label="Sound 모드" aria-pressed="false" data-mode-name="Sound" data-mode-ko="스테레오 마이크 · 소리" data-mode-en="Stereo Microphone · Sound"><img src="assets/product/mode-sound.webp" alt="샘플러로 자연의 소리를 기록하는 장면" loading="lazy" decoding="async" width="1600" height="893"></button>
+                    <button type="button" aria-label="Scent 모드" aria-pressed="false" data-mode-name="Scent" data-mode-ko="향 센서 · 향" data-mode-en="Scent Sensor · Scent"><img src="assets/product/mode-scent.webp" alt="제주의 향을 기록하는 샘플러" loading="lazy" decoding="async" width="1600" height="893"></button>
                   </div>
                 </div>
               </div>
@@ -1163,7 +1163,7 @@
             <figure class="step step--bleed" data-tone="dark">
               <div class="step-media">
                 <div data-product-sequence><div class="product-view">
-                  <video data-product-film data-src="assets/scenario/video/hero.mp4" poster="assets/scenario/05-1-docking.jpg" width="1440" height="810" muted loop playsinline preload="none" aria-label="알피나 센터 콘솔에서 샘플러를 감지하는 장면"></video>
+                  <video data-product-film data-src="assets/product/car-docking.mp4" poster="assets/scenario/05-1-docking.jpg" width="1440" height="810" muted loop playsinline preload="none" aria-label="알피나 센터 콘솔에서 샘플러를 감지하는 장면"></video>
                   <button class="product-film-toggle" type="button" hidden>재생</button>
                 </div><ol class="product-sequence" aria-label="시연 장면">
                   <li><button type="button" data-sequence-step="0"><span>01</span><strong lang="en">Dock</strong><span>콘솔에 도킹</span></button></li>
@@ -1280,11 +1280,11 @@
             </figure>
             <figure class="step step--bleed">
               <div class="step-media">
-                <ul class="product-tool-grid"><li><img src="assets/product/tool-haptic.webp" alt="Haptic pad" loading="lazy" decoding="async"><span lang="en">Haptic pad</span></li>
-                  <li><img src="assets/product/tool-drawer.webp" alt="CMF drawer" loading="lazy" decoding="async"><span lang="en">CMF drawer</span></li>
-                  <li><img src="assets/product/tool-trackpad.webp" alt="Trackpad" loading="lazy" decoding="async"><span lang="en">Trackpad</span></li>
-                  <li><img src="assets/product/tool-lamp.webp" alt="Movable Lamp" loading="lazy" decoding="async"><span lang="en">Movable Lamp</span></li>
-                  <li><img src="assets/product/tool-mist.webp" alt="Mist outlet" loading="lazy" decoding="async"><span lang="en">Mist outlet</span></li></ul>
+                <ul class="product-tool-grid"><li><img src="assets/product/tool-haptic.webp" alt="Haptic pad" loading="lazy" decoding="async" width="1024" height="576"><span lang="en">Haptic pad</span></li>
+                  <li><img src="assets/product/tool-drawer.webp" alt="CMF drawer" loading="lazy" decoding="async" width="1024" height="576"><span lang="en">CMF drawer</span></li>
+                  <li><img src="assets/product/tool-trackpad.webp" alt="Trackpad" loading="lazy" decoding="async" width="1024" height="576"><span lang="en">Trackpad</span></li>
+                  <li><img src="assets/product/tool-lamp.webp" alt="Movable Lamp" loading="lazy" decoding="async" width="1024" height="576"><span lang="en">Movable Lamp</span></li>
+                  <li><img src="assets/product/tool-mist.webp" alt="Mist outlet" loading="lazy" decoding="async" width="1024" height="576"><span lang="en">Mist outlet</span></li></ul>
               </div>
               <figcaption>
                 <span class="step-no">02.2</span>
@@ -1318,7 +1318,7 @@
             </figure>
             <figure class="step step--bleed">
               <div class="step-media">
-                <div class="product-view product-view--still"><img src="assets/product/material-archive.webp" alt="워크벤치의 곡면을 따라 배열한 소재 서랍" loading="lazy" decoding="async"></div>
+                <div class="product-view product-view--still"><img src="assets/product/material-archive.webp" alt="워크벤치의 곡면을 따라 배열한 소재 서랍" loading="lazy" decoding="async" width="3840" height="2562"></div>
               </div>
               <figcaption>
                 <span class="step-no">02.4</span>
@@ -1343,9 +1343,9 @@
           <div class="steps">
             <figure class="step step--bleed">
               <div class="step-media">
-                <div class="product-view"><img src="assets/product/lounge-collection.webp" alt="라운지 소파와 테이블 컬렉션" loading="lazy" decoding="async"></div>
-                <div class="product-pair product-lounge-gallery"><img src="assets/product/lounge-in-use.webp" alt="라운지 가구가 놓인 내부" loading="lazy" decoding="async">
-                  <img src="assets/product/lounge-spatial-view.webp" alt="도야 하우스 라운지 전경" loading="lazy" decoding="async"></div>
+                <div class="product-view"><img src="assets/product/lounge-collection.webp" alt="라운지 소파와 테이블 컬렉션" loading="lazy" decoding="async" width="1600" height="2000"></div>
+                <div class="product-pair product-lounge-gallery"><img src="assets/product/lounge-in-use.webp" alt="라운지 가구가 놓인 내부" loading="lazy" decoding="async" width="1760" height="2352">
+                  <img src="assets/product/lounge-spatial-view.webp" alt="도야 하우스 라운지 전경" loading="lazy" decoding="async" width="3840" height="2160"></div>
               </div>
               <figcaption>
                 <span class="step-no">03.1</span>
@@ -1370,9 +1370,9 @@
           <div class="steps">
             <figure class="step step--bleed">
               <div class="step-media">
-                <div class="product-sketches"><img src="assets/product/sketch-1.webp" alt="제품 콘셉트 스케치 1" loading="lazy" decoding="async">
-                  <img src="assets/product/sketch-2.webp" alt="제품 콘셉트 스케치 2" loading="lazy" decoding="async">
-                  <img src="assets/product/sketch-3.webp" alt="제품 콘셉트 스케치 3" loading="lazy" decoding="async"></div>
+                <div class="product-sketches"><img src="assets/product/sketch-1.webp" alt="제품 콘셉트 스케치 1" loading="lazy" decoding="async" width="2732" height="2048">
+                  <img src="assets/product/sketch-2.webp" alt="제품 콘셉트 스케치 2" loading="lazy" decoding="async" width="2732" height="2048">
+                  <img src="assets/product/sketch-3.webp" alt="제품 콘셉트 스케치 3" loading="lazy" decoding="async" width="2048" height="2732"></div>
               </div>
               <figcaption>
                 <span class="step-no">04.1</span>
@@ -1385,8 +1385,8 @@
             </figure>
             <figure class="step step--bleed">
               <div class="step-media">
-                <div class="product-pair product-development"><img src="assets/product/development-base.webp" alt="샘플러 초기 형태의 발전 과정, 하단" loading="lazy" decoding="async">
-                  <img src="assets/product/development-top.webp" alt="샘플러 초기 형태의 발전 과정, 상단" loading="lazy" decoding="async"></div>
+                <div class="product-pair product-development"><img src="assets/product/development-base.webp" alt="샘플러 초기 형태의 발전 과정, 하단" loading="lazy" decoding="async" width="4096" height="1024">
+                  <img src="assets/product/development-top.webp" alt="샘플러 초기 형태의 발전 과정, 상단" loading="lazy" decoding="async" width="4096" height="1024"></div>
               </div>
               <figcaption>
                 <span class="step-no">04.2</span>
@@ -1412,12 +1412,12 @@
                     </div>
                   </div>
                   <ol hidden>
-                    <li data-research-src="assets/product/unreal-1.mp4" data-research-poster="assets/product/unreal-1.webp" data-title-en="Studio tour" data-title-ko="공간 둘러보기"></li>
-                    <li data-research-src="assets/product/unreal-2.mp4" data-research-poster="assets/product/unreal-2.webp" data-title-en="Dock and collect the sampler" data-title-ko="샘플러 도킹 및 수령"></li>
-                    <li data-research-src="assets/product/unreal-3.mp4" data-research-poster="assets/product/unreal-3.webp" data-title-en="Switch studio modes" data-title-ko="다이얼로 공간 모드 변경"></li>
-                    <li data-research-src="assets/product/unreal-4.mp4" data-research-poster="assets/product/unreal-4.webp" data-title-en="Open a workbench drawer" data-title-ko="워크벤치 서랍 열기"></li>
-                    <li data-research-src="assets/product/unreal-5.mp4" data-research-poster="assets/product/unreal-5.webp" data-title-en="Scent interaction" data-title-ko="센트 존 인터랙션"></li>
-                    <li data-research-src="assets/product/unreal-6.mp4" data-research-poster="assets/product/unreal-6.webp" data-title-en="Sound interaction" data-title-ko="사운드 존 인터랙션"></li>
+                    <li data-research-src="assets/product/unreal-1.mp4" data-description-ko="스튜디오를 둘러보며 중앙 도킹 스테이션과 주변 워크벤치의 배치, 이동 동선을 살펴봅니다." data-description-en="Explore the arrangement of the central docking station and surrounding workbenches, and the routes between them." data-research-poster="assets/product/unreal-1.webp" data-title-en="Studio tour" data-title-ko="공간 둘러보기"></li>
+                    <li data-research-src="assets/product/unreal-2.mp4" data-description-ko="샘플러를 도킹 스테이션에 놓고 다시 수령하며, 손의 접근 위치와 도킹 동작을 확인합니다." data-description-en="Place the sampler in the dock and pick it up again to explore reach and the docking interaction." data-research-poster="assets/product/unreal-2.webp" data-title-en="Dock and collect the sampler" data-title-ko="샘플러 도킹 및 수령"></li>
+                    <li data-research-src="assets/product/unreal-3.mp4" data-description-ko="도킹된 샘플러의 다이얼을 조작해 공간 모드를 바꾸고, 스튜디오의 반응을 살펴봅니다." data-description-en="Turn the docked sampler’s dial to switch spatial modes and observe the studio’s response." data-research-poster="assets/product/unreal-3.webp" data-title-en="Switch studio modes" data-title-ko="다이얼로 공간 모드 변경"></li>
+                    <li data-research-src="assets/product/unreal-4.mp4" data-description-ko="워크벤치 서랍을 열며 손이 닿는 위치와 조작 동작을 확인합니다." data-description-en="Open the workbench drawer to explore reach and the handling gesture." data-research-poster="assets/product/unreal-4.webp" data-title-en="Open a workbench drawer" data-title-ko="워크벤치 서랍 열기"></li>
+                    <li data-research-src="assets/product/unreal-5.mp4" data-description-ko="센트존의 조작 요소에 손을 뻗어 상호작용하고, 화면에서 공간의 반응을 확인합니다." data-description-en="Interact with the scent zone’s controls and observe the spatial response on screen." data-research-poster="assets/product/unreal-5.webp" data-title-en="Scent interaction" data-title-ko="센트 존 인터랙션"></li>
+                    <li data-research-src="assets/product/unreal-6.mp4" data-description-ko="사운드존의 조작 요소를 선택하며 소리 경험을 제어하는 동작을 살펴봅니다." data-description-en="Select the sound zone’s controls to explore the gestures used to shape the sound experience." data-research-poster="assets/product/unreal-6.webp" data-title-en="Sound interaction" data-title-ko="사운드 존 인터랙션"></li>
                   </ol>
                 </div>
               </div>
@@ -1432,15 +1432,15 @@
             </figure>
             <figure class="step step--bleed">
               <div class="step-media">
-                <ul class="product-prototypes"><li><button type="button" data-prototype="Sampler Assembly" aria-label="Sampler Assembly 이미지 확대"><img src="assets/product/prototype-sampler-assembly.webp" alt="Sampler Assembly" loading="lazy" decoding="async"></button></li>
-                  <li><button type="button" data-prototype="Docking Fit" aria-label="Docking Fit 이미지 확대"><img src="assets/product/prototype-docking-fit.webp" alt="Docking Fit" loading="lazy" decoding="async"></button></li>
-                  <li><button type="button" data-prototype="Workbench Layout" aria-label="Workbench Layout 이미지 확대"><img src="assets/product/prototype-workbench-layout.webp" alt="Workbench Layout" loading="lazy" decoding="async"></button></li>
-                  <li><button type="button" data-prototype="Working CMF Drawer" aria-label="Working CMF Drawer 이미지 확대"><img src="assets/product/prototype-cmf-drawer.webp" alt="Working CMF Drawer" loading="lazy" decoding="async"></button></li>
-                  <li><button type="button" data-prototype="Paper Prototype" aria-label="Paper Prototype 이미지 확대"><img src="assets/product/prototype-paper.webp" alt="Paper Prototype" loading="lazy" decoding="async"></button></li>
-                  <li><button type="button" data-prototype="Interface Layout" aria-label="Interface Layout 이미지 확대"><img src="assets/product/prototype-interface.webp" alt="Interface Layout" loading="lazy" decoding="async"></button></li>
-                  <li><button type="button" data-prototype="Screen Sequence" aria-label="Screen Sequence 이미지 확대"><img src="assets/product/prototype-screen-sequence.webp" alt="Screen Sequence" loading="lazy" decoding="async"></button></li>
-                  <li><button type="button" data-prototype="Theme Preview" aria-label="Theme Preview 이미지 확대"><img src="assets/product/prototype-theme-preview.webp" alt="Theme Preview" loading="lazy" decoding="async"></button></li>
-                  <li><button type="button" data-prototype="Theme Comparison" aria-label="Theme Comparison 이미지 확대"><img src="assets/product/prototype-theme-comparison.webp" alt="Theme Comparison" loading="lazy" decoding="async"></button></li></ul>
+                <ul class="product-prototypes"><li><button type="button" data-prototype="Sampler Assembly" data-description-ko="샘플러의 상판과 외곽 프레임을 손으로 맞춰 봅니다." data-description-en="We fitted the sampler’s top plate to its outer frame by hand." aria-label="Sampler Assembly 이미지 확대"><img src="assets/product/prototype-sampler-assembly.webp" alt="Sampler Assembly" loading="lazy" decoding="async" width="1499" height="2247"></button></li>
+                  <li><button type="button" data-prototype="Docking Fit" data-description-ko="샘플러를 홈에 내려놓으며 손의 각도와 안착 위치를 확인합니다." data-description-en="We checked the angle of the hand and the position of the sampler as it settled into the dock." aria-label="Docking Fit 이미지 확대"><img src="assets/product/prototype-docking-fit.webp" alt="Docking Fit" loading="lazy" decoding="async" width="1499" height="2247"></button></li>
+                  <li><button type="button" data-prototype="Workbench Layout" data-description-ko="워크벤치의 세부 배치를 정하기 위해 상판과 수납부의 위치를 실물 모형으로 검토했습니다." data-description-en="We used a physical mock-up to refine the layout of the worktop and storage compartments." aria-label="Workbench Layout 이미지 확대"><img src="assets/product/prototype-workbench-layout.webp" alt="Workbench Layout" loading="lazy" decoding="async" width="2560" height="1707"></button></li>
+                  <li><button type="button" data-prototype="Working CMF Drawer" data-description-ko="CMF 샘플을 넣고 꺼내는 동작을 확인하기 위해 실제로 여닫을 수 있는 서랍을 제작했습니다." data-description-en="We built a working drawer to test how easily CMF samples could be stored and retrieved." aria-label="Working CMF Drawer 이미지 확대"><img src="assets/product/prototype-cmf-drawer.webp" alt="Working CMF Drawer" loading="lazy" decoding="async" width="1501" height="2250"></button></li>
+                  <li><button type="button" data-prototype="Paper Prototype" data-description-ko="차량 화면의 윤곽을 따라 종이를 잘라 실물 크기의 모형을 만듭니다." data-description-en="We cut paper to the outline of the in-car display to make a full-size mock-up." aria-label="Paper Prototype 이미지 확대"><img src="assets/product/prototype-paper.webp" alt="Paper Prototype" loading="lazy" decoding="async" width="1498" height="2247"></button></li>
+                  <li><button type="button" data-prototype="Interface Layout" data-description-ko="차량 화면을 나란히 놓고 장면마다 달라지는 정보 배치를 비교합니다." data-description-en="We laid out the screens side by side to compare how information was arranged." aria-label="Interface Layout 이미지 확대"><img src="assets/product/prototype-interface.webp" alt="Interface Layout" loading="lazy" decoding="async" width="2560" height="1707"></button></li>
+                  <li><button type="button" data-prototype="Screen Sequence" data-description-ko="여정 선택부터 테마 확인까지 화면이 이어지는 순서를 살핍니다." data-description-en="We traced the sequence from choosing a journey to reviewing a theme." aria-label="Screen Sequence 이미지 확대"><img src="assets/product/prototype-screen-sequence.webp" alt="Screen Sequence" loading="lazy" decoding="async" width="1497" height="2245"></button></li>
+                  <li><button type="button" data-prototype="Theme Preview" data-description-ko="안개 낀 숲 테마를 손에 들고 이미지와 글자의 비례를 확인합니다." data-description-en="We held up the Foggy Forest screen to compare the scale of the image and text." aria-label="Theme Preview 이미지 확대"><img src="assets/product/prototype-theme-preview.webp" alt="Theme Preview" loading="lazy" decoding="async" width="1498" height="2246"></button></li>
+                  <li><button type="button" data-prototype="Theme Comparison" data-description-ko="해안과 숲을 담은 화면을 겹쳐 보며 테마별 분위기를 비교합니다." data-description-en="We overlaid coastal and forest scenes to compare the mood of each theme." aria-label="Theme Comparison 이미지 확대"><img src="assets/product/prototype-theme-comparison.webp" alt="Theme Comparison" loading="lazy" decoding="async" width="2560" height="1707"></button></li></ul>
               </div>
               <figcaption>
                 <span class="step-no">04.4</span>

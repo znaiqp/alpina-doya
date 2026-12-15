@@ -260,3 +260,63 @@
   .product-video-scrub { min-height: 0; }
   .product-video-scrub .product-view { position: relative; top: auto; }
 }
+/* Product-specific media controls; shared site typography and footer are inherited. */
+.product-page .product-progress {position:absolute;inset:auto 0 0;height:3px;background:#dce3e6b3;pointer-events:none;z-index:6;overflow:hidden}
+.product-progress::after {content:"";display:block;width:100%;height:100%;background:#263f4d;transform:scaleX(var(--elapsed,0));transform-origin:left}
+.product-page .product-view video {cursor:pointer;touch-action:manipulation}
+.product-page .product-view video:focus-visible {outline:2px solid #7494af;outline-offset:-5px}
+.product-page .product-view--dial {aspect-ratio:auto;background:#fff;overflow:visible}
+.product-page .product-dial {height:min(760px,calc(100svh - 160px));min-height:330px;aspect-ratio:auto;background:#fff}
+.product-page .product-dial-device {inset:0 10% auto;width:80%;height:77%;object-fit:contain}
+.product-page .product-mode-copy {inset:auto var(--gutter) 12px calc(var(--gutter) + 74px)}
+.product-page .product-mode-switch button {top:35%}
+.product-page .product-video-scrub {min-height:420svh}
+.product-page .product-video-scrub .product-view {height:calc(100svh - var(--header-height) - var(--journey-compact));aspect-ratio:auto}
+.product-page .product-sequence button {position:relative;isolation:isolate;background:transparent;transition:color .7s ease,border-color .7s ease}
+.product-page .product-sequence button::before {content:"";position:absolute;inset:-1px 0 0;z-index:-1;pointer-events:none;background:linear-gradient(#57b0cf30,transparent);opacity:0}
+.product-page .product-sequence button::after {content:"";position:absolute;inset:-1px 0 auto;height:2px;background:linear-gradient(90deg,#0d4a5c,#3dadbf 67%,#94d1de);opacity:0}
+.product-sequence-running [data-sequence-step]::before,.product-sequence-running [data-sequence-step]::after {animation:product-step-light 6.63s ease-in-out infinite;animation-delay:calc(var(--step)*1.2s)}
+@keyframes product-step-light {0%,3.77%{opacity:0}15.54%,85.67%{opacity:1}100%{opacity:0}}
+.product-page .product-sequence button:is(:hover,[aria-current="step"]) {background:transparent;border-color:#ccd1d4}
+.product-page .product-research-steps {grid-template-columns:repeat(6,minmax(0,1fr));margin-bottom:24px}
+.product-page .product-research-steps strong {font-size:13px;word-break:keep-all}
+.product-page .product-research-steps .lit::before,.product-page .product-research-steps .lit::after {opacity:1;transition:opacity .7s ease}
+.product-page .product-part-label {background:rgb(235 241 245 / 36%);backdrop-filter:blur(14px);color:#18252d;max-width:none;width:32%;padding:20px 24px;clip-path:polygon(10% 0,88% 0,100% 88%,90% 100%,12% 100%,0 12%);border-radius:12px;z-index:5;font-size:clamp(12px,1.15vw,17px);animation:product-part-in .25s ease}
+.product-page .product-part-label strong {font-size:clamp(14px,1.4vw,22px)}
+@keyframes product-part-in {from{opacity:0}to{opacity:1}}
+.product-part-leader {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;opacity:0;transition:opacity .25s ease}
+.product-part-leader polyline {fill:none;stroke:#eef4f7;stroke-width:1.5;filter:drop-shadow(0 1px 1px #263a45);vector-effect:non-scaling-stroke}
+.product-parts-skip {position:absolute;left:16px;bottom:16px;z-index:6;font-size:13px;padding:6px 12px}
+.product-page .product-tool-grid li {grid-column:span 2}
+.product-page .product-tool-grid li:nth-last-child(-n+2) {grid-column:span 2}
+.product-page .product-tool-grid li:nth-child(-n+2) {grid-column:span 3}
+.product-page .product-sketches {grid-template-columns:minmax(0,1fr);margin-inline:0;gap:32px}
+.product-page .product-sketches img {width:100%;height:auto}
+.product-page .product-prototypes button img {aspect-ratio:1;transition:transform .75s cubic-bezier(.2,.7,.25,1),filter .6s}
+.product-page .product-prototypes button:is(:hover,:focus-visible) img {transform:scale(1.045);filter:contrast(1.04)}
+.product-page .product-prototype-dialog {width:100%;max-width:none;height:100dvh;max-height:none;background:#fafaf9;overflow:hidden}
+.product-page .product-prototype-dialog[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;gap:20px;padding:5vh 8vw 4vh}
+.product-page .product-prototype-dialog>img {min-height:0;width:100%;height:100%;max-height:none;object-fit:contain;touch-action:pan-y}
+.product-page .product-prototype-dialog>p {margin:0;padding:0;max-width:1000px;justify-self:center;font-size:17px;line-height:1.5}
+.product-prototype-dialog p>* {display:block}
+.product-prototype-dialog p strong {font-size:24px;margin-bottom:8px}
+.product-prototype-dialog p small {font-size:14px;opacity:.55;margin-top:8px}
+.product-page .product-prototype-dialog>button {position:absolute;width:48px;height:48px;z-index:3;touch-action:manipulation}
+.product-page .product-prototype-dialog>.product-gallery-prev {top:45%;left:2vw;right:auto}
+.product-page .product-prototype-dialog>.product-gallery-next {top:45%;right:2vw}
+@media(max-width:760px){
+ .product-page .product-mode-copy {left:var(--gutter)}
+ .product-page .product-dial {height:78vw;min-height:330px}
+ .product-page .product-video-scrub {min-height:300svh}
+ .product-page .product-research-steps {grid-template-columns:repeat(3,minmax(0,1fr))}
+ .product-page .product-prototype-dialog[open] {padding:65px 6vw 90px;gap:14px}
+ .product-page .product-prototype-dialog>p {font-size:14px}
+ .product-prototype-dialog p strong {font-size:19px}
+ .product-page .product-prototype-dialog>.product-gallery-prev {top:auto;bottom:20px;left:calc(50% - 58px)}
+ .product-page .product-prototype-dialog>.product-gallery-next {top:auto;bottom:20px;right:calc(50% - 58px)}
+}
+@media(max-width:600px){.product-page .product-part-label{width:84%;padding:14px 20px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){
+ .product-sequence-running [data-sequence-step]::before,.product-sequence-running [data-sequence-step]::after{animation:none}
+ .product-page .product-prototypes img,.product-page .product-part-label,.product-page .product-sequence button,.product-part-leader {animation:none;transition:none}
+}
