@@ -32,6 +32,7 @@
   const backgroundPage = document.querySelector('#background-page');
   const continuedPage = document.querySelector('#continued-page');
   const scenarioPage = document.querySelector('#scenario-page');
+  const productPage = document.querySelector('#product-page');
   const spacePage = document.querySelector('#space-page');
   const brandingPage = document.querySelector('#branding-page');
   const journeyLinks = [...scenarioPage.querySelectorAll('.journey a')];
@@ -173,16 +174,20 @@
     if (requested === 'main-content') return;
     const target = document.getElementById(requested);
     const brandingSection = target?.matches('[data-brand-chapter]') && brandingPage.contains(target) ? target : null;
+    const productSection = target?.matches('[data-product-anchor]') && productPage.contains(target) ? target : null;
     const spaceSection = target?.matches('[data-space-anchor]') && spacePage.contains(target) ? target : null;
-    const linkedSection = brandingSection || spaceSection;
+    const linkedSection = brandingSection || productSection || spaceSection;
     if (journeyLinks.some(link => link.dataset.chapter === requested)) {
       if (activePage !== 'ux-scenario') history.replaceState(null, '', '#ux-scenario');
       else return;
     }
-    const nextPage = brandingSection ? 'branding' : spaceSection ? 'space' : pages.has(requested) ? requested : 'background';
+    const nextPage = brandingSection ? 'branding'
+      : productSection ? 'product'
+      : spaceSection ? 'space'
+      : pages.has(requested) ? requested : 'background';
     if (!initial && activePage === nextPage) {
       if (linkedSection) focusStorySection(linkedSection);
-      else if (requested === 'space') window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+      else if (requested === 'space' || requested === 'product') window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
       return;
     }
 
@@ -190,13 +195,15 @@
     activePage = nextPage;
     const isBackground = activePage === 'background';
     const isScenario = activePage === 'ux-scenario';
+    const isProduct = activePage === 'product';
     const isSpace = activePage === 'space';
     const isBranding = activePage === 'branding';
     backgroundPage.hidden = !isBackground;
     scenarioPage.hidden = !isScenario;
+    productPage.hidden = !isProduct;
     spacePage.hidden = !isSpace;
     brandingPage.hidden = !isBranding;
-    continuedPage.hidden = isBackground || isScenario || isSpace || isBranding;
+    continuedPage.hidden = isBackground || isScenario || isProduct || isSpace || isBranding;
     document.title = `${pages.get(activePage)} — Doya BMW ALPINA`;
     // @protected:start footer-next-link (designated by Jinwoo Han — do not change without his approval)
     // Footer points to the next page in the navigation order (Archive wraps to Background).
@@ -222,12 +229,14 @@
       void playFilm();
     } else {
       video.pause();
-      const heading = isScenario ? '#scenario-heading' : isSpace ? '#space-heading' : isBranding ? '#branding-heading' : '#continued-heading';
+      const heading = isScenario ? '#scenario-heading' : isProduct ? '#product-heading'
+        : isSpace ? '#space-heading' : isBranding ? '#branding-heading' : '#continued-heading';
       if (!initial && !linkedSection) document.querySelector(heading).focus({ preventScroll: true });
       if (isScenario) { updateJourney(); playScenarioVideo(); }
       else if (!scenarioVideo.paused) scenarioVideo.pause();
     }
     brandingPage.dispatchEvent(new CustomEvent('branding:visibility', { detail: isBranding }));
+    productPage.dispatchEvent(new CustomEvent('product:visibility', { detail: isProduct }));
     spacePage.dispatchEvent(new CustomEvent('space:visibility', { detail: isSpace }));
   }
 
@@ -268,6 +277,7 @@
     event.preventDefault();
     const target = activePage === 'background' ? document.querySelector('.overview')
       : activePage === 'ux-scenario' ? scenarioPage
+      : activePage === 'product' ? productPage
       : activePage === 'space' ? spacePage
       : activePage === 'branding' ? brandingPage : continuedPage;
     target.scrollIntoView();
