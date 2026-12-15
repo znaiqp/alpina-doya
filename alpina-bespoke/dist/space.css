@@ -130,6 +130,10 @@
   gap: clamp(20px, 4.86vw, 70px);
   padding: clamp(32px, 4.375vw, 63px) var(--gutter) clamp(26px, 7vw, 101px);
 }
+.space-plan-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; }
+.space-plan-links a { color: #126f9e; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+.space-page .chapter-head p,
+.space-page .step figcaption p { word-break: keep-all; overflow-wrap: normal; hyphens: none; }
 .space-floor + .space-floor { position: relative; }
 .space-floor + .space-floor::before {
   position: absolute;
