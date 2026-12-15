@@ -128,6 +128,12 @@
       pictograms.classList.toggle('is-playing', inView && !reduceMotion.matches);
     });
   }
+  const wordmarkGuide = page.querySelector('[data-wordmark-guide]');
+  if (wordmarkGuide) {
+    watchViewport(wordmarkGuide, inView => {
+      wordmarkGuide.classList.toggle('is-playing', inView);
+    });
+  }
 
   function setupKeyVisual() {
     const region = page.querySelector('[data-brand-key-visual]');
