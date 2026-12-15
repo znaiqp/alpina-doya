@@ -210,6 +210,29 @@
 .brand-logo-controls { padding: 0; }
 [data-motion-controls][hidden], [data-motion-fallback][hidden], [data-motion-stage] svg[hidden] { display: none; }
 .brand-motif { background: var(--alpine-silver); }
+.brand-wordmark-guide { position: relative; aspect-ratio: 1270 / 714.375; background: #fff; }
+.brand-wordmark-guide > span { position: absolute; left: var(--left); top: var(--top); width: var(--width); height: var(--height); }
+.brand-wordmark-guide img { width: 100%; height: auto; }
+.brand-wordmark-alpina img { position: absolute; top: 14.65%; left: 1.85%; width: 96.31%; }
+.brand-wordmark-doya img { position: absolute; top: 14.55%; left: 2.3%; width: 95.41%; }
+@media (prefers-reduced-motion: no-preference) {
+  .brand-wordmark-guide.is-playing .brand-wordmark-horizontal { animation: wordmark-horizontal-opacity 12.2s linear infinite, wordmark-horizontal-clip 12.2s linear infinite; }
+  .brand-wordmark-guide.is-playing .brand-wordmark-symbol { animation: wordmark-symbol-opacity 12.2s linear infinite, wordmark-symbol-clip 12.2s linear infinite; }
+  .brand-wordmark-guide.is-playing .brand-wordmark-bmw { animation: wordmark-bmw-opacity 12.2s linear infinite, wordmark-bmw-clip 12.2s linear infinite; }
+  .brand-wordmark-guide.is-playing .brand-wordmark-alpina { animation: wordmark-alpina-opacity 12.2s linear infinite, wordmark-alpina-clip 12.2s linear infinite; }
+  .brand-wordmark-guide.is-playing .brand-wordmark-doya { animation: wordmark-doya-opacity 12.2s linear infinite, wordmark-doya-clip 12.2s linear infinite; }
+}
+@keyframes wordmark-horizontal-opacity { 0% { opacity: 0; } 4.18% { opacity: 0; } 4.451% { opacity: 1; } 100% { opacity: 1; } }
+@keyframes wordmark-horizontal-clip { 0% { clip-path: inset(0 99.997% 0 0); } 4.18% { animation-timing-function: cubic-bezier(0.24, 0.18, 0.31, 1); clip-path: inset(0 99.997% 0 0); } 12.131% { clip-path: inset(0 -51.181% 0 0); } 100% { clip-path: inset(0 -51.181% 0 0); } }
+@keyframes wordmark-symbol-opacity { 0% { opacity: 0; } 4.754% { opacity: 0; } 5.025% { opacity: 1; } 100% { opacity: 1; } }
+@keyframes wordmark-symbol-clip { 0% { clip-path: inset(0 99.995% 0 0); } 4.754% { animation-timing-function: cubic-bezier(0.24, 0.18, 0.31, 1); clip-path: inset(0 99.995% 0 0); } 9.344% { clip-path: inset(0 -51.181% 0 0); } 100% { clip-path: inset(0 -51.181% 0 0); } }
+@keyframes wordmark-bmw-opacity { 0% { opacity: 0; } 5.492% { opacity: 0; } 5.762% { opacity: 1; } 100% { opacity: 1; } }
+@keyframes wordmark-bmw-clip { 0% { clip-path: inset(0 99.979% 0 0); } 5.492% { animation-timing-function: cubic-bezier(0.24, 0.18, 0.31, 1); clip-path: inset(0 99.979% 0 0); } 10.246% { clip-path: inset(0 -51.182% 0 0); } 100% { clip-path: inset(0 -51.182% 0 0); } }
+@keyframes wordmark-alpina-opacity { 0% { opacity: 0; } 6.23% { opacity: 0; } 6.5% { opacity: 1; } 100% { opacity: 1; } }
+@keyframes wordmark-alpina-clip { 0% { clip-path: inset(0 99.986% 0 0); } 6.23% { animation-timing-function: cubic-bezier(0.24, 0.18, 0.31, 1); clip-path: inset(0 99.986% 0 0); } 11.311% { clip-path: inset(0 -51.181% 0 0); } 100% { clip-path: inset(0 -51.181% 0 0); } }
+@keyframes wordmark-doya-opacity { 0% { opacity: 0; } 5% { opacity: 0; } 5.27% { opacity: 1; } 100% { opacity: 1; } }
+@keyframes wordmark-doya-clip { 0% { clip-path: inset(0 99.983% 0 0); } 5% { animation-timing-function: cubic-bezier(0.24, 0.18, 0.31, 1); clip-path: inset(0 99.983% 0 0); } 9.508% { clip-path: inset(0 -51.180% 0 0); } 100% { clip-path: inset(0 -51.180% 0 0); } }
+
 .brand-motif-stage {
   position: relative;
   display: grid;
@@ -380,10 +403,11 @@
 @keyframes kf_7298_3740_opacity_0 { 0% { opacity: 0; } 89.795% { opacity: 0; } 90.533% { opacity: 1; } 97.172% { opacity: 1; } 97.91% { opacity: 0; } 100% { opacity: 0; } }
 
 .brand-palette-guide {
-  --category-width: min(9.6vw, 138px);
-  --base-width: 55.5%;
+  --category-width: 8.45%;
+  --base-width: 62.25%;
   display: grid;
   gap: 10px;
+  margin-inline: calc(4.75vw - var(--gutter));
 }
 .brand-swatch-row { display: grid; grid-template-columns: var(--category-width) calc(var(--base-width) - var(--category-width)) minmax(0, 1fr); min-height: clamp(74px, 7.78vw, 112px); }
 .brand-swatch-row > span { padding-top: 12px; font-size: 13px; }
@@ -406,10 +430,9 @@
 .brand-tint-scale { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); margin-left: var(--base-width); text-align: center; font-size: 11px; color: #657582; }
 
 .brand-gallery { display: grid; grid-template-columns: var(--columns); gap: 16px; }
-.brand-gallery--invitation { --columns: 444fr 560fr 404fr; --row: 508 / 1440; }
+.brand-gallery--invitation { --columns: 745fr 677fr; --row: 851 / 1440; }
 .brand-gallery--haus { --columns: 654fr 226fr 528fr; --row: 427 / 1440; }
 .brand-gallery--uniform { --columns: repeat(4, minmax(0, 1fr)); --row: 489 / 1440; }
-.brand-gallery--gifts { --columns: 341fr 302fr 765fr; --row: 387 / 1440; }
 .brand-gallery button { display: block; position: relative; overflow: hidden; min-width: 0; border: 0; padding: 0; background: #e7e9ea; cursor: zoom-in; height: calc(100vw * var(--row)); }
 .brand-gallery button:focus-visible { outline-offset: -5px; z-index: 1; }
 .brand-gallery button img { width: 100%; height: 100%; object-fit: cover; transition: transform 260ms ease; }
@@ -460,8 +483,9 @@ body:has(.brand-image-dialog[open]) { overflow: hidden; }
   .brand-media-button { padding: 6px 9px; font-size: 12px; }
   .alpine-heading { margin-bottom: 135px; }
   .alpine-stops button { min-height: 62px; padding-inline: 2px; }
-  .brand-palette-guide { --category-width: 0px; --base-width: 60%; gap: 7px; }
-  .brand-swatch-row > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .brand-palette-guide { --base-width: 62%; gap: 7px; }
+  .brand-swatch-row > span { grid-column: 1 / -1; padding: 0 0 6px; }
+  .brand-swatch-row > span:empty { display: none; }
   .brand-swatch-row { grid-template-columns: var(--base-width) minmax(0, 1fr); }
   .brand-swatch-row > div { padding: 8px; }
   .brand-tint-scale { font-size: 9px; }
