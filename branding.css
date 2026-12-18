@@ -389,7 +389,6 @@
   max-width: none;
   object-fit: fill;
 }
-.brand-carry-packaging > img { aspect-ratio: 1440 / 730; object-fit: cover; }
 
 @media (max-width: 760px) {
   .brand-pictograms { grid-template-columns: minmax(0, 1fr); padding-right: 0; gap: 20px; }
